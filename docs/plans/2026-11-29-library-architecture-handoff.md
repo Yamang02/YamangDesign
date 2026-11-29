@@ -29,7 +29,7 @@
 - YamangDesign은 Generative Design System이며 Configurable Preset을 지원한다. Generative는 조합과 파생을 의미하고 AI 생성 기능을 전제하지 않는다.
 - Library는 디자인 데이터, 순수 해석 로직, 표현 자산 및 명세를 제공한다. Workbench는 실제 UI를 연구하고 검증하는 독립적 책임의 Application이다.
 - 외부 Library는 특정 Headless UI의 실행/peer dependency, 범용 wrapper/adapter를 제공하는 것을 기본 범위로 삼지 않는다. 소비 제품이 Mechanism과 실제 UI 동작을 소유한다. Native HTML + RAC는 Workbench의 기본 구현 체계이다. Recipe별 대표 Specimen을 하나 유지하며 실질적 연구 가치가 있는 경우에만 타 Mechanism 구현을 추가한다.
-- Hybrid SSOT: 선언적 정의와 순수 TS Resolver의 책임을 분리한다. 정적 CSS, 동적 API 및 JSON은 동일 해석 계약에서 제공한다. JSON/TS 선언 형식과 물리적 package는 미확정이다.
+- Hybrid SSOT: 선언적 정의와 순수 TS Resolver의 책임을 분리한다. 정적 CSS, 동적 API 및 JSON은 동일 해석 계약에서 제공한다. 선언적 디자인 데이터는 TS를 정본으로 한다. 물리적 package는 미확정이다.
 - Palette / System Color Palette / Semantic Mapping / Style / Typography / Density 등은 논리적으로 독립적으로 구성 가능하다. Style Preset은 권장 구성을 제안한다. Theme는 자산의 조합, Mode는 조건별 구성, Resolved Theme은 해석된 최종 디자인 데이터이다.
 - 4px 기반 Spacing 및 Size Scale을 기본 Preset으로 제공하며 Base Unit은 변경 가능하다. Density는 의미별 Mapping을 기본으로 필요한 Scaling을 허용한다. Control Size는 Density 내 상대 크기이다. 정확한 값 및 CSS 단위 미확정.
 - Functional Pattern은 사용자 목적, Perceptual Pattern은 지각적 의미와 인상이다. Surface, Composition, Mechanism은 독립적인 관점이다. Family 목록은 초기 taxonomy이며 구현 목록이 아니다.
@@ -69,7 +69,13 @@
 
 Foundation의 상위 분류 및 확장 정책을 유지한다. 개별 Token 목록/값, Semantic Mapping의 세부 역할, 색상 생성 알고리즘 및 실험, Recipe별 상세 표현 계약, 초기 구현 대상 상세 명세와 전수 인벤토리는 Vertical Slice 구현 계획 및 검증으로 이관한다. 보류는 기존 합의의 취소나 접근성·기술적 필수 제약의 면제를 의미하지 않는다. 구현에 필요한 범위에서 구체화한다.
 
-### 즉시 재개: Definition / Resolver / Theme
+### 완료: TypeScript / CSS 책임 경계
+
+2026-11-30 합의: Resolution Time / Render Time 분리. TypeScript는 디자인 정의·생성·조합·검증 및 기계 판독 가능한 계약을 소유한다. Generated CSS는 파생 산출물, Authored CSS는 브라우저 표현 규칙의 정본이다. 상세 정책은 [Library Distribution Architecture §3.1](./2026-11-29-library-distribution-design.md#31-typescript--css-책임-경계-합의-2026-11-30)을 따른다.
+
+### 즉시 재개: Definition / Resolver / Theme — 조합 및 검증 계약
+
+Theme/Mode/Preset/Override 우선순위와 Resolver의 오류 및 진단 정책을 검토한다. 이전 제안은 아직 확정하지 않았다.
 
 남은 상위 설계는 다음 5개 통합 안건으로 제한한다. 세부 항목은 상위 계약을 결정하는 데 필요한 만큼만 논의한다.
 
