@@ -73,9 +73,13 @@ Foundation의 상위 분류 및 확장 정책을 유지한다. 개별 Token 목�
 
 2026-11-30 합의: Resolution Time / Render Time 분리. TypeScript는 디자인 정의·생성·조합·검증 및 기계 판독 가능한 계약을 소유한다. Generated CSS는 파생 산출물, Authored CSS는 브라우저 표현 규칙의 정본이다. 상세 정책은 [Library Distribution Architecture §3.1](./2026-11-29-library-distribution-design.md#31-typescript--css-책임-경계-합의-2026-11-30)을 따른다.
 
-### 즉시 재개: Definition / Resolver / Theme — 조합 및 검증 계약
+### 완료: Theme Resolution 우선순위
 
-Theme/Mode/Preset/Override 우선순위와 Resolver의 오류 및 진단 정책을 검토한다. 이전 제안은 아직 확정하지 않았다.
+2026-11-30 합의: Foundation Defaults → Preset → Theme → Mode → Override. 후순위의 명시적 설정이 우선하며 독립적인 디자인 자원 구성을 유지한다. 세부 정본은 [Library Distribution Architecture](./2026-11-29-library-distribution-design.md) §3.2를 따른다.
+
+### 즉시 재개: Definition / Resolver / Theme — 검증 계약
+
+Resolver의 오류 및 진단 정책을 검토한다. 조합 우선순위는 합의 완료이며 구체적 병합 및 해석 알고리즘은 Vertical Slice에서 구체화한다.
 
 남은 상위 설계는 다음 5개 통합 안건으로 제한한다. 세부 항목은 상위 계약을 결정하는 데 필요한 만큼만 논의한다.
 
