@@ -1,6 +1,6 @@
 # YamangDesign — Pattern Systemization
 
-- Status: 부분 합의 (2026-11-29). Variant의 다축 구성, 자유 조합 및 Preset 제공 정책, Anatomy 및 Visual State 정책, Recipe / Composition 책임 구분 및 Token 계층 및 Realization 용어 정책 확정. Pattern Specification 최소 구성 및 명세 책임 합의 완료 (2026-11-30). 나머지 세부 계약은 검토안.
+- Status: 부분 합의 (2026-11-29). Variant의 다축 구성, 자유 조합 및 Preset 제공 정책, Anatomy 및 Visual State 정책, Recipe / Composition 책임 구분 및 Token 계층 및 Realization 용어 정책 확정. Pattern Specification 최소 구성 및 명세 책임 합의 완료 (2026-11-30). 대표 Specimen 선정 및 검증 기준 합의 완료 (2026-11-30). 나머지 세부 계약은 검토안.
 - [Shared Language](./2026-11-29-shared-language-design.md)
 - [Functional Pattern Inventory](./2026-11-29-functional-pattern-inventory-design.md)
 - [Perceptual Pattern Inventory](./2026-11-29-perceptual-pattern-inventory-design.md)
@@ -129,6 +129,22 @@ Token은 식별 가능한 이름을 가진 재사용 가능한 디자인 값 또
 
 Integration은 Anatomy, Variant, Visual State 등의 표현 계약을 실제 구현체에 연결한다. 별도의 Adapter 또는 Wrapper를 강제하지 않으며 CSS Class 및 Attribute 연결만으로 충분할 수 있다. Specimen은 Component의 별도 계층이 아니라 검증 목적의 구현이다. 소비 제품은 실제 Component와 Mechanism을 소유한다. Workbench는 Native HTML + RAC를 기본으로 대표 Specimen을 제공하고 필요한 경우에만 다른 Mechanism을 연구한다. 배포 Library에 해당 실행 의존성을 포함하지 않는다.
 
-## 7. 후속 검토
+## 7. 대표 Specimen 선정 및 검증 기준 (합의, 2026-11-30)
 
-다음 안건은 대표 Specimen 선정 및 검증 기준이다. 이후 초기 구현/배포 우선순위, Preset override 및 기본값 해석, 접근성·기술적 필수 제약의 검증 방식, Anatomy 및 Visual State의 물리적 연결 계약, Recipe/Composition의 물리적 제공 계약을 검토한다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다. Library의 Mechanism 독립성과 Density 기반 상대 크기 정책을 유지한다. 구현이나 CSS 변경은 수행하지 않는다.
+Recipe마다 일반적인 실제 사용 맥락을 대표하는 Specimen 하나를 선정한다(Representative 방식). 실제 표현 계약 및 동작을 검증할 수 있어야 하며 불필요한 기능은 제외한다. Native HTML + RAC 기본 Mechanism 정책을 유지한다. 단순 표현 및 동작은 Native HTML을 우선하며 복합 상호작용은 RAC를 우선한다.
+
+| 검증 항목 | 검증 내용 |
+| --- | --- |
+| Contract | 정의된 표현 계약이 실제 UI에 반영되는가 |
+| Adaptability | Theme, Mode, Density 변경에 대응하는가 |
+| Composability | 다른 표현 자산과 자연스럽게 조합되는가 |
+| Accessibility | 가독성, 대비, 상태 식별이 확보되는가 |
+| Integration | 특정 Mechanism에 표현 계약이 종속되지 않는가 |
+
+대표 Specimen에 모든 Variant 및 Visual State 조합을 별도 구현하지 않는다. Workbench의 공통 기능으로 동일 Specimen의 표현 조건을 변경하며 검증한다. 별도의 사용 사례는 실제 Composition 또는 Interaction 차이를 검증해야 할 때만 추가한다. 다른 Mechanism은 기존 합의대로 실질적인 연구 가치가 있는 경우에만 추가한다. 대표 Specimen 하나가 모든 조합 또는 Mechanism의 접근성과 호환성을 보증하는 것은 아니다.
+
+Button의 Native HTML, Select/Dialog의 RAC, Form Field의 Native HTML 또는 RAC, Card의 Native HTML은 설명용 예시이며 개별 구현체 선정은 미확정이다. 검증 자동화, Workbench UI, 세부 검증 절차는 후속 설계에서 결정한다.
+
+## 8. 후속 검토
+
+다음 안건은 초기 구현/배포 우선순위이다. 이후 Preset override 및 기본값 해석, 접근성·기술적 필수 제약의 검증 방식, Anatomy 및 Visual State의 물리적 연결 계약, Recipe/Composition의 물리적 제공 계약을 검토한다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다. Library의 Mechanism 독립성과 Density 기반 상대 크기 정책을 유지한다. 구현이나 CSS 변경은 수행하지 않는다.
