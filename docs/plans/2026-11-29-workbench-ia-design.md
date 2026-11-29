@@ -83,6 +83,10 @@ Research
 
 Library의 Lv1은 소비 목적 중심의 혼합형 구조를 채택한다. 관련 자산은 동일한 탐색 영역에 묶고 기술적 taxonomy는 하위 탐색 및 상세 정보에서 활용한다. Recipe와 Composition은 UI Pattern의 탐색을 위해 별도의 최상위 분류로 강제하지 않는다. Getting Started / Design Foundations / Themes & Presets / UI Patterns / Usage & Integration은 세부 책임과 명칭을 검토할 초기 후보이다. Lv1의 최종 목록 및 Lv2 이하, navigation 배치와 routes는 미확정이다.
 
+### 4.4. Library 학습 경험 및 정보 노출 정책 (합의, 2026-11-30)
+
+맥락 기반 학습과 단계적 정보 노출을 채택한다. Discovery(빠른 자산 탐색), Reference(표현 계약과 사용법), Explanation(설계 원리, 판단 근거, 비교 사례 및 주의사항)의 정보 깊이를 구분한다. 이는 물리적 IA 계층이나 페이지 수를 강제하지 않는다. 설명의 분량을 일률적으로 제한하거나 학습 내용을 제거하지 않는다. 자산에서 관련 학습 내용으로 접근할 수 있게 하고 독립적인 학습 가치가 있는 콘텐츠는 Article로 관리한다. 동일 설명을 자산별로 중복 작성하지 않는다. 좁은 Popover를 심층 학습의 주요 Surface로 사용하지 않는다. 독립 Learn 영역의 필요성, Article의 탐색 위치, Callout/Accordion/Side Panel/Article 등의 구체적인 Surface는 미확정이며 후속 IA 및 Surface 설계에서 결정한다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
