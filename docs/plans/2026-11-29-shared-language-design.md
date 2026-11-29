@@ -1,0 +1,57 @@
+# YamangDesign — Shared Language
+
+- Status: 부분 합의. Style 및 Style Preset 정의 확정 (2026-11-29). 나머지 용어와 기술 계약은 검토안.
+- [Purpose & Values](./2026-11-29-purpose-and-values-design.md)
+- [Design Principles](./2026-11-29-design-principles-design.md)
+- [Methodology](../references/design-systems-kholmatova.md)
+
+## 1. As-Is 조사
+
+| 근거 | 현재 의미 및 검토 사항 |
+| --- | --- |
+| [Token 3-Tier Reference](../design/17-token-3tier-reference.md) | Global + Alias 2-tier를 명시적으로 채택. 외부 배포 시 Component Token 가치 검토. |
+| [Token Naming Reference](../design/18-token-naming-reference.md) | --ds- 및 --ui- 구분, semantic role과 원시 scale 구분. 실제 shell namespace와 정합성 검토 필요. |
+| [Semantic Mapping](../design/16-semantic-mapping.md) | Palette/Font/Style과 독립적인 매핑 축 제안. 실제 palette 생성과의 책임 경계 검토 필요. |
+| [StyleDefinition](../../src/domain/styles/types.ts) | elevation/stroke/material/filter/spatial, 임의 createVars, closed StyleName. 표현 책임과 override 범위 검토 필요. |
+| [ThemeTokenSet](../../src/domain/themes/token-set.ts) | Palette + Style 기반 scale/semantic/style/surface vars. Primitive 제외, 생성 로직 중복 및 feedback 결과 불일치 검토 필요. |
+
+## 2. 합의된 정의
+
+### Style
+
+Style은 디자인의 시각적 특성을 구성하는 표현 체계이다. 특정 표면 처리에 한정하지 않는다.
+
+### Style Preset
+
+Style Preset은 Minimalism, Brutalism, Neumorphism 등의 구체적 표현 방향을 재사용할 수 있도록 사전 정의한 구성이다.
+
+Style의 관여 범위에는 Shape, Stroke, Elevation, Material, Typography, Motion, Spatial, Effect 등이 포함될 수 있다. Typography와 Motion은 독립적인 구성이 가능해야 하며 Style Preset은 기본 표현 설정을 제안할 수 있다. 이는 개념적 범위이며 모든 축이 Style 객체에 포함되어야 한다는 의미가 아니다. 중복 정의 및 충돌은 후속 Theme 조합/override 계약에서 결정한다. Preset과 Theme의 관계, 물리적 스키마, 기존 StyleName 및 createVars의 변경은 미확정이다.
+
+## 3. 나머지 용어 검토안
+
+분류는 개념적 관점이며 코드 계층이나 package 경계를 강제하지 않는다.
+
+| 관점 | 용어 | 정의 후보 |
+| --- | --- | --- |
+| Design Language | Functional Pattern | 반복적으로 사용되는 기능적 설계 패턴 |
+| Design Language | Perceptual Pattern | 일관된 인상을 형성하는 지각적 설계 패턴 |
+| Foundation | Token | 식별 가능한 이름을 가진 재사용 가능한 디자인 값 |
+| Foundation | Palette | 색상 자원의 구성 |
+| Foundation | Typography | 문자의 시각적 표현 체계 |
+| Foundation | Mode | 표현 환경에 따른 디자인 값의 변화 조건 |
+| Foundation | Density | UI의 공간 및 정보 밀도 |
+| Foundation | Theme | 디자인 표현 환경을 구성하는 정의의 조합 |
+| Foundation | Preset | 재사용할 수 있도록 사전 정의된 구성 |
+| Presentation | Recipe | 디자인 자원을 구체적인 UI 표현으로 연결하는 규칙 |
+| Presentation | Variant | 동일한 표현 대상의 선택 가능한 표현 방식 |
+| Presentation | Anatomy | UI를 구성하는 의미 있는 표현 영역 |
+| Presentation | Visual State | UI 상태에 대응하는 시각적 표현 |
+| Presentation | Composition | 복수 표현 요소의 조합 규칙 |
+| Realization | Component | 실제로 렌더링되는 UI 구현 단위 |
+| Realization | Mechanism | UI 동작을 실현하는 기술적 구현 |
+| Realization | Integration | 표현 계약과 Mechanism의 연결 |
+| Realization | Specimen | 실제 표현 및 동작을 검증하기 위한 표본 구현 |
+
+## 4. 다음 검토
+
+Palette / Semantic Mapping / System Color의 의미와 소유권을 검토한다. 그 후 Theme / Mode / Preset의 구성 관계를 검토한다. 실제 토큰 인벤토리 및 패턴 조사에서 용어의 적합성을 재검증한다.
