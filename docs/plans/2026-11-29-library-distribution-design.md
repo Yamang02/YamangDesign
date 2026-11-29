@@ -145,13 +145,15 @@ Native HTML + React Aria Components(RAC)를 Workbench의 기본 구현 체계로
 
 초기 구현 및 배포는 Vertical Slice 전략을 채택한다(2026-11-30). 대표 사례로 Foundation부터 실제 소비까지 연결을 검증한다. 세부 정책은 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)을 따르며 초기 구현 대상과 순서는 기술 설계 이후 확정한다.
 
-1. Token inventory: 실제 선언/생성/소비 경로, 누락/중복, shell 및 demo 소유권 분류.
-2. Definition/Resolver 계약: Global/Semantic/Component, palette/style/mode/density/typography, precedence 및 validation.
-3. Resolved contract 및 export: CSS-only와 JS 경로의 동등성, JSON 및 DTCG export 범위.
-4. Theme scope 및 CSS: nested scope/portal/SSR/print, namespace, reset, cascade.
-5. Presentation/Workbench 경계: recipe/anatomy/state 계약, static CSS 기반 specimen 테스트, 다중 mechanism 비교, ClipPro 추출 audit, 기존 실험 기능 보존. [Workbench IA 설계안](./2026-11-29-workbench-ia-design.md) 참조.
-6. Package 및 release 설계: clean consumer 설치, exports, versioning, CI, migration.
-7. 사용자 승인 후 Epic/Phase 및 구현 계획 수립.
+2026-11-30 범위 축소 합의: Foundation별 상세 Token 목록/값, Semantic Mapping, 색상 생성 실험 및 Recipe별 상세 명세는 Vertical Slice 구현 계획 및 검증으로 이관한다. 상위 기술 구조를 먼저 확정한다.
+
+1. Definition / Resolver / Theme: canonical definition, 참조, Theme/Mode/Preset/override, 검증.
+2. Presentation / CSS / Export: recipe/anatomy/state 연결 계약, scope/cascade, namespace, CSS-only와 JS의 동등성, CSS/JSON/TS 제공.
+3. Package / Distribution: 최소 package 경계, exports, versioning 및 배포/소비 검증.
+4. Workbench IA / Flow / Surface: 연구 및 검증 경험, 기존 페이지 및 실험 기능 보존. [Workbench IA 설계안](./2026-11-29-workbench-ia-design.md) 참조.
+5. Governance: 최소 운영, 호환성 및 릴리스 정책.
+
+상위 설계 승인 후 Epic/Phase 및 Vertical Slice 구현 계획을 수립한다. 구체적인 진행 순서는 [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 따른다.
 
 검증 기준 후보: JS 미실행 HTML에서 preset 표현 가능; Node에서 브라우저 전역 없이 resolver 실행 가능; 동일 입력의 정적/동적 token parity; Admin/Public/Resume 동시 scope 변경 격리; theme 전환 후 잔류 변수 없음; Portal과 SSR 초기 표현 일치; 공용 CSS에 Workbench reset/brand/style 유입 없음; 기존 Workbench가 배포 계약으로 동작.
 
