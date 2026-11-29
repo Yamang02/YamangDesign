@@ -19,7 +19,7 @@
 | 05 Perceptual Pattern Inventory | [Perceptual Pattern Inventory](./2026-11-29-perceptual-pattern-inventory-design.md) | 초기 10개 Family 분류 합의 |
 | 06 Pattern Systemization | [Pattern Systemization](./2026-11-29-pattern-systemization-design.md) | 부분 합의, 상위 체계화 정책 및 Vertical Slice 전략 합의 완료 |
 | 07 Technical Architecture | [Library Distribution Architecture](./2026-11-29-library-distribution-design.md) | 상위 방향 및 [Foundation 분류](./2026-11-30-token-inventory-design.md) 합의, 세부 계약 미확정 |
-| 08 Pattern Library & Workbench | [Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md) | 책임 및 기본 Mechanism 합의, IA/flow/surface 미확정 |
+| 08 Pattern Library & Workbench | [Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md) | 책임 및 기본 Mechanism과 Lv0 IA 합의, Lv1 이하 IA/flow/surface 미확정 |
 | 09 Shared Practices & Governance | 별도 설계 예정 | 미확정 |
 
 이 문서는 합의 사항의 색인 및 진행 지점을 기록한다. 세부 의미와 정책의 정본은 위 개별 설계 문서이다. 기존 docs/design 문서는 As-Is 및 역사적 근거로 검토하고 최신 합의와 충돌할 경우 차이를 기록한다. 이전 문서의 미확정 제안을 합의로 승격하지 않는다.
@@ -29,7 +29,7 @@
 - YamangDesign은 Generative Design System이며 Configurable Preset을 지원한다. Generative는 조합과 파생을 의미하고 AI 생성 기능을 전제하지 않는다.
 - Library는 디자인 데이터, 순수 해석 로직, 표현 자산 및 명세를 제공한다. Workbench는 실제 UI를 연구하고 검증하는 독립적 책임의 Application이다.
 - 외부 Library는 특정 Headless UI의 실행/peer dependency, 범용 wrapper/adapter를 제공하는 것을 기본 범위로 삼지 않는다. 소비 제품이 Mechanism과 실제 UI 동작을 소유한다. Native HTML + RAC는 Workbench의 기본 구현 체계이다. Recipe별 대표 Specimen을 하나 유지하며 실질적 연구 가치가 있는 경우에만 타 Mechanism 구현을 추가한다.
-- Hybrid SSOT: 선언적 정의와 순수 TS Resolver의 책임을 분리한다. 정적 CSS, 동적 API 및 JSON은 동일 해석 계약에서 제공한다. 선언적 디자인 데이터는 TS를 정본으로 한다. 물리적 package는 미확정이다.
+- Hybrid SSOT: 선언적 정의와 순수 TS Resolver의 책임을 분리한다. 정적 CSS, 동적 API 및 JSON은 동일 해석 계약에서 제공한다. 선언적 디자인 데이터는 TS를 정본으로 한다. 단일 배포 Package 및 독립 Workbench Application을 합의했다. 정확한 명칭과 exports는 미확정이다.
 - Palette / System Color Palette / Semantic Mapping / Style / Typography / Density 등은 논리적으로 독립적으로 구성 가능하다. Style Preset은 권장 구성을 제안한다. Theme는 자산의 조합, Mode는 조건별 구성, Resolved Theme은 해석된 최종 디자인 데이터이다.
 - 4px 기반 Spacing 및 Size Scale을 기본 Preset으로 제공하며 Base Unit은 변경 가능하다. Density는 의미별 Mapping을 기본으로 필요한 Scaling을 허용한다. Control Size는 Density 내 상대 크기이다. 정확한 값 및 CSS 단위 미확정.
 - Functional Pattern은 사용자 목적, Perceptual Pattern은 지각적 의미와 인상이다. Surface, Composition, Mechanism은 독립적인 관점이다. Family 목록은 초기 taxonomy이며 구현 목록이 아니다.
@@ -89,16 +89,20 @@ Foundation의 상위 분류 및 확장 정책을 유지한다. 개별 Token 목�
 
 2026-11-30 합의: 단일 배포 Package + Subpath Exports, 독립 Workbench Application, pnpm Workspace, npm Registry, ESM/TS Declaration, SemVer/Changesets, GitHub Actions 및 GitHub Pages. 논리적 책임을 분리하되 배포 단위를 최소화한다. 정본은 [Library Distribution Architecture](./2026-11-29-library-distribution-design.md) §7이다. Package/폴더 명칭, 정확한 exports, Registry 권한 및 build tool은 미확정이다.
 
-### 즉시 재개: Workbench IA / Flow / Surface
+### 완료: Workbench Lv0 IA
 
-[Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md)의 기존 가안을 기준으로 소비/연구 목적별 정보 구조와 핵심 흐름 및 surface를 통합 검토한다.
+2026-11-30 합의: 단일 사이트의 Lv0는 Home / Library / Workbench / Research이다. Library는 사용, Workbench는 조합 및 검증, Research는 탐구를 담당한다. Lv1 이하 및 실제 navigation 배치/routes는 미합의이다.
+
+### 즉시 재개: Workbench Lv1 이하 IA
+
+[Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md) §4.2의 기존 하위 IA는 검토안으로만 사용한다. 기존 콘텐츠와 사용자 목적을 확인하며 하위 분류를 논의한다. IA 합의 후 Flow → Surface 순서로 진행한다.
 
 남은 상위 설계는 다음 5개 통합 안건으로 제한한다. 세부 항목은 상위 계약을 결정하는 데 필요한 만큼만 논의한다.
 
 1. Definition / Resolver / Theme: 상위 계약 합의 완료.
 2. Presentation / CSS / Export: 상위 계약 합의 완료.
 3. Package / Distribution: 상위 계약 합의 완료.
-4. Workbench IA / Flow / Surface: 연구 및 검증 경험, 기존 페이지 이관.
+4. Workbench IA / Flow / Surface: Lv0 합의 완료, Lv1 이하 IA 및 Flow/Surface 미확정.
 5. Governance: 최소 운영 및 호환성 정책.
 
 5개 안건의 설계 합의 이후 implementation-plan-authoring 또는 epic-lifecycle로 Vertical Slice 구현 계획을 작성한다. 별도 승인 없이 코드를 변경하지 않는다.
