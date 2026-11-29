@@ -104,6 +104,10 @@ Variant는 동일한 표현 대상의 선택 가능한 표현 방식이며 의�
 
 Anatomy는 UI를 구성하는 의미 있는 표현 영역이며 Recipe별 필요한 영역을 정의한다. Visual State는 실제 UI 상태에 대응하는 표현 조건이며 공통 의미 체계에서 Recipe별 필요한 상태를 선택한다. 복수 상태의 동시 적용을 허용하고 충돌하는 표현 속성은 Recipe별 처리 규칙으로 해결한다. 특정 DOM 구조, Component 계층 및 Headless UI 상태 모델을 강제하지 않는다. 실제 Mechanism Binding은 소비 제품의 책임이다. 세부 계약은 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)을 따른다.
 
+### Recipe / Composition (합의)
+
+Recipe는 표현 대상의 시각적 규칙이며 디자인 자원을 구체적인 UI 표현에 연결한다. Composition은 표현 대상 간의 배치 및 관계 규칙이다. 하나의 표현 대상은 두 책임을 모두 가질 수 있다. 자산의 크기나 복잡도에 따라 분류하거나 물리적 파일 및 Package 분리를 강제하지 않는다. 세부 계약은 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)을 따른다.
+
 ## 3. 나머지 용어 검토안
 
 분류는 개념적 관점이며 코드 계층이나 package 경계를 강제하지 않는다.
@@ -111,8 +115,6 @@ Anatomy는 UI를 구성하는 의미 있는 표현 영역이며 Recipe별 필요
 | 관점 | 용어 | 정의 후보 |
 | --- | --- | --- |
 | Foundation | Token | 식별 가능한 이름을 가진 재사용 가능한 디자인 값 |
-| Presentation | Recipe | 디자인 자원을 구체적인 UI 표현으로 연결하는 규칙 |
-| Presentation | Composition | 복수 표현 요소의 조합 규칙 |
 | Realization | Component | 실제로 렌더링되는 UI 구현 단위 |
 | Realization | Mechanism | UI 동작을 실현하는 기술적 구현 |
 | Realization | Integration | 표현 계약과 Mechanism의 연결 |

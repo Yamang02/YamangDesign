@@ -1,6 +1,6 @@
 # YamangDesign — Pattern Systemization
 
-- Status: 부분 합의 (2026-11-29). Variant의 다축 구성, 자유 조합 및 Preset 제공 정책, Anatomy 및 Visual State 정책 확정. Pattern Specification과 나머지 세부 계약은 검토안.
+- Status: 부분 합의 (2026-11-29). Variant의 다축 구성, 자유 조합 및 Preset 제공 정책, Anatomy 및 Visual State 정책, Recipe / Composition 책임 구분 확정. Pattern Specification과 나머지 세부 계약은 검토안.
 - [Shared Language](./2026-11-29-shared-language-design.md)
 - [Functional Pattern Inventory](./2026-11-29-functional-pattern-inventory-design.md)
 - [Perceptual Pattern Inventory](./2026-11-29-perceptual-pattern-inventory-design.md)
@@ -57,6 +57,14 @@ Visual State는 실제 UI 상태에 대응하는 표현 조건이다. 공통 의
 
 표의 상태 명칭 및 분류는 예시이다. 실제 state vocabulary, 적용 범위, 충돌 처리 및 CSS selector 계약은 후속 기술 설계에서 검증한다.
 
-## 4. 후속 검토
+## 4. Recipe 및 Composition (합의)
 
-Preset override 및 기본값 해석, 접근성·기술적 필수 제약의 검증 방식, Anatomy 및 Visual State의 물리적 연결 계약, Recipe/Composition 경계, Pattern Specification의 최소 요구사항, 대표 Specimen 및 우선순위를 검토한다. Library의 Mechanism 독립성과 Density 기반 상대 크기 정책을 유지한다. 구현이나 CSS 변경은 수행하지 않는다.
+Recipe는 표현 대상의 시각적 규칙이며 디자인 자원을 구체적인 UI 표현에 연결한다. Composition은 표현 대상 간의 배치 및 관계 규칙이다. 두 개념은 자산의 크기나 복잡도가 아닌 설계 책임에 따라 구분한다.
+
+하나의 표현 대상은 Recipe와 Composition을 모두 가질 수 있다. 독립적으로 재사용할 수 있도록 하되 파일 및 Package의 물리적 분리를 강제하지 않는다.
+
+예: Form Field의 Label, Input, Message 표현은 Recipe의 책임이며 배치 순서, 간격, 영역 간 관계는 Composition의 책임이다. Card, Toolbar, Dialog는 두 책임을 모두 가질 수 있다. Split Pane과 Shell Layout은 Composition 중심으로 정의할 수 있다. 위 사례는 책임 구분을 설명하기 위한 예시이며 개별 자산의 구현 범위를 확정하지 않는다.
+
+## 5. 후속 검토
+
+Preset override 및 기본값 해석, 접근성·기술적 필수 제약의 검증 방식, Anatomy 및 Visual State의 물리적 연결 계약, Recipe/Composition의 물리적 제공 계약, Pattern Specification의 최소 요구사항, 대표 Specimen 및 우선순위를 검토한다. Library의 Mechanism 독립성과 Density 기반 상대 크기 정책을 유지한다. 구현이나 CSS 변경은 수행하지 않는다.
