@@ -130,6 +130,10 @@ Playground는 기본 Vertical Stack Canvas를 제공하며 Layout, UI Pattern, C
 
 Contexts는 일반적인 Use Case에서 여러 UI Pattern이 조합되는 방식과 디자인 결정이 사용 경험에 미치는 영향을 탐구하는 시각적 사례 중심의 가이드이다. 완성 화면 전시나 자유 편집을 주된 목적으로 하지 않는다. 상세 페이지는 상단에 해당 Use Case의 Representative Example(대표 UI 조합)을 먼저 제시하고, 이어지는 Description에서 중요한 디자인 요소별 설명, UI 비교 사례, 선택 기준 및 장단점, 관련 Library 자원 연결을 제공한다. 기존 Foundation, Functional/Perceptual Pattern, Recipe 및 Composition을 참조하며 별도의 디자인 요소 taxonomy를 강제하지 않는다. Controls는 기본 필수 요소가 아니며 Motion, Responsive 등 직접 조작이 이해 또는 검증에 실질적으로 도움이 되는 경우에 선택적으로 제공한다. 기존 Layouts 및 Context 자산은 이러한 학습·검증 목적에 맞게 이관을 검토한다. Use Case의 구체적인 분류 및 목록, 세부 Surface와 비교 사례의 구현 방식은 미확정이다.
 
+### 4.10. Contexts 콘텐츠 구분 및 공개 정책 (합의, 2026-11-30)
+
+Contexts의 범용 Use Case 및 실제 프로젝트 적용 사례를 구분한다. Examples는 특정 프로젝트에 종속되지 않는 일반적인 사용 맥락과 디자인 조합 사례이며 기본 공개 대상으로 한다. Project Cases는 실제 프로젝트의 적용 사례를 사용자가 선별적으로 공개하는 콘텐츠이다. 공개 Repository에 있는 자산은 편입 후보가 될 수 있으며 비공개 프로젝트의 사례는 사용자 판단에 따라 공개 가능한 부분만 선별한다. 공개 대상으로 승인되지 않은 비공개 자산은 공개 Repository 및 GitHub Pages 빌드 산출물에 포함하지 않는다. Navigation 숨김이나 클라이언트 필터는 접근 통제 수단으로 간주하지 않는다. 콘텐츠 공개 여부와 Library Package 배포 대상 여부는 독립적으로 판단한다. 별도 Private Cases 메뉴, 인증 체계, 비공개 자산의 저장 및 접근 방식은 필요에 따라 별도로 검토하며 이번 합의에서 구현을 요구하지 않는다. 구체적인 Examples/Project Cases의 하위 탐색 구조 및 Use Case taxonomy는 후속 검토한다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
