@@ -108,13 +108,25 @@ Anatomy는 UI를 구성하는 의미 있는 표현 영역이며 Recipe별 필요
 
 Recipe는 표현 대상의 시각적 규칙이며 디자인 자원을 구체적인 UI 표현에 연결한다. Composition은 표현 대상 간의 배치 및 관계 규칙이다. 하나의 표현 대상은 두 책임을 모두 가질 수 있다. 자산의 크기나 복잡도에 따라 분류하거나 물리적 파일 및 Package 분리를 강제하지 않는다. 세부 계약은 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)을 따른다.
 
+### Token (합의)
+
+Token은 식별 가능한 이름을 가진 재사용 가능한 디자인 값 또는 참조이다. 세 계층은 디자인 결정의 의미와 변경 범위를 기준으로 구분한다.
+
+| 계층 | 책임 |
+| --- | --- |
+| Primitive Token (기존 Global의 기초 자원) | 재사용 가능한 기초 디자인 값 |
+| Semantic Token | 공통된 의미적 디자인 결정 |
+| Component Token | 특정 표현 대상의 독립적인 디자인 결정 및 변경 지점 |
+| Local Value (Token 계층 아님) | 외부에 노출할 필요가 없는 구현 값 |
+
+세 계층을 정의하되 모든 계층의 참조를 강제하지 않는다. Recipe는 Semantic Token을 직접 참조할 수 있으며 Spacing, Radius 등 기초 규격 자체가 의미 있는 자원은 Primitive Token을 직접 참조할 수 있다. Component Token은 특정 표현 대상의 독립적인 변경 지점이 필요한 경우에만 도입한다. 단순히 값이 같거나 참조를 추가할 수 있다는 이유로 Token을 생성하지 않는다. 예: 공통 action background를 Button이 그대로 사용하고 독립적인 변경 필요성이 없다면 별도의 button background Token을 생성하지 않는다. Button만의 변경 계약이 필요할 경우 Component Token을 도입한다. 물리적 namespace, public/private 계약, 참조 검증 및 구체적인 Token inventory는 후속 Technical Architecture에서 결정한다.
+
 ## 3. 나머지 용어 검토안
 
 분류는 개념적 관점이며 코드 계층이나 package 경계를 강제하지 않는다.
 
 | 관점 | 용어 | 정의 후보 |
 | --- | --- | --- |
-| Foundation | Token | 식별 가능한 이름을 가진 재사용 가능한 디자인 값 |
 | Realization | Component | 실제로 렌더링되는 UI 구현 단위 |
 | Realization | Mechanism | UI 동작을 실현하는 기술적 구현 |
 | Realization | Integration | 표현 계약과 Mechanism의 연결 |
@@ -122,4 +134,4 @@ Recipe는 표현 대상의 시각적 규칙이며 디자인 자원을 구체적�
 
 ## 4. 다음 검토
 
-Pattern Systemization을 진행하며 Token 및 나머지 Presentation·Realization 용어를 검토한다. Mode별 Mapping 및 조합 우선순위는 후속 기술 설계에서 확정한다. 실제 토큰 인벤토리 및 패턴 조사에서 용어의 적합성을 재검증한다.
+Pattern Systemization을 진행하며 나머지 Realization 용어 및 Pattern Specification을 검토한다. Mode별 Mapping 및 조합 우선순위는 후속 기술 설계에서 확정한다. 실제 토큰 인벤토리 및 패턴 조사에서 용어의 적합성을 재검증한다.

@@ -98,7 +98,7 @@ CSS-only 사용자는 자체 UI에서 custom property를 참조한다. React 등
 
 ## 5. Token 및 적용 계약 검토
 
-Global / Semantic / Component 계층은 유지 후보이며 Component token 경유를 강제하지 않는다. Shell/Workbench 전용 변수는 공용 계약에서 제외한다. System feedback의 static/dynamic 중복을 해소한다. Token 계층, 소유권, static/dynamic 제공 여부를 별도 분류한다.
+Primitive (기존 Global의 기초 자원) / Semantic / Component 세 계층을 채택한다. 모든 계층의 참조를 강제하지 않으며 Component Token은 독립적인 변경 지점이 필요한 경우에만 도입한다. 의미와 변경 범위를 기준으로 Token을 생성하며 단순 Alias 증식을 피한다. 세부 정책은 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)을 따른다. Shell/Workbench 전용 변수는 공용 계약에서 제외한다. System feedback의 static/dynamic 중복을 해소한다. Token 계층, 소유권, static/dynamic 제공 여부를 별도 분류한다.
 
 동일 preset 입력의 정적 CSS와 동적 결과는 공통 변수 이름 및 의미, 최종 유효 값에서 일치해야 한다. CSS alias가 있으면 단순 문자열 일치가 아닌 해석된 값으로 비교한다. 제품 CSS override는 가능하되 JS 조회 결과를 자동으로 변경하지 않음을 명시한다. JS와 CSS 결과를 동시에 일치시켜야 하는 override는 canonical 입력으로 처리한다.
 
