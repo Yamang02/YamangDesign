@@ -92,13 +92,16 @@ Native HTML + React Aria Components(RAC)를 Workbench의 기본 구현 체계로
 
 Functional Pattern은 반복되는 사용자 요구 및 기능적 목적을 기준으로 정의한다. Functional Pattern, Surface, Composition, Mechanism은 독립적인 분류 관점이다. 초기 14개 Family와 사례는 [Functional Pattern Inventory](./2026-11-29-functional-pattern-inventory-design.md)를 따른다. 세부 Recipe 계약과 나머지 용어는 후속 인벤토리에서 검증한다.
 
+### Perceptual Pattern 및 분류 관점 (합의)
+
+Perceptual Pattern은 사용자가 인식하는 시각적 의미와 인상을 기준으로 분류한다. 표현 자원 및 Style Preset과 구분하며 하나의 지각적 목적을 여러 표현 자원과 Style로 실현할 수 있도록 한다. 초기 10개 Family는 [Perceptual Pattern Inventory](./2026-11-29-perceptual-pattern-inventory-design.md)를 따른다.
+
 ## 3. 나머지 용어 검토안
 
 분류는 개념적 관점이며 코드 계층이나 package 경계를 강제하지 않는다.
 
 | 관점 | 용어 | 정의 후보 |
 | --- | --- | --- |
-| Design Language | Perceptual Pattern | 일관된 인상을 형성하는 지각적 설계 패턴 |
 | Foundation | Token | 식별 가능한 이름을 가진 재사용 가능한 디자인 값 |
 | Presentation | Recipe | 디자인 자원을 구체적인 UI 표현으로 연결하는 규칙 |
 | Presentation | Variant | 동일한 표현 대상의 선택 가능한 표현 방식 |
@@ -112,4 +115,4 @@ Functional Pattern은 반복되는 사용자 요구 및 기능적 목적을 기�
 
 ## 4. 다음 검토
 
-Perceptual Pattern Inventory를 진행하며 Token 및 나머지 Design Language·Presentation·Realization 용어를 검토한다. Mode별 Mapping 및 조합 우선순위는 후속 기술 설계에서 확정한다. 실제 토큰 인벤토리 및 패턴 조사에서 용어의 적합성을 재검증한다.
+Pattern Systemization을 진행하며 Token 및 나머지 Presentation·Realization 용어를 검토한다. Mode별 Mapping 및 조합 우선순위는 후속 기술 설계에서 확정한다. 실제 토큰 인벤토리 및 패턴 조사에서 용어의 적합성을 재검증한다.
