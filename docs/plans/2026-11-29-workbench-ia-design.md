@@ -99,6 +99,17 @@ Library는 목록(Catalog)에서 자산을 탐색하고 개별 상세 페이지�
 
 위 구성은 자산별 필요에 따라 생략·확장 가능한 기본 패턴이다. Library 내 개별 자산의 제한적 표현 조건 조작을 허용한다. Workbench의 복수 자산 조합, Theme 편집 및 검증 책임은 유지한다. 정확한 Layout, 반응형 배치, 검사값 추출 계약, 코드 생성 및 Export의 상세 범위와 다른 영역에서의 Inspector 적용은 후속 Flow/Surface 및 구현 계획에서 결정한다.
 
+### 4.6. Library Lv1 IA (합의, 2026-11-30)
+
+| Lv1 | 책임 |
+| --- | --- |
+| UI Patterns | UI 표현 자산 탐색 및 사용. Library의 주요 진입점으로 우선 배치한다. |
+| Design Foundations | 기초 표현 자원 탐색 |
+| Themes & Presets | 디자인 구성 탐색 |
+| Getting Started | 도입, 학습 안내, 공통 적용 방법 및 내부 자원 연결 |
+
+Articles와 Usage & Integration은 독립 Lv1 영역으로 두지 않는다. Article은 독립적인 학습 가치가 있는 콘텐츠 유형으로 유지하고 관련 자산 및 Getting Started에서 연결한다. Package 설치, 초기 설정, 공통 Theme/Scope 적용 및 CSS/TS/JSON/Mechanism 연결 안내는 Getting Started에서 제공하거나 관련 상세 기술 문서로 연결한다. 개별 자산의 사용법 및 코드는 해당 상세 페이지의 Usage에서 제공한다. Getting Started는 하나의 안내 페이지를 기본으로 검토한다. 실제 메뉴 배치, Routing, Lv2 이하의 세부 분류 및 기술 문서 구성은 후속 검토 대상이다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
