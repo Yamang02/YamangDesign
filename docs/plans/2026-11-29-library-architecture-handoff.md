@@ -17,7 +17,7 @@
 | 03 Shared Language | [Shared Language](./2026-11-29-shared-language-design.md) | 초기 용어 정의 합의 완료 |
 | 04 Functional Pattern Inventory | [Functional Pattern Inventory](./2026-11-29-functional-pattern-inventory-design.md) | 초기 14개 Family 분류 합의 |
 | 05 Perceptual Pattern Inventory | [Perceptual Pattern Inventory](./2026-11-29-perceptual-pattern-inventory-design.md) | 초기 10개 Family 분류 합의 |
-| 06 Pattern Systemization | [Pattern Systemization](./2026-11-29-pattern-systemization-design.md) | 부분 합의, Specification 최소 구성 및 대표 Specimen 선정·검증 기준 합의 완료; 초기 구현/배포 우선순위부터 재개 |
+| 06 Pattern Systemization | [Pattern Systemization](./2026-11-29-pattern-systemization-design.md) | 부분 합의, 상위 체계화 정책 및 Vertical Slice 전략 합의 완료; 실제 Token Inventory부터 재개 |
 | 07 Technical Architecture | [Library Distribution Architecture](./2026-11-29-library-distribution-design.md) | 상위 방향 합의, 세부 계약 미확정 |
 | 08 Pattern Library & Workbench | [Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md) | 책임 및 기본 Mechanism 합의, IA/flow/surface 미확정 |
 | 09 Shared Practices & Governance | 별도 설계 예정 | 미확정 |
@@ -49,20 +49,23 @@
 
 2026-11-30 합의: 일반적인 실제 사용 맥락을 대표하는 Specimen을 Recipe별 하나 선정한다. 표현 조건의 조합 및 변경은 Workbench 공통 기능으로 지원한다. 검증 기준 및 예외는 Pattern Systemization 문서를 따른다.
 
-### 즉시 재개: 초기 구현/배포 우선순위
+### 완료: 초기 구현/배포 전략
 
-실제 사용 근거와 표현 계약의 검증 가치를 기준으로 초기 범위를 검토한다.
+2026-11-30 합의: Vertical Slice를 채택한다. 대표 사례로 Foundation부터 실제 소비까지 연결을 검증한다. 구체적인 초기 대상 및 순서는 Technical Architecture 설계 이후 확정한다. 후보와 세부 정책은 Pattern Systemization 문서를 따른다.
+
+### 즉시 재개: 실제 Token Inventory
+
+기존 선언/생성/소비 경로를 조사하고 중복, 누락, shell 및 demo 소유권을 확인한다.
 
 ### 이후 설계 순서 (권장, 세부 순서는 논의에 따라 조정)
 
-1. 초기 구현/배포 우선순위는 근거 기반으로 검토한다.
-2. 실제 Token inventory: 선언/생성/소비 경로, 중복/누락, shell 및 demo 소유권. Foundation과 semantic/component/local 분류.
-3. Technical Architecture: canonical definition 및 resolver schema, theme/mode/override/mapping precedence, fallback/오류/참조 검증, public token namespace, 정적 CSS와 동적 API의 parity, export 형식.
-4. Theme scope 및 CSS: nested scope, portal, SSR, print, cascade, reset, public/private override. Presentation의 class/attribute/state/anatomy 연결 계약 및 preset 해석.
-5. Package, exports 및 release 설계. 실제 소비처 기준의 최소 패키지 구성과 검증. React/Markdown runtime package는 필요성 검증 전 보류.
-6. Workbench IA → flow → surface, 기존 페이지 migration, Theme Studio, Specimens, Integrations, Contexts 및 Art/Craft 연구 보존.
-7. Shared Practices & Governance: 연구→검증→stable 편입, 호환성, 문서 및 릴리스 관리. 세부 lifecycle은 미확정.
-8. 설계 승인 후 implementation-plan-authoring 또는 epic-lifecycle을 통해 구현 계획 작성. 별도 승인 없이 코드 변경하지 않는다.
+1. 실제 Token inventory: 선언/생성/소비 경로, 중복/누락, shell 및 demo 소유권. Foundation과 semantic/component/local 분류.
+2. Technical Architecture: canonical definition 및 resolver schema, theme/mode/override/mapping precedence, fallback/오류/참조 검증, public token namespace, 정적 CSS와 동적 API의 parity, export 형식.
+3. Theme scope 및 CSS: nested scope, portal, SSR, print, cascade, reset, public/private override. Presentation의 class/attribute/state/anatomy 연결 계약 및 preset 해석.
+4. Package, exports 및 release 설계. 실제 소비처 기준의 최소 패키지 구성과 검증. React/Markdown runtime package는 필요성 검증 전 보류.
+5. Workbench IA → flow → surface, 기존 페이지 migration, Theme Studio, Specimens, Integrations, Contexts 및 Art/Craft 연구 보존.
+6. Shared Practices & Governance: 연구→검증→stable 편입, 호환성, 문서 및 릴리스 관리. 세부 lifecycle은 미확정.
+7. 설계 승인 후 implementation-plan-authoring 또는 epic-lifecycle을 통해 구현 계획 작성. 별도 승인 없이 코드 변경하지 않는다.
 
 ## 4. 조사 근거와 제한
 
