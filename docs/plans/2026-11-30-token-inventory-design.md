@@ -1,6 +1,6 @@
 # YamangDesign — Token Inventory & Foundation Taxonomy
 
-- Status: Foundation 논리적 분류 합의 완료 (2026-11-30). Color Palette 구성(Hybrid) 합의 완료 (2026-11-30). Color Scale 단계 및 생성 방식 합의 완료 (2026-11-30). 세부 Token 목록 및 기술 계약은 미확정.
+- Status: Foundation 논리적 분류 합의 완료 (2026-11-30). Color Palette 구성(Hybrid) 합의 완료 (2026-11-30). Color Scale 단계 및 생성 방식 합의 완료 (2026-11-30). Foundation별 세부 자원 및 값은 Vertical Slice 구현 계획 및 검증으로 이관 (2026-11-30). 기술 계약 미확정.
 - As-Is 조사 기준: `b3b400afe0bdc5abeaf9c0c199c302c7fabfc15f`.
 - [Library Distribution Architecture](./2026-11-29-library-distribution-design.md)
 - [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)
@@ -70,6 +70,8 @@ Scale 단계는 Hybrid 방식으로 구성한다. 기존 50, 100, 200, 300, 400,
 
 [Color Spaces & Scale Generation](../references/color-spaces-and-scale-generation.md)에 OKLCH의 지각적 특성, HSL과의 차이, Gamut Mapping, W3C 및 Material HCT 사례를 정리했다. OKLCH 기반 기본 생성기 및 설정 가능한 Anchor/Lightness/Chroma/Hue 규칙을 권장 방향으로 기록한다. 구체적 알고리즘, 출력 gamut, 기존 HSL 호환성 및 생성 파라미터는 비교 검증 후 결정한다.
 
-## 7. 후속 설계
+## 7. 후속 설계 (범위 축소 합의, 2026-11-30)
 
-각 Foundation 영역의 실제 자원 및 의미적 Mapping을 검토한다. Primitive / Semantic / Component / Local Value 및 소유권 구분은 기존 합의를 유지한다. 개별 Token 값, 이름, public 계약 및 Layout/Layering 세부 계약은 미확정이다. 다음 안건은 Color Scale의 생성 색공간 및 알고리즘이다.
+상위 Foundation 분류, Palette 및 Scale 확장 정책을 유지한다. 기존 구조를 초기 근거로 활용한다. Foundation별 구체적인 Token 목록과 값, 개별 Semantic Mapping, 색상 생성 알고리즘 및 실험, 남은 전수 인벤토리는 Vertical Slice 구현 계획 및 검증에서 필요한 범위부터 진행한다. OKLCH는 권장 방향으로 유지하되 실제 생성 실험은 보류한다. 접근성 및 기술적 필수 제약은 유지한다.
+
+다음 안건은 통합 Definition / Resolver / Theme 설계이다. 상위 참조 및 해석 계약에 필요한 범위만 확정한다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 따른다.
