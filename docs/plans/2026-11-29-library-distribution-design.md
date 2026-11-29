@@ -13,7 +13,7 @@
 
 YamangDesign은 디자인 데이터, 디자인 해석 로직, UI 표현 자산과 표현 명세를 제공하는 Design & Presentation Library이다. Workbench는 이를 실제 UI와 다양한 Interaction Mechanism으로 연구·검증하는 Application이다. 배포 라이브러리는 특정 Headless UI의 실행 의존성이나 범용 Interaction 구현을 제공하지 않는다. 제품은 Mechanism 선정, 설치, 상태/슬롯 연결, 접근성 및 제품 동작을 소유한다. Workbench의 실험용 구현과 배포 계약을 동일시하지 않는다.
 
-Hybrid SSOT를 채택한다. 선언적 정의(스케일, 매핑, 프리셋, 토큰 스키마)와 순수 TypeScript Resolver(색상 파생, 매핑 해석, 스타일 생성, 조합)를 각각 소유한다. 같은 값이나 규칙을 CSS/JSON/TS에 수작업으로 중복 정의하지 않는다. 선언적 정의의 물리적 저장 형식(JSON 또는 TS 데이터)은 미확정이다.
+Hybrid SSOT를 채택한다. 선언적 정의(스케일, 매핑, 프리셋, 토큰 스키마)와 순수 TypeScript Resolver(색상 파생, 매핑 해석, 스타일 생성, 조합)를 각각 소유한다. 같은 값이나 규칙을 CSS/JSON/TS에 수작업으로 중복 정의하지 않는다. 선언적 디자인 데이터의 정본은 TypeScript로 관리한다. JSON은 필요에 따라 파생한다. 구체적 Schema 및 파일 배치는 미확정이다.
 
 정적 CSS 소비와 동적 라이브러리 소비는 별도 진입점이다. CSS 소비자는 React, JS Runtime, DOM 주입, localStorage에 의존하지 않는다. 동적 소비자는 동일한 디자인 계약을 입력으로 해석하여 동일한 CSS 변수 집합을 얻는다. 정적/동적은 토큰의 의미 계층이 아니라 해석 시점의 구분이다.
 
@@ -79,6 +79,27 @@ flowchart TD
 - Product UI: 소비자가 Native HTML 또는 선택한 Headless UI의 실제 상태와 표현 계약을 연결한다. Workbench의 reference integration은 배포 의존성이 아니다.
 - Workbench: preset 편집, 저장, 실험용 토큰 및 연구용 UI 소유. 배포 라이브러리를 역으로 의존하게 하지 않는다.
 
+### 3.1. TypeScript / CSS 책임 경계 (합의, 2026-11-30)
+
+Resolution Time과 Render Time을 구분한다. 디자인 시스템이 결정하는 값 및 구성은 TypeScript에서 정의하고 해석한다. 브라우저 환경에서 결정되는 실제 표현은 CSS로 처리한다.
+
+| 자산 | 책임 |
+| --- | --- |
+| TypeScript (Design Definition & Resolution) | 소비자가 구성할 수 있는 디자인 값, 참조, 파생, 조합, 표현 축과 선택지, 기계 판독 가능한 계약 및 검증 |
+| Generated CSS | 해석된 디자인 데이터와 프로그램으로 생성해야 하는 표현 규칙의 CSS 산출물. 직접 수정하지 않는다. |
+| Authored CSS (Browser-native Presentation) | 실제 요소에 디자인 자원을 적용하는 규칙, DOM 구조 및 브라우저 환경에 따른 표현, 외부에 공개하지 않는 구현 값 |
+
+| 대상 | TypeScript | CSS |
+| --- | --- | --- |
+| Foundation / Theme | Color, Typography, Density, Shape, Surface, Motion의 디자인 값과 구성 해석 | 색상, 문자, 공간, 형태, 표면 및 움직임의 실제 적용 |
+| Recipe / Variant | 선택 가능한 축, 선택지, preset, 기계 판독 가능한 계약 | 선택된 표현의 적용 |
+| Anatomy / Visual State | 표현 영역 및 상태 계약 | selector, hover/focus 등 시각적 반응 |
+| Composition | 구성 옵션 및 제약 | Flex/Grid, 요소 간 배치 및 관계 |
+| Responsive | 공개 breakpoint 규격 | Media/Container Query 등의 브라우저 조건 |
+| Local Value | 별도 공개 계약이 필요한 경우에만 token화 | 외부에서 구성하지 않는 구현상의 값 |
+
+소비자가 Recipe의 표현 규칙 자체를 생성·변경하는 계약을 제공한다면 해당 설정을 TypeScript가 소유하고 필요한 CSS를 생성한다. TypeScript의 breakpoint를 CSS query에 연결하는 경우 빌드 시 필요한 표현 규칙을 생성한다. CSS custom property, calc(), color-mix() 등 브라우저 기능을 사용할 수 있으며 동일한 디자인 결정을 TS와 CSS에 중복 정의하지 않는다. 자체 범용 CSS DSL을 도입할 필요는 없다. 실제 상호작용 상태의 결정과 DOM/slot 연결은 소비 제품의 Mechanism 책임이다. 정적/동적 결과의 동등성은 동일한 해석 계약을 대상으로 하며 실제 layout 및 computed style 전체를 TS로 재현한다는 의미가 아니다.
+
 ## 4. 정적 제공과 동적 제공
 
 | 자산 | Static (build-time) | Dynamic (runtime / programmatic) |
@@ -133,7 +154,7 @@ Public CSS token 이름과 의미 역시 API로 취급한다. 제거/변경에�
 | Anatomy | trigger, content, item 등 의미 있는 표현 영역 | 실제 DOM/slot 매핑 |
 | Specification | 시각 상태, 배치, composition 및 사용 지침 | 상호작용 및 접근성 검증 |
 
-CSS, typed TS 조회 및 JSON metadata를 동일 표현 정의에서 제공할 수 있는지 검토한다. 모든 표현을 JSON DSL로 만드는 것은 요구하지 않는다. CSS 자체가 적절한 원본인 경우 이를 허용하고 metadata 및 class 계약의 중복·불일치를 방지한다. 단순 token 소비와 recipe 소비 모두 가능해야 한다.
+CSS, typed TS 조회 및 JSON metadata를 동일 표현 정의에서 제공할 수 있는지 검토한다. 모든 표현을 JSON DSL로 만드는 것은 요구하지 않는다. 브라우저 표현 규칙은 §3.1의 Authored CSS 정책을 따르며, metadata 및 class 계약의 중복·불일치를 방지한다. 단순 token 소비와 recipe 소비 모두 가능해야 한다.
 
 외부 Headless UI별 data attribute를 공용 recipe에 무분별하게 추가하지 않는다. 의미 있는 표현 상태를 정의하고 소비자가 연결한다. 상태들은 동시에 존재할 수 있으며 focus/pressed/selected/disabled 등의 우선순위와 조합을 별도 설계한다. anatomy는 DOM 계층을 강제하지 않으며 라이브러리별 기능 차이를 숨기는 universal adapter를 만들지 않는다. CSS만으로 제공할 수 없는 focus trap, dismiss, collection selection, keyboard navigation, ARIA, portal routing 등은 제품의 mechanism 책임이다. YamangDesign은 contrast/focus 표현, reduced-motion 및 사용 명세에 대한 책임을 유지한다.
 
