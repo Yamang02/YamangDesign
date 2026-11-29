@@ -126,6 +126,10 @@ Specimens와 Integrations는 독립 Lv1으로 두지 않는다. 대표 Specimen�
 
 Playground는 기본 Vertical Stack Canvas를 제공하며 Layout, UI Pattern, Content 블록을 직접 추가할 수 있다. Layout(Stack, Row, Grid 등)은 배치 및 관계를 담당하고 중첩할 수 있다. UI Pattern은 Recipe 및 Composition을 활용하며 자체 Composition이 허용하는 내부 영역에 자식을 포함할 수 있다. Content는 검증에 필요한 텍스트 및 이미지 등의 콘텐츠를 담당한다. Layout을 먼저 추가해야 하는 순서를 강제하지 않으며 Grid는 Layout의 한 종류이다. 블록의 추가·삭제·순서 및 소속 변경, 기존 블록의 Layout 그룹화, 필요한 배치 속성 및 표현 조건 변경을 지원하는 방향을 채택한다. 자유 좌표 및 픽셀 배치, 임의 DOM/CSS 편집, 사용자 정의 Interaction 제작, 완성 애플리케이션 생성은 초기 범위에서 제외한다. 구체적인 블록 목록, 중첩 제약, 비교 단위, 저장 형식, 편집 조작 및 Surface는 후속 설계에서 결정한다.
 
+### 4.9. Contexts의 책임 및 상세 페이지 구성 (합의, 2026-11-30)
+
+Contexts는 일반적인 Use Case에서 여러 UI Pattern이 조합되는 방식과 디자인 결정이 사용 경험에 미치는 영향을 탐구하는 시각적 사례 중심의 가이드이다. 완성 화면 전시나 자유 편집을 주된 목적으로 하지 않는다. 상세 페이지는 상단에 해당 Use Case의 Representative Example(대표 UI 조합)을 먼저 제시하고, 이어지는 Description에서 중요한 디자인 요소별 설명, UI 비교 사례, 선택 기준 및 장단점, 관련 Library 자원 연결을 제공한다. 기존 Foundation, Functional/Perceptual Pattern, Recipe 및 Composition을 참조하며 별도의 디자인 요소 taxonomy를 강제하지 않는다. Controls는 기본 필수 요소가 아니며 Motion, Responsive 등 직접 조작이 이해 또는 검증에 실질적으로 도움이 되는 경우에 선택적으로 제공한다. 기존 Layouts 및 Context 자산은 이러한 학습·검증 목적에 맞게 이관을 검토한다. Use Case의 구체적인 분류 및 목록, 세부 Surface와 비교 사례의 구현 방식은 미확정이다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
