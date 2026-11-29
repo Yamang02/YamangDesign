@@ -141,6 +141,8 @@ Native HTML + React Aria Components(RAC)를 Workbench의 기본 구현 체계로
 
 ## 9. 세부 설계 및 검증 순서
 
+초기 구현 및 배포는 Vertical Slice 전략을 채택한다(2026-11-30). 대표 사례로 Foundation부터 실제 소비까지 연결을 검증한다. 세부 정책은 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)을 따르며 초기 구현 대상과 순서는 기술 설계 이후 확정한다.
+
 1. Token inventory: 실제 선언/생성/소비 경로, 누락/중복, shell 및 demo 소유권 분류.
 2. Definition/Resolver 계약: Global/Semantic/Component, palette/style/mode/density/typography, precedence 및 validation.
 3. Resolved contract 및 export: CSS-only와 JS 경로의 동등성, JSON 및 DTCG export 범위.
