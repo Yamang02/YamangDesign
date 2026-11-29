@@ -1,6 +1,6 @@
 # YamangDesign — Pattern Systemization
 
-- Status: 부분 합의 (2026-11-29). Variant의 다축 구성, 자유 조합 및 Preset 제공 정책, Anatomy 및 Visual State 정책, Recipe / Composition 책임 구분 및 Token 계층 및 Realization 용어 정책 확정. Pattern Specification 최소 구성 및 명세 책임 합의 완료 (2026-11-30). 대표 Specimen 선정 및 검증 기준 합의 완료 (2026-11-30). 나머지 세부 계약은 검토안.
+- Status: 부분 합의 (2026-11-29). Variant의 다축 구성, 자유 조합 및 Preset 제공 정책, Anatomy 및 Visual State 정책, Recipe / Composition 책임 구분 및 Token 계층 및 Realization 용어 정책 확정. Pattern Specification 최소 구성 및 명세 책임 합의 완료 (2026-11-30). 대표 Specimen 선정 및 검증 기준 합의 완료 (2026-11-30). 초기 구현 및 배포 전략(Vertical Slice) 합의 완료 (2026-11-30). 세부 기술 계약 및 초기 대상은 미확정.
 - [Shared Language](./2026-11-29-shared-language-design.md)
 - [Functional Pattern Inventory](./2026-11-29-functional-pattern-inventory-design.md)
 - [Perceptual Pattern Inventory](./2026-11-29-perceptual-pattern-inventory-design.md)
@@ -145,6 +145,21 @@ Recipe마다 일반적인 실제 사용 맥락을 대표하는 Specimen 하나�
 
 Button의 Native HTML, Select/Dialog의 RAC, Form Field의 Native HTML 또는 RAC, Card의 Native HTML은 설명용 예시이며 개별 구현체 선정은 미확정이다. 검증 자동화, Workbench UI, 세부 검증 절차는 후속 설계에서 결정한다.
 
-## 8. 후속 검토
+## 8. 초기 구현 및 배포 전략 (합의, 2026-11-30)
 
-다음 안건은 초기 구현/배포 우선순위이다. 이후 Preset override 및 기본값 해석, 접근성·기술적 필수 제약의 검증 방식, Anatomy 및 Visual State의 물리적 연결 계약, Recipe/Composition의 물리적 제공 계약을 검토한다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다. Library의 Mechanism 독립성과 Density 기반 상대 크기 정책을 유지한다. 구현이나 CSS 변경은 수행하지 않는다.
+Vertical Slice를 채택한다. Foundation 전체 또는 특정 제품의 UI 전체를 먼저 완성하는 것을 요구하지 않는다. 대표 사례를 통해 Foundation → Definition / Resolver → Recipe / Composition → Workbench Specimen → Library Distribution → Consumer Integration의 연결을 조기에 검증한다. 각 사례에 필요한 자산을 구축하고 검증 결과와 실제 소비 제품의 요구에 따라 확장한다.
+
+| 초기 검증 대상 후보 | 주요 검증 가치 |
+| --- | --- |
+| Button | Variant Axis, Preset, Density |
+| Form Field | Anatomy, Composition, Validation |
+| Select | 복합 Visual State, Mechanism Binding |
+| Dialog | Overlay, Portal, Theme Scope |
+| Card | Style, Surface, Elevation |
+| Typography | 정보 위계, 콘텐츠 표현 |
+
+위 목록은 기존 Functional Pattern Inventory에 근거한 후보이며 초기 구현 범위, 순서 또는 배포 목록의 확정이 아니다. 소비처 전수 조사 결과가 아니며 구체적인 대상은 Technical Architecture 설계 이후 실제 사용 근거와 표현 계약 검증 가치를 바탕으로 확정한다. 현재 합의는 전략에 한정되며 구현 승인을 의미하지 않는다.
+
+## 9. 후속 검토
+
+다음 안건은 실제 Token Inventory이다. 이후 Technical Architecture에서 Preset override 및 기본값 해석, 접근성·기술적 필수 제약의 검증 방식, Anatomy 및 Visual State의 물리적 연결 계약, Recipe/Composition의 물리적 제공 계약을 검토한다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다. Library의 Mechanism 독립성과 Density 기반 상대 크기 정책을 유지한다. 구현이나 CSS 변경은 수행하지 않는다.
