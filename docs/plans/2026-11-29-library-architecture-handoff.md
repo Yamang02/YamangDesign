@@ -17,7 +17,7 @@
 | 03 Shared Language | [Shared Language](./2026-11-29-shared-language-design.md) | 초기 용어 정의 합의 완료 |
 | 04 Functional Pattern Inventory | [Functional Pattern Inventory](./2026-11-29-functional-pattern-inventory-design.md) | 초기 14개 Family 분류 합의 |
 | 05 Perceptual Pattern Inventory | [Perceptual Pattern Inventory](./2026-11-29-perceptual-pattern-inventory-design.md) | 초기 10개 Family 분류 합의 |
-| 06 Pattern Systemization | [Pattern Systemization](./2026-11-29-pattern-systemization-design.md) | 부분 합의, Specification 최소 구성 합의 완료; 대표 Specimen 선정 기준부터 재개 |
+| 06 Pattern Systemization | [Pattern Systemization](./2026-11-29-pattern-systemization-design.md) | 부분 합의, Specification 최소 구성 및 대표 Specimen 선정·검증 기준 합의 완료; 초기 구현/배포 우선순위부터 재개 |
 | 07 Technical Architecture | [Library Distribution Architecture](./2026-11-29-library-distribution-design.md) | 상위 방향 합의, 세부 계약 미확정 |
 | 08 Pattern Library & Workbench | [Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md) | 책임 및 기본 Mechanism 합의, IA/flow/surface 미확정 |
 | 09 Shared Practices & Governance | 별도 설계 예정 | 미확정 |
@@ -45,13 +45,17 @@
 
 2026-11-30 합의: Identity / Purpose / Context를 공통 최소 명세로 요구하고 나머지는 실제 표현 책임에 따라 확장한다. Usage Specification / Expression Contract / Resolved Presentation의 책임을 구분하며 동일 정의의 수작업 중복을 방지한다. 세부 정책과 사례는 Pattern Systemization 문서를 따른다. 구체적인 파일 형식과 Schema는 기술 설계에서 결정한다.
 
-### 즉시 재개: 대표 Specimen 선정 및 검증 기준
+### 완료: 대표 Specimen 선정 및 검증 기준
 
-Recipe별 하나의 대표 Specimen 정책을 유지하며 선정 및 검증 기준을 검토한다.
+2026-11-30 합의: 일반적인 실제 사용 맥락을 대표하는 Specimen을 Recipe별 하나 선정한다. 표현 조건의 조합 및 변경은 Workbench 공통 기능으로 지원한다. 검증 기준 및 예외는 Pattern Systemization 문서를 따른다.
+
+### 즉시 재개: 초기 구현/배포 우선순위
+
+실제 사용 근거와 표현 계약의 검증 가치를 기준으로 초기 범위를 검토한다.
 
 ### 이후 설계 순서 (권장, 세부 순서는 논의에 따라 조정)
 
-1. 대표 Specimen 선정 및 검증 기준. 초기 구현/배포 우선순위는 근거 기반으로 검토한다.
+1. 초기 구현/배포 우선순위는 근거 기반으로 검토한다.
 2. 실제 Token inventory: 선언/생성/소비 경로, 중복/누락, shell 및 demo 소유권. Foundation과 semantic/component/local 분류.
 3. Technical Architecture: canonical definition 및 resolver schema, theme/mode/override/mapping precedence, fallback/오류/참조 검증, public token namespace, 정적 CSS와 동적 API의 parity, export 형식.
 4. Theme scope 및 CSS: nested scope, portal, SSR, print, cascade, reset, public/private override. Presentation의 class/attribute/state/anatomy 연결 계약 및 preset 해석.
