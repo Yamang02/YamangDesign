@@ -39,6 +39,8 @@ Style의 관여 범위에는 Shape, Stroke, Elevation, Material, Typography, Mot
 
 Palette와 Semantic Mapping의 책임을 독립적으로 정의한다. Palette는 기본 Semantic Mapping을 권장 설정으로 제안할 수 있으며 소비 제품은 독립적인 Mapping을 선택 또는 교체할 수 있다. Palette 생성과 의미 해석은 논리적으로 구분한다. Mapping의 전체 교체와 부분 override, 적용 우선순위, 누락된 역할과 참조의 오류 처리, Mode별 Mapping은 후속 설계에서 확정한다.
 
+Palette 구성은 Hybrid 방식을 채택한다. 기존 5색 구성을 기본 Preset으로 보존하며 색상 자원의 명칭 및 개수를 고정하지 않는다. 세부 정책은 [Token Inventory & Foundation Taxonomy](./2026-11-30-token-inventory-design.md)를 따른다.
+
 As-Is: `src/domain/palettes/index.ts`의 createPalette는 색상 파생 및 neutral override와 bgStrategy/default mapping 및 palette mapping 병합을 함께 수행한다. 이 결합은 후속 정비 대상이다. 기존 preset의 디자인 의도는 보존한다.
 
 ### System Color
@@ -134,4 +136,4 @@ Integration은 Anatomy, Variant, Visual State 등의 표현 계약을 실제 구
 
 ## 3. 후속 검토
 
-초기 Shared Language 정의는 합의 완료이다. Pattern Specification의 최소 구성 및 명세 책임을 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)에서 합의했다. 대표 Specimen 선정 및 검증 기준도 같은 문서에서 합의했다. 초기 구현/배포 전략은 Vertical Slice로 합의했다. 실제 Token Inventory부터 이어서 검토한다. Mode별 Mapping 및 조합 우선순위, 실제 Token inventory, 물리적 연결 계약은 후속 기술 설계에서 확정한다. 실제 사례와 검증에서 용어의 적합성을 재검토할 수 있다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다.
+초기 Shared Language 정의는 합의 완료이다. Pattern Specification의 최소 구성 및 명세 책임을 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)에서 합의했다. 대표 Specimen 선정 및 검증 기준도 같은 문서에서 합의했다. 초기 구현/배포 전략은 Vertical Slice로 합의했다. Foundation 분류와 Palette 구성을 합의했다. Color Scale의 단계 및 색상 생성 방식부터 이어서 검토한다. Mode별 Mapping 및 조합 우선순위, 실제 Token inventory, 물리적 연결 계약은 후속 기술 설계에서 확정한다. 실제 사례와 검증에서 용어의 적합성을 재검토할 수 있다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다.
