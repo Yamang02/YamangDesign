@@ -1,6 +1,6 @@
 # YamangDesign — Shared Language
 
-- Status: 부분 합의. Style / Style Preset 및 Palette / Semantic Mapping 관련 정의 확정 (2026-11-29). 나머지 용어와 기술 계약은 검토안.
+- Status: 부분 합의. Style / Style Preset 및 Palette / Semantic Mapping / System Color 관련 정의 확정 (2026-11-29). 나머지 용어와 기술 계약은 검토안.
 - [Purpose & Values](./2026-11-29-purpose-and-values-design.md)
 - [Design Principles](./2026-11-29-design-principles-design.md)
 - [Methodology](../references/design-systems-kholmatova.md)
@@ -37,9 +37,19 @@ Style의 관여 범위에는 Shape, Stroke, Elevation, Material, Typography, Mot
 | Semantic Role | 디자인 요소가 담당하는 의미적 역할 |
 | Semantic Mapping | 색상 자원을 Semantic Role에 연결하는 규칙 |
 
-Palette와 Semantic Mapping의 책임을 독립적으로 정의한다. Palette는 기본 Semantic Mapping을 권장 설정으로 제안할 수 있으며 소비 제품은 독립적인 Mapping을 선택 또는 교체할 수 있다. Palette 생성과 의미 해석은 논리적으로 구분한다. Mapping의 전체 교체와 부분 override, 적용 우선순위, 누락된 역할과 참조의 오류 처리, Mode별 Mapping 및 System Color의 소유권은 후속 설계에서 확정한다.
+Palette와 Semantic Mapping의 책임을 독립적으로 정의한다. Palette는 기본 Semantic Mapping을 권장 설정으로 제안할 수 있으며 소비 제품은 독립적인 Mapping을 선택 또는 교체할 수 있다. Palette 생성과 의미 해석은 논리적으로 구분한다. Mapping의 전체 교체와 부분 override, 적용 우선순위, 누락된 역할과 참조의 오류 처리, Mode별 Mapping은 후속 설계에서 확정한다.
 
 As-Is: `src/domain/palettes/index.ts`의 createPalette는 색상 파생 및 neutral override와 bgStrategy/default mapping 및 palette mapping 병합을 함께 수행한다. 이 결합은 후속 정비 대상이다. 기존 preset의 디자인 의도는 보존한다.
+
+### System Color
+
+System Color는 Error, Warning, Success, Info 등의 기능적 의미를 표현하기 위한 색상 자원이다. System Color Palette는 브랜드 Palette와 독립적으로 구성하고 Theme 구성 시 선택 또는 교체할 수 있도록 한다.
+
+System Color Palette는 색상 자원을 제공하며 Semantic Mapping은 해당 자원을 의미적 역할에 연결한다. 브랜드 Palette에서 System Color의 값을 파생하도록 강제하지 않는다. 기본 System Color Preset을 제공할 수 있다.
+
+As-Is: [system-colors.ts](../../src/domain/tokens/global/system-colors.ts)는 default 및 muted preset과 50/500/700 scale을 정의한다. [system color variables](../../src/domain/tokens/system-colors.ts)와 [ThemeTokenSet](../../src/domain/themes/token-set.ts)은 각각 --sys-color-* 및 --ds-color-feedback-* 경로를 제공한다. 동일 의미의 색상 자원과 mapping을 일관되게 해석하도록 정비한다.
+
+기존 scale 단계 유지 여부, namespace 통합 여부, Mode별 mapping, override 순서 및 구체적인 색상값은 후속 Token Architecture에서 확정한다. 이 합의는 기능적 의미를 색상만으로 전달하거나 접근성 검증 없이 조합을 허용하는 것을 의미하지 않는다.
 
 ## 3. 나머지 용어 검토안
 
@@ -67,4 +77,4 @@ As-Is: `src/domain/palettes/index.ts`의 createPalette는 색상 파생 및 neut
 
 ## 4. 다음 검토
 
-System Color의 의미와 소유권 및 Mode별 Mapping을 검토한다. 그 후 Theme / Mode / Preset의 구성 관계를 검토한다. 실제 토큰 인벤토리 및 패턴 조사에서 용어의 적합성을 재검증한다.
+Mode별 Mapping 및 Theme / Mode / Preset의 구성 관계를 검토한다. 실제 토큰 인벤토리 및 패턴 조사에서 용어의 적합성을 재검증한다.
