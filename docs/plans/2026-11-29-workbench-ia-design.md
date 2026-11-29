@@ -87,6 +87,18 @@ Library의 Lv1은 소비 목적 중심의 혼합형 구조를 채택한다. 관�
 
 맥락 기반 학습과 단계적 정보 노출을 채택한다. Discovery(빠른 자산 탐색), Reference(표현 계약과 사용법), Explanation(설계 원리, 판단 근거, 비교 사례 및 주의사항)의 정보 깊이를 구분한다. 이는 물리적 IA 계층이나 페이지 수를 강제하지 않는다. 설명의 분량을 일률적으로 제한하거나 학습 내용을 제거하지 않는다. 자산에서 관련 학습 내용으로 접근할 수 있게 하고 독립적인 학습 가치가 있는 콘텐츠는 Article로 관리한다. 동일 설명을 자산별로 중복 작성하지 않는다. 좁은 Popover를 심층 학습의 주요 Surface로 사용하지 않는다. 독립 Learn 영역의 필요성, Article의 탐색 위치, Callout/Accordion/Side Panel/Article 등의 구체적인 Surface는 미확정이며 후속 IA 및 Surface 설계에서 결정한다.
 
+### 4.5. Library 자산 탐색 및 상세 경험 (합의, 2026-11-30)
+
+Library는 목록(Catalog)에서 자산을 탐색하고 개별 상세 페이지에서 표현 확인, 조작, 검사, 사용 및 학습을 지원한다. Reicon의 목록/상세 및 Preview/Controls 분리 경험을 참고한다. 상세 페이지의 기본 구성은 상단의 표현 확인·조작 영역과 하단의 설명·학습 영역이다.
+
+- Preview: 현재 표현 및 동작 확인.
+- Controls: 해당 자산에 필요한 표현 조건 변경.
+- Inspector: 지정된 표현 대상의 핵심 표현 속성, 관련 Token 및 현재 적용값을 읽기 전용으로 확인한다. Controls 변경을 반영한다. 초기에는 전체 DOM을 선택하는 범용 개발자도구를 구현하지 않는다. Preview와 연계하여 기본 노출하고 별도 Accordion을 강제하지 않는다.
+- Usage: 적용 방법 및 사용 코드 확인·복사. 기본적으로 접힌 Accordion으로 제공한다. 대표 Mechanism의 예제를 활용하며 모든 Framework별 구현체 생성 및 완성 Component의 Export는 초기 범위로 요구하지 않는다. 기존 Library 배포 계약과 Mechanism 독립성을 유지한다.
+- Description / Anatomy / Design Rationale / Related Articles: 목적과 분류, 구성, 설계 원리와 근거 및 관련 학습 콘텐츠를 하단에서 제공한다. 다이어그램, 비교 시각자료, 주석 사례 및 필요한 Interactive Demo를 중심으로 설명하고 텍스트로 근거를 보충한다.
+
+위 구성은 자산별 필요에 따라 생략·확장 가능한 기본 패턴이다. Library 내 개별 자산의 제한적 표현 조건 조작을 허용한다. Workbench의 복수 자산 조합, Theme 편집 및 검증 책임은 유지한다. 정확한 Layout, 반응형 배치, 검사값 추출 계약, 코드 생성 및 Export의 상세 범위와 다른 영역에서의 Inspector 적용은 후속 Flow/Surface 및 구현 계획에서 결정한다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
