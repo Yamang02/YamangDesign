@@ -60,4 +60,4 @@ YamangDesign 조사 기준 commit: 01802aae1c3feb51056fd6d77845f2c61f3475ee. Cli
 
 ## 5. 후속 설계
 
-Perceptual Pattern Inventory에서 표현 목적 및 반복 표현을 조사한다. Pattern Systemization에서 중복/변형, 실제 사용 맥락, Recipe/Composition 경계, 대표 Specimen 및 우선순위를 검토한다. Workbench는 Native HTML + RAC를 기본으로 하며 실질적인 차이 검증에 한해 다른 Mechanism을 추가한다. 공용 Library는 Mechanism 독립성을 유지한다.
+Perceptual Pattern Inventory에서 표현 목적 및 반복 표현을 조사한다. Pattern Systemization에서 중복/변형, 실제 사용 맥락, Recipe/Composition 경계, 대표 Specimen 및 초기 구현/배포 전략을 검토했다. 선정 정책 및 Vertical Slice 전략은 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)을 따르며 개별 Recipe의 초기 범위와 우선순위는 미확정이다. Workbench는 Native HTML + RAC를 기본으로 하며 실질적인 차이 검증에 한해 다른 Mechanism을 추가한다. 공용 Library는 Mechanism 독립성을 유지한다.
