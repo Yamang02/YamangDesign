@@ -1,6 +1,6 @@
 # YamangDesign — Workbench IA & UI Direction
 
-- Status: 검토안 (Library/Workbench 책임 분리는 합의, 메뉴/레이아웃/명칭은 미확정).
+- Status: Library/Workbench 책임 분리 및 Lv0 IA 합의 완료 (2026-11-30). Lv1 이하 IA, Flow, Surface, 실제 routes 및 layout은 미확정.
 - Baseline: master `5dbb4adfe7dd9cdf100ba93b1e8ba01bf6a43727`.
 - Parent: [Library Distribution Architecture](./2026-11-29-library-distribution-design.md).
 - Scope: 정보 구조와 주요 사용자 흐름, UI surface 가안. 구현 및 시각 디자인 확정 아님.
@@ -39,9 +39,24 @@
 | 단일 사이트, 소비와 연구를 목적별로 분리 (추천) | 기존 호스팅 유지, 책임 명확 | 탐색 재구성 및 metadata 필요 |
 | 문서 사이트와 Workbench 별도 앱 | 릴리스/접근 분리 | 초기 운영·배포 비용 증가 |
 
-추천안은 단일 Workbench 사이트 내부에서 Library와 Research를 명확한 목적별 영역으로 구성하는 것이다. 별도 앱/도메인은 검증된 필요가 있을 때 결정한다.
+합의안은 단일 사이트 내부에서 사용(Library), 검증(Workbench), 연구(Research)를 목적별로 구분하는 것이다. 별도 앱/도메인은 검증된 필요가 있을 때 결정한다.
 
-## 4. Target IA 가안
+## 4. Target IA
+
+### 4.1. Lv0 (합의, 2026-11-30)
+
+| 영역 | 목적 |
+| --- | --- |
+| Home | 소비 시작 및 연구 진입 |
+| Library | 배포 자산 탐색 및 제품 적용 |
+| Workbench | 디자인 자산 조합 및 실제 표현 검증 |
+| Research | 실험적 표현 및 디자인 탐구 |
+
+위 네 영역의 정보 구조를 합의한다. 실제 navigation 배치 및 routes는 미확정이다.
+
+### 4.2. Lv1 이하 (기존 검토안, 미합의)
+
+다음 트리는 논의 출발점이며 하위 분류를 확정하지 않는다.
 
 ```text
 Home
@@ -62,7 +77,7 @@ Research
   Art
 ```
 
-상기 구조는 의미적 분류이며 top-level Navigation 개수/명칭 및 실제 routes를 확정하지 않는다. Home은 소비 시작과 연구 진입을 구분한다. Library는 stable/public 계약의 탐색 및 사용 문서, Workbench는 조작 가능한 실험, Research는 배포 계약 밖의 탐구를 소유한다. 동일 recipe의 명세는 한 곳에서 소유하고 specimen/experiment는 참조한다. Pattern은 범용 composition 명세를 의미하며 제품의 완성 UI 배포를 의미하지 않는다.
+상기 트리의 Lv0만 합의했다. Lv1 이하 명칭, 분류, 계층, 실제 routes는 미확정이다. Home은 소비 시작과 연구 진입을 구분한다. Library는 stable/public 계약의 탐색 및 사용 문서, Workbench는 조작 가능한 실험, Research는 배포 계약 밖의 탐구를 소유한다. 동일 recipe의 명세는 한 곳에서 소유하고 specimen/experiment는 참조한다. Pattern은 범용 composition 명세를 의미하며 제품의 완성 UI 배포를 의미하지 않는다.
 
 ## 5. 기존 콘텐츠 대응 가안
 
@@ -122,4 +137,4 @@ Workbench의 자체 theme/state/storage, routing, inspector와 library의 defini
 
 검증 후보: 소비자는 실험 자산과 stable 자산을 구분; 동일 recipe가 서로 다른 mechanism에서 실제로 동작; 변경된 preview theme이 다른 preview와 chrome에 누출되지 않음; 기존 연구 콘텐츠 보존; library 배포 의존성에 Headless UI 미포함.
 
-이 문서의 메뉴, 명칭 및 layout은 제안이며 확정된 UI 또는 구현 완료 상태가 아니다.
+Lv0만 합의된 상태이다. 하위 IA, Flow, Surface 및 layout은 검토안이며 구현 완료 상태가 아니다.
