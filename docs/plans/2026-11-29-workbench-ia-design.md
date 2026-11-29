@@ -5,6 +5,8 @@
 - Parent: [Library Distribution Architecture](./2026-11-29-library-distribution-design.md).
 - Scope: 정보 구조와 주요 사용자 흐름, UI surface 가안. 구현 및 시각 디자인 확정 아님.
 
+- Methodology: [Alla Kholmatova — Design Systems](../references/design-systems-kholmatova.md). 상위 설계 방법론으로 채택하며 세부 기술 구조 및 IA는 프로젝트 적용 가안이다.
+
 ## 1. As-Is
 
 [nav-categories.ts](../../src/app/config/nav-categories.ts)와 [App.tsx](../../src/App.tsx) 기준 메뉴:

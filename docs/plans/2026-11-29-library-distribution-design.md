@@ -5,6 +5,8 @@
 - Reference consumer: Portfolio Public, Portfolio Admin, Company, ClipPro (`design/clip-working-context`, `321294c3bb2b8ece3bd4cd969b01c2643607a367`).
 - Scope: architecture review and distribution contract. 기존 docs/design 및 구현은 현재 상태의 기준으로 유지한다.
 
+- Methodology: [Alla Kholmatova — Design Systems](../references/design-systems-kholmatova.md). 상위 설계 방법론으로 채택하며 세부 기술 구조 및 IA는 프로젝트 적용 가안이다.
+
 ## 1. 목표 및 합의
 
 YamangDesign은 디자인 데이터, 디자인 해석 로직, UI 표현 자산과 표현 명세를 제공하는 Design & Presentation Library이다. Workbench는 이를 실제 UI와 다양한 Interaction Mechanism으로 연구·검증하는 Application이다. 배포 라이브러리는 특정 Headless UI의 실행 의존성이나 범용 Interaction 구현을 제공하지 않는다. 제품은 Mechanism 선정, 설치, 상태/슬롯 연결, 접근성 및 제품 동작을 소유한다. Workbench의 실험용 구현과 배포 계약을 동일시하지 않는다.
