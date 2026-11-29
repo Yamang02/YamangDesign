@@ -165,9 +165,21 @@ ClipPro의 regular/compact control scale, action primitive, field adornment, dia
 
 Markdown typography, heading, table, code, callout, disclosure 등의 표현은 동일 token/recipe contract를 소비한다. Parsing/rendering, sanitization, extension 및 editor 실행 구현의 공용 package 제공은 별도 수요 확인 전 보류한다. Asset resolver 및 제품 도메인 renderer는 제품 소유이다.
 
-## 7. 배포 구조 가안 및 보류
+## 7. Package / Distribution (합의, 2026-11-30)
 
-core / styles 및 apps/workbench를 우선 검토한다. core는 순수 정의/해석, styles는 정적 token CSS 및 presentation recipe 제공 후보이다. styles를 core의 subpath로 제공할지 별도 package로 제공할지는 설치 의존성, 독립 버전 필요성, CSS 소비자 검증 결과에 따라 결정한다. react/markdown 실행 package는 초기 기본 범위에서 제외하고 필요성이 검증될 때 별도 논의한다. 초기부터 개념별 package를 만들지 않는다. npm, ESM, TS declaration, 명시적 exports, CSS side-effect 보존, pnpm workspace, SemVer/Changesets, GitHub Actions 및 Pages는 검토 후보이다. Registry 이름/권한 및 build tool은 미확정이다. Workbench의 기본 Mechanism은 Native HTML + RAC로 합의했다. 배포 core/styles는 React 및 Headless UI에 대한 필수/peer dependency를 갖지 않는다.
+초기에는 단일 배포 Package와 독립 Workbench Application을 하나의 Workspace에서 관리한다. Definition/Resolver, Generated/Authored CSS, Presentation Metadata, Exporter의 논리적 책임은 분리하되 개별 Package로 분리하지 않는다. Subpath Exports로 소비 목적별 진입점을 제공한다. Core/Styles의 독립 배포 필요성이 검증되면 분리를 검토한다. Foundation별 Package 분리는 초기 범위에 포함하지 않는다.
+
+| 영역 | 채택 기술 |
+| --- | --- |
+| Workspace | pnpm |
+| 배포 | npm Registry |
+| Module | ESM 및 TypeScript Declaration |
+| 진입점 | 명시적 Subpath Exports |
+| 버전 관리 | SemVer 및 Changesets |
+| CI/CD | GitHub Actions |
+| Workbench 호스팅 | GitHub Pages |
+
+Package 명칭, 내부 폴더명, 정확한 subpath, Registry 권한 및 build tool은 미확정이다. CSS side-effect 보존 및 clean consumer 설치 검증을 구현 계획에 포함한다. React/Markdown 실행 Package는 필요성 검증 전 보류한다. 배포 Package는 React 및 Headless UI 필수/peer dependency를 갖지 않는다. Workbench는 Native HTML + RAC를 기본으로 하고 공개 배포 계약을 소비한다.
 
 Public CSS token 이름과 의미 역시 API로 취급한다. 제거/변경에는 호환성 정책이 필요하다. JSON/manifest/schema와 라이브러리 버전 간 정합성을 검증한다. CDN, Source Registry, Figma, MCP는 후속 검토이며 backend 구축은 현재 요구하지 않는다.
 
@@ -208,7 +220,7 @@ Native HTML + React Aria Components(RAC)를 Workbench의 기본 구현 체계로
 
 1. Definition / Resolver / Theme: 상위 계약 합의 완료(§3.1~3.3).
 2. Presentation / CSS / Export: 상위 계약 합의 완료(§8.1).
-3. Package / Distribution: 최소 package 경계, exports, versioning 및 배포/소비 검증.
+3. Package / Distribution: 상위 계약 합의 완료(§7).
 4. Workbench IA / Flow / Surface: 연구 및 검증 경험, 기존 페이지 및 실험 기능 보존. [Workbench IA 설계안](./2026-11-29-workbench-ia-design.md) 참조.
 5. Governance: 최소 운영, 호환성 및 릴리스 정책.
 
