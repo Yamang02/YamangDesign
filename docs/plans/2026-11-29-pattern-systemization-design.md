@@ -1,6 +1,6 @@
 # YamangDesign — Pattern Systemization
 
-- Status: 부분 합의 (2026-11-29). Variant의 다축 구성, 자유 조합 및 Preset 제공 정책, Anatomy 및 Visual State 정책, Recipe / Composition 책임 구분 및 Token 계층 및 Realization 용어 정책 확정. Pattern Specification과 나머지 세부 계약은 검토안.
+- Status: 부분 합의 (2026-11-29). Variant의 다축 구성, 자유 조합 및 Preset 제공 정책, Anatomy 및 Visual State 정책, Recipe / Composition 책임 구분 및 Token 계층 및 Realization 용어 정책 확정. Pattern Specification 최소 구성 및 명세 책임 합의 완료 (2026-11-30). 나머지 세부 계약은 검토안.
 - [Shared Language](./2026-11-29-shared-language-design.md)
 - [Functional Pattern Inventory](./2026-11-29-functional-pattern-inventory-design.md)
 - [Perceptual Pattern Inventory](./2026-11-29-perceptual-pattern-inventory-design.md)
@@ -9,7 +9,47 @@
 
 Functional Pattern과 Perceptual Pattern을 Pattern Specification으로 연결하고 Recipe 및 Composition을 통해 표현 계약을 제공한다. Reference Specimen으로 실제 표현 및 사용 조건을 검증한다. 이는 개념적 관계이며 일대일 대응이나 물리적 계층을 강제하지 않는다.
 
-Pattern Specification의 항목 후보: Identity, Purpose, Context, Perception, Anatomy, Variant, Visual State, Composition, Constraints, Verification.
+### Pattern Specification 최소 구성 (합의, 2026-11-30)
+
+모든 Pattern에 동일한 Schema를 강제하지 않는다. 공통 최소 명세와 필요한 책임에 따른 선택적 확장 명세를 구분한다.
+
+| 공통 항목 | 책임 |
+| --- | --- |
+| Identity | Pattern의 식별 및 명칭 |
+| Purpose | 해결하려는 사용자 목적 또는 지각적 목적 |
+| Context | 적용 대상과 사용 조건 |
+
+Functional Pattern, Perceptual Pattern, Recipe, Composition을 설명하는 공통 기반이다.
+
+| 확장 항목 | 적용 기준 |
+| --- | --- |
+| Perception | 전달하려는 시각적 의미나 인상이 중요한 경우 |
+| Anatomy | 구분할 표현 영역이 있는 Recipe |
+| Variant | 선택 가능한 표현 축이 있는 Recipe |
+| Visual State | 상태별 표현이 필요한 Recipe |
+| Composition | 요소 간 배치와 관계를 정의하는 경우 |
+| Constraints | 접근성 및 기술적 필수 제약이 있는 경우 |
+| Verification | 검증할 구체적인 조건이나 사례가 있는 경우 |
+
+선택적 명세의 생략은 해당 책임의 면제를 의미하지 않는다. 공통 접근성 및 기술 제약과 검증 기준은 별도 항목이 없어도 적용한다. 복잡도에 따른 필수 필드 증설 대신 실제 표현 책임에 따라 명세를 확장한다.
+
+### 명세 책임 및 정본 (합의)
+
+- Usage Specification: 사람이 읽는 목적, 사용 맥락, 표현 의도, 주의사항 및 설계 근거.
+- Expression Contract: 기계 판독 및 소비에 필요한 Anatomy, Variant Axis, Visual State, Preset, 표현 규칙 및 필요한 제약.
+- Resolved Presentation: 공통 정의를 해석한 CSS 및 TypeScript·JSON 소비 결과. CSS 자체가 표현 규칙의 적절한 원본인 경우 이를 허용한다.
+
+동일 정의를 Markdown, Metadata, CSS에 수작업으로 중복 관리하지 않는다. 문서는 기계 판독 가능한 정의를 참조하거나 파생하여 표시한다. 모든 표현을 선언적 Schema로 옮기도록 강제하지 않는다. 위 구분은 개념적 책임이며 물리적인 파일 분리를 의미하지 않는다. Pattern Specification은 표현 계약의 범위와 의미를 규정하며 구체적인 파일 형식, Schema, CSS selector 및 TypeScript 타입은 Technical Architecture에서 결정한다.
+
+### 명세 수준 예시 (설명용)
+
+| 대상 | 명세 범위 예시 |
+| --- | --- |
+| Button | 공통 명세, 필요한 Anatomy/Variant/Visual State. 독립 배치 규칙이 없다면 Composition 생략. |
+| Form Field | Label/Control/Description/Message의 표현과 영역 간 간격·정렬·배치 관계, 오류 상태 및 표현 조건. |
+| Dialog | Title/Content/Actions/Close 등 표현 영역, 필요한 Visual State, 영역 배치 및 크기 관계, 사용 조건과 접근성 책임 경계. Focus Trap/Dismiss 등 실제 상호작용은 소비 제품의 Mechanism 책임. |
+
+예시는 개별 자산의 최종 계약이나 구현 범위를 확정하지 않는다.
 
 ## 2. Variant (합의)
 
@@ -91,4 +131,4 @@ Integration은 Anatomy, Variant, Visual State 등의 표현 계약을 실제 구
 
 ## 7. 후속 검토
 
-다음 안건은 Pattern Specification의 최소 구성 및 명세 수준이다. 이후 대표 Specimen 및 우선순위, Preset override 및 기본값 해석, 접근성·기술적 필수 제약의 검증 방식, Anatomy 및 Visual State의 물리적 연결 계약, Recipe/Composition의 물리적 제공 계약을 검토한다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다. Library의 Mechanism 독립성과 Density 기반 상대 크기 정책을 유지한다. 구현이나 CSS 변경은 수행하지 않는다.
+다음 안건은 대표 Specimen 선정 및 검증 기준이다. 이후 초기 구현/배포 우선순위, Preset override 및 기본값 해석, 접근성·기술적 필수 제약의 검증 방식, Anatomy 및 Visual State의 물리적 연결 계약, Recipe/Composition의 물리적 제공 계약을 검토한다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다. Library의 Mechanism 독립성과 Density 기반 상대 크기 정책을 유지한다. 구현이나 CSS 변경은 수행하지 않는다.
