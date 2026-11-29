@@ -77,13 +77,17 @@ Foundation의 상위 분류 및 확장 정책을 유지한다. 개별 Token 목�
 
 2026-11-30 합의: Foundation Defaults → Preset → Theme → Mode → Override. 후순위의 명시적 설정이 우선하며 독립적인 디자인 자원 구성을 유지한다. 세부 정본은 [Library Distribution Architecture](./2026-11-29-library-distribution-design.md) §3.2를 따른다.
 
-### 즉시 재개: Definition / Resolver / Theme — 검증 계약
+### 완료: Definition / Resolver / Theme — 검증 계약
 
-Resolver의 오류 및 진단 정책을 검토한다. 조합 우선순위는 합의 완료이며 구체적 병합 및 해석 알고리즘은 Vertical Slice에서 구체화한다.
+2026-11-30 합의: Error는 기술적 무효성으로 해석 중단, Warning은 해석 허용 및 위험 진단, Recommendation은 권장 정보 제공. 명시된 기본값만 사용하고 잘못된 참조를 임의 대체하지 않는다. 접근성 필수 기준은 별도 검증에서 차단한다. 세부 정본은 [Library Distribution Architecture](./2026-11-29-library-distribution-design.md) §3.3을 따른다. 첫 번째 통합 안건의 상위 계약 합의 완료이다. 구체적 Schema 및 병합·진단 알고리즘은 Vertical Slice에서 구체화한다.
+
+### 즉시 재개: Presentation / CSS / Export
+
+표현 연결 계약, CSS 적용 경계, 정적·동적 동등성 및 제공 형식을 하나의 안건으로 검토한다.
 
 남은 상위 설계는 다음 5개 통합 안건으로 제한한다. 세부 항목은 상위 계약을 결정하는 데 필요한 만큼만 논의한다.
 
-1. Definition / Resolver / Theme: canonical definition, 참조 및 해석, Theme/Mode/Preset/override, 검증 및 오류 처리.
+1. Definition / Resolver / Theme: 상위 계약 합의 완료.
 2. Presentation / CSS / Export: 표현 연결 계약, namespace, scope/cascade/SSR/portal/print, 정적·동적 parity, CSS/JSON/TS 제공.
 3. Package / Distribution: 최소 package 경계, exports, 배포 및 소비 검증.
 4. Workbench IA / Flow / Surface: 연구 및 검증 경험, 기존 페이지 이관.
