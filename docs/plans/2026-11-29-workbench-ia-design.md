@@ -110,6 +110,10 @@ Library는 목록(Catalog)에서 자산을 탐색하고 개별 상세 페이지�
 
 Articles와 Usage & Integration은 독립 Lv1 영역으로 두지 않는다. Article은 독립적인 학습 가치가 있는 콘텐츠 유형으로 유지하고 관련 자산 및 Getting Started에서 연결한다. Package 설치, 초기 설정, 공통 Theme/Scope 적용 및 CSS/TS/JSON/Mechanism 연결 안내는 Getting Started에서 제공하거나 관련 상세 기술 문서로 연결한다. 개별 자산의 사용법 및 코드는 해당 상세 페이지의 Usage에서 제공한다. Getting Started는 하나의 안내 페이지를 기본으로 검토한다. 실제 메뉴 배치, Routing, Lv2 이하의 세부 분류 및 기술 문서 구성은 후속 검토 대상이다.
 
+### 4.7. Library 상세 영역 분리 및 공통 UI 문법 (합의, 2026-11-30)
+
+UI Patterns뿐 아니라 Design Foundations와 Themes & Presets의 자산 상세 페이지에도 조작 영역(Interactive Area)과 설명·학습 영역(Description Area)을 명확히 분리하는 원칙을 적용한다. Interactive Area는 Preview, Controls, Inspector 및 접힌 Usage를 필요한 범위에서 제공한다. Description Area는 목적, 구성, 설계 근거 및 관련 콘텐츠를 시각자료 중심으로 설명한다. 공통 UI 문법을 유지하되 Preview의 표현 방식 및 Controls는 자산의 특성에 맞게 구성하며 모든 자산에 동일한 Layout이나 항목을 강제하지 않는다. Foundation은 개별 표현 자원과 시각화, Themes & Presets는 구성 자원 및 조합의 전체 UI 인상, UI Patterns는 개별 UI 표현을 중심으로 검토한다. 세부 Controls의 허용 범위, 저장/Export 정책 및 Workbench로의 설정 전달 계약은 미확정이다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
