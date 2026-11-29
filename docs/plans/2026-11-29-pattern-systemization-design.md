@@ -162,4 +162,4 @@ Vertical Slice를 채택한다. Foundation 전체 또는 특정 제품의 UI 전
 
 ## 9. 후속 검토
 
-다음 안건은 실제 Token Inventory이다. 이후 Technical Architecture에서 Preset override 및 기본값 해석, 접근성·기술적 필수 제약의 검증 방식, Anatomy 및 Visual State의 물리적 연결 계약, Recipe/Composition의 물리적 제공 계약을 검토한다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다. Library의 Mechanism 독립성과 Density 기반 상대 크기 정책을 유지한다. 구현이나 CSS 변경은 수행하지 않는다.
+Foundation 분류 및 Color Palette/Scale의 상위 정책은 [Token Inventory & Foundation Taxonomy](./2026-11-30-token-inventory-design.md)에서 합의했다. 개별 자원 및 Recipe의 상세 명세는 Vertical Slice 구현 계획 및 검증으로 이관한다. 다음 안건은 통합 Definition / Resolver / Theme 설계이다. 이후 Technical Architecture에서 Preset override 및 기본값 해석, 접근성·기술적 필수 제약의 검증 방식, Anatomy 및 Visual State의 물리적 연결 계약, Recipe/Composition의 물리적 제공 계약을 검토한다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다. Library의 Mechanism 독립성과 Density 기반 상대 크기 정책을 유지한다. 구현이나 CSS 변경은 수행하지 않는다.
