@@ -1,6 +1,6 @@
 # YamangDesign — Shared Language
 
-- Status: 부분 합의. Style / Style Preset 및 Palette / Semantic Mapping / System Color 및 Theme / Mode / Preset / Resolved Theme 관련 정의 확정 (2026-11-29). 나머지 용어와 기술 계약은 검토안.
+- Status: 부분 합의. Style / Style Preset 및 Palette / Semantic Mapping / System Color 및 Theme / Mode / Preset / Resolved Theme 및 Typography / Density / Spacing / Control Size 관련 정의 확정 (2026-11-29). 나머지 용어와 기술 계약은 검토안.
 - [Purpose & Values](./2026-11-29-purpose-and-values-design.md)
 - [Design Principles](./2026-11-29-design-principles-design.md)
 - [Methodology](../references/design-systems-kholmatova.md)
@@ -68,6 +68,22 @@ Preset은 특정 디자인 계층에 한정되지 않는다. Palette Preset, Sys
 
 위 구성 요소는 개념적 책임을 나타내며 필수 필드나 물리적 객체 구조를 확정하지 않는다. Mode별 Mapping, override 우선순위, fallback, 참조 검증 및 실제 CSS scope 적용은 후속 설계 대상이다.
 
+### Typography / Density / Spacing / Control Size
+
+| 용어 | 합의된 정의 |
+| --- | --- |
+| Typography | 독립적으로 구성 가능한 문자 표현 및 정보 위계 체계 |
+| Base Unit | 공간 및 크기 규격을 구성하는 기본 단위 |
+| Spacing Scale | Base Unit을 기반으로 체계화한 공간 자원 |
+| Density | UI 전반의 의미적 역할별 공간 및 크기 규격을 결정하는 구성 |
+| Control Size | 선택된 Density 내에서 개별 조작 요소의 상대적 크기를 선택하는 규격 |
+
+Spacing 및 Size Scale은 4px 기반 기본 Preset을 제공하되 Base Unit을 고정하지 않는다. 모든 배수를 token으로 제공하거나 등비수열을 강제하지 않는다. Density는 의미적 역할별 Mapping을 기본으로 하고 필요한 영역에는 Scaling을 허용하는 Hybrid 방식을 채택한다.
+
+Density와 Control Size를 완전히 독립적인 축으로 취급하지 않는다. Density가 Control Size의 기본 규격 및 상대적 크기 범위를 결정한다. Small / Default / Large 등의 선택은 해당 Density 안에서 해석된다. Density는 Control Height뿐 아니라 Row Padding, Field Gap, Panel Padding 등의 공간 표현에 관여한다. Typography는 독립적으로 구성 가능하며 Style Preset은 Typography 및 Density의 권장 설정을 제안할 수 있다. Border Width는 공간 밀도와 별도의 규격으로 취급한다.
+
+최소 조작 영역, 가독성 및 접근성 제약은 Density나 Base Unit 변경으로 무효화되지 않는다. 실제 Scale 단계, CSS 단위, Density 및 Control Size의 이름과 값, 예외 Scaling의 허용 범위 및 검증 정책은 후속 Token Architecture에서 결정한다. 논의 중 제시된 픽셀값은 설명용 예시이며 확정 token 값이 아니다.
+
 ## 3. 나머지 용어 검토안
 
 분류는 개념적 관점이며 코드 계층이나 package 경계를 강제하지 않는다.
@@ -77,8 +93,6 @@ Preset은 특정 디자인 계층에 한정되지 않는다. Palette Preset, Sys
 | Design Language | Functional Pattern | 반복적으로 사용되는 기능적 설계 패턴 |
 | Design Language | Perceptual Pattern | 일관된 인상을 형성하는 지각적 설계 패턴 |
 | Foundation | Token | 식별 가능한 이름을 가진 재사용 가능한 디자인 값 |
-| Foundation | Typography | 문자의 시각적 표현 체계 |
-| Foundation | Density | UI의 공간 및 정보 밀도 |
 | Presentation | Recipe | 디자인 자원을 구체적인 UI 표현으로 연결하는 규칙 |
 | Presentation | Variant | 동일한 표현 대상의 선택 가능한 표현 방식 |
 | Presentation | Anatomy | UI를 구성하는 의미 있는 표현 영역 |
@@ -91,4 +105,4 @@ Preset은 특정 디자인 계층에 한정되지 않는다. Palette Preset, Sys
 
 ## 4. 다음 검토
 
-Typography / Density 및 나머지 Foundation·Presentation·Realization 용어를 검토한다. Mode별 Mapping 및 조합 우선순위는 후속 기술 설계에서 확정한다. 실제 토큰 인벤토리 및 패턴 조사에서 용어의 적합성을 재검증한다.
+Token 및 나머지 Design Language·Presentation·Realization 용어를 검토한다. Mode별 Mapping 및 조합 우선순위는 후속 기술 설계에서 확정한다. 실제 토큰 인벤토리 및 패턴 조사에서 용어의 적합성을 재검증한다.
