@@ -100,6 +100,20 @@ Resolution Time과 Render Time을 구분한다. 디자인 시스템이 결정하
 
 소비자가 Recipe의 표현 규칙 자체를 생성·변경하는 계약을 제공한다면 해당 설정을 TypeScript가 소유하고 필요한 CSS를 생성한다. TypeScript의 breakpoint를 CSS query에 연결하는 경우 빌드 시 필요한 표현 규칙을 생성한다. CSS custom property, calc(), color-mix() 등 브라우저 기능을 사용할 수 있으며 동일한 디자인 결정을 TS와 CSS에 중복 정의하지 않는다. 자체 범용 CSS DSL을 도입할 필요는 없다. 실제 상호작용 상태의 결정과 DOM/slot 연결은 소비 제품의 Mechanism 책임이다. 정적/동적 결과의 동등성은 동일한 해석 계약을 대상으로 하며 실제 layout 및 computed style 전체를 TS로 재현한다는 의미가 아니다.
 
+### 3.2. Theme Resolution 우선순위 (합의, 2026-11-30)
+
+Foundation Defaults → Preset → Theme → Mode → Override 순서로 구성한다. 후순위 단계의 명시적 설정이 우선한다.
+
+| 단계 | 책임 |
+| --- | --- |
+| Foundation Defaults | 기본 디자인 자원 및 기본 구성 |
+| Preset | 선택한 사전 정의 권장 구성 |
+| Theme | 소비자가 명시한 디자인 자산의 선택 및 조합 |
+| Mode | 선택된 환경 조건에 따른 부분 구성 변경 |
+| Override | 명시적인 최종 변경 |
+
+Palette, System Color Palette, Semantic Mapping, Style, Typography, Density의 독립적인 구성 가능성을 유지한다. 위 순서는 논리적 구성 우선순위이며 각 자원의 교체/부분 병합 및 참조 해석의 세부 알고리즘을 확정하지 않는다. CSS Cascade의 우선순위와 구분한다. Resolver의 오류 및 진단 정책은 다음 검토 안건이다.
+
 ## 4. 정적 제공과 동적 제공
 
 | 자산 | Static (build-time) | Dynamic (runtime / programmatic) |
