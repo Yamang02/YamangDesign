@@ -112,7 +112,21 @@ Foundation Defaults → Preset → Theme → Mode → Override 순서로 구성�
 | Mode | 선택된 환경 조건에 따른 부분 구성 변경 |
 | Override | 명시적인 최종 변경 |
 
-Palette, System Color Palette, Semantic Mapping, Style, Typography, Density의 독립적인 구성 가능성을 유지한다. 위 순서는 논리적 구성 우선순위이며 각 자원의 교체/부분 병합 및 참조 해석의 세부 알고리즘을 확정하지 않는다. CSS Cascade의 우선순위와 구분한다. Resolver의 오류 및 진단 정책은 다음 검토 안건이다.
+Palette, System Color Palette, Semantic Mapping, Style, Typography, Density의 독립적인 구성 가능성을 유지한다. 위 순서는 논리적 구성 우선순위이며 각 자원의 교체/부분 병합 및 참조 해석의 세부 알고리즘을 확정하지 않는다. CSS Cascade의 우선순위와 구분한다. Resolver의 오류 및 진단 정책은 다음 절을 따른다.
+
+### 3.3. Resolver 검증 및 진단 정책 (합의, 2026-11-30)
+
+| 수준 | 처리 | 대상 |
+| --- | --- | --- |
+| Error | 해석 중단; 유효한 Resolved Theme으로 제공하지 않는다. | 필수 값 누락, 잘못된 타입 및 값, 존재하지 않는 참조, 순환 참조 등 기술적 무효성 |
+| Warning | 해석 허용 및 진단 제공 | 색상 대비, 가독성 및 접근성 위험 |
+| Recommendation | 권장 정보 제공 | 미적 조화, 권장 조합 및 사용 맥락 |
+
+선택적 값은 명시적으로 정의된 기본값으로 해석한다. 잘못된 참조를 임의의 값으로 조용히 대체하지 않는다. 미적 선호를 해석의 제한 조건으로 사용하지 않는다. Resolver는 기술적 유효성을 보장하고 디자인 선택의 자유도를 유지한다.
+
+접근성 필수 기준의 위반이 확인되면 별도의 검증 단계에서 적합 판정을 차단한다. Warning으로 해석을 허용하는 것이 접근성 기준의 면제를 의미하지 않는다. 실제 UI에서만 확인할 수 있는 사항은 Workbench Specimen 및 소비 제품의 검증 책임이다. 해석 가능한 디자인 데이터와 검증을 통과한 UI를 구분한다.
+
+구체적인 진단 코드, 결과 타입, 예외 전달 방식 및 접근성 검증 항목은 Vertical Slice에서 필요한 범위부터 결정한다.
 
 ## 4. 정적 제공과 동적 제공
 
@@ -141,7 +155,7 @@ Primitive (기존 Global의 기초 자원) / Semantic / Component 세 계층을 
 
 Theme 적용은 scope 기반을 우선 검토한다. root 강제 적용 및 브라우저 저장은 core 책임이 아니다. 완전 격리와 부분 상속을 구분하고, 이전 theme 전용 변수가 잔류하지 않도록 제거/초기화 정책을 설계한다. Portal, nested scope, SSR 초기 CSS, hydration, viewport/print 차이는 별도 검증한다. CSS-only mode switching과 system preference 사용은 JS 없이 가능한 범위를 검토한다.
 
-Namespace 변경, cascade layer, specificity, reset/font opt-in, public override 허용 범위, 오류 처리 및 기본값은 세부 검토 안건이다. 기존 --ds-* 명칭 변경은 확정하지 않는다.
+Namespace 변경, cascade layer, specificity, reset/font opt-in, public override 허용 범위는 세부 검토 안건이다. 오류 및 기본값의 상위 정책은 §3.3을 따른다. 기존 --ds-* 명칭 변경은 확정하지 않는다.
 
 ## 6. 소비 제품 및 소유권
 
@@ -182,7 +196,7 @@ Native HTML + React Aria Components(RAC)를 Workbench의 기본 구현 체계로
 
 2026-11-30 범위 축소 합의: Foundation별 상세 Token 목록/값, Semantic Mapping, 색상 생성 실험 및 Recipe별 상세 명세는 Vertical Slice 구현 계획 및 검증으로 이관한다. 상위 기술 구조를 먼저 확정한다.
 
-1. Definition / Resolver / Theme: canonical definition, 참조, Theme/Mode/Preset/override, 검증.
+1. Definition / Resolver / Theme: 상위 계약 합의 완료(§3.1~3.3).
 2. Presentation / CSS / Export: recipe/anatomy/state 연결 계약, scope/cascade, namespace, CSS-only와 JS의 동등성, CSS/JSON/TS 제공.
 3. Package / Distribution: 최소 package 경계, exports, versioning 및 배포/소비 검증.
 4. Workbench IA / Flow / Surface: 연구 및 검증 경험, 기존 페이지 및 실험 기능 보존. [Workbench IA 설계안](./2026-11-29-workbench-ia-design.md) 참조.
