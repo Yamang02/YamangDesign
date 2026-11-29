@@ -18,4 +18,4 @@ DP-01은 YamangDesign의 정체성을 대표하는 최상위 원칙이다. 다�
 
 원칙은 설계 대안의 선택과 pattern 편입 판단에 사용한다. 세부 검증 방법, 예외 및 기술 구조는 후속 설계에서 정한다.
 
-다음 논의: Shared Language → Functional/Perceptual Pattern Inventory → Systemization.
+초기 Shared Language 및 Functional/Perceptual Pattern Family의 분류를 합의했다. 현재 Pattern Systemization 진행 중이다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다.

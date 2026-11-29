@@ -1,6 +1,6 @@
 # YamangDesign — Shared Language
 
-- Status: 부분 합의. Style / Style Preset 및 Palette / Semantic Mapping / System Color 및 Theme / Mode / Preset / Resolved Theme 및 Typography / Density / Spacing / Control Size 관련 정의 확정 (2026-11-29). 나머지 용어와 기술 계약은 검토안.
+- Status: 초기 Shared Language 정의 합의 완료 (2026-11-29). 구체적인 API, 물리적 구조 및 기술 계약은 후속 검증 대상이다.
 - [Purpose & Values](./2026-11-29-purpose-and-values-design.md)
 - [Design Principles](./2026-11-29-design-principles-design.md)
 - [Methodology](../references/design-systems-kholmatova.md)
@@ -121,17 +121,17 @@ Token은 식별 가능한 이름을 가진 재사용 가능한 디자인 값 또
 
 세 계층을 정의하되 모든 계층의 참조를 강제하지 않는다. Recipe는 Semantic Token을 직접 참조할 수 있으며 Spacing, Radius 등 기초 규격 자체가 의미 있는 자원은 Primitive Token을 직접 참조할 수 있다. Component Token은 특정 표현 대상의 독립적인 변경 지점이 필요한 경우에만 도입한다. 단순히 값이 같거나 참조를 추가할 수 있다는 이유로 Token을 생성하지 않는다. 예: 공통 action background를 Button이 그대로 사용하고 독립적인 변경 필요성이 없다면 별도의 button background Token을 생성하지 않는다. Button만의 변경 계약이 필요할 경우 Component Token을 도입한다. 물리적 namespace, public/private 계약, 참조 검증 및 구체적인 Token inventory는 후속 Technical Architecture에서 결정한다.
 
-## 3. 나머지 용어 검토안
+### Realization (합의)
 
-분류는 개념적 관점이며 코드 계층이나 package 경계를 강제하지 않는다.
+| 용어 | 합의된 정의 |
+| --- | --- |
+| Component | 실제 UI를 렌더링하는 구현 단위 |
+| Mechanism | UI의 기능과 상호작용을 실현하는 구현 방식 |
+| Integration | 표현 계약과 실제 구현체를 연결하는 작업 및 결과 |
+| Specimen | 디자인 표현 및 실제 동작을 검증하기 위한 표본 구현 |
 
-| 관점 | 용어 | 정의 후보 |
-| --- | --- | --- |
-| Realization | Component | 실제로 렌더링되는 UI 구현 단위 |
-| Realization | Mechanism | UI 동작을 실현하는 기술적 구현 |
-| Realization | Integration | 표현 계약과 Mechanism의 연결 |
-| Realization | Specimen | 실제 표현 및 동작을 검증하기 위한 표본 구현 |
+Integration은 Anatomy, Variant, Visual State 등의 표현 계약을 실제 구현체에 연결한다. 별도의 Adapter 또는 Wrapper를 강제하지 않으며 CSS Class 및 Attribute 연결만으로 충분할 수 있다. Specimen은 Component의 별도 계층이 아니라 검증 목적의 구현이다. 소비 제품은 실제 Component와 Mechanism을 소유한다. Workbench는 Native HTML + RAC를 기본으로 대표 Specimen을 제공하고 필요한 경우에만 다른 Mechanism을 연구한다. 배포 Library에 해당 실행 의존성을 포함하지 않는다.
 
-## 4. 다음 검토
+## 3. 후속 검토
 
-Pattern Systemization을 진행하며 나머지 Realization 용어 및 Pattern Specification을 검토한다. Mode별 Mapping 및 조합 우선순위는 후속 기술 설계에서 확정한다. 실제 토큰 인벤토리 및 패턴 조사에서 용어의 적합성을 재검증한다.
+초기 Shared Language 정의는 합의 완료이다. Pattern Specification의 최소 구성부터 이어서 검토한다. Mode별 Mapping 및 조합 우선순위, 실제 Token inventory, 물리적 연결 계약은 후속 기술 설계에서 확정한다. 실제 사례와 검증에서 용어의 적합성을 재검토할 수 있다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다.

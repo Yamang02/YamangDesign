@@ -43,4 +43,4 @@ Library는 디자인 데이터, 순수 해석 로직, 표현 자산 및 명세�
 
 ## Next design decision
 
-[Design Principles](./2026-11-29-design-principles-design.md)를 확정했으며 Shared Language 및 Functional/Perceptual Pattern Inventory를 진행한다. Principle, token contract, recipe format, IA 및 package의 구체적인 설계는 이 문서에서 확정하지 않는다.
+[Design Principles](./2026-11-29-design-principles-design.md)를 확정했으며 Shared Language 및 Functional/Perceptual Pattern Inventory를 진행한다. 후속 기술 계약, IA 및 package의 구체적인 설계는 이 문서에서 확정하지 않는다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다.
