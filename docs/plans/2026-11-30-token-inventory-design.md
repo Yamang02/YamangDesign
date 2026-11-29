@@ -1,6 +1,6 @@
 # YamangDesign — Token Inventory & Foundation Taxonomy
 
-- Status: Foundation 논리적 분류 합의 완료 (2026-11-30). Color Palette 구성(Hybrid) 합의 완료 (2026-11-30). 세부 Token 목록 및 기술 계약은 미확정.
+- Status: Foundation 논리적 분류 합의 완료 (2026-11-30). Color Palette 구성(Hybrid) 합의 완료 (2026-11-30). Color Scale 단계 및 생성 방식 합의 완료 (2026-11-30). 세부 Token 목록 및 기술 계약은 미확정.
 - As-Is 조사 기준: `b3b400afe0bdc5abeaf9c0c199c302c7fabfc15f`.
 - [Library Distribution Architecture](./2026-11-29-library-distribution-design.md)
 - [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)
@@ -52,8 +52,20 @@ Hybrid 방식을 채택한다. 기존 Primary / Secondary / Accent / Neutral / S
 
 Semantic Mapping은 선택된 Palette에서 필요한 색상 자원을 참조하고 해석한다. Palette와 System Color Palette 및 Semantic Mapping의 논리적 독립성은 기존 합의를 유지한다. 참조 유효성, 누락 처리, 기본값 및 override 정책은 후속 기술 설계에서 결정한다.
 
-기존 50~900의 10단계 Scale, 색상 파생 방식 및 알고리즘의 유지 여부는 이번 합의에 포함하지 않는다.
+Scale 구성 및 생성 방식은 다음 절을 따른다.
 
-## 5. 후속 설계
+## 5. Color Foundation — Color Scale 구성 및 생성 방식 (합의, 2026-11-30)
 
-각 Foundation 영역의 실제 자원 및 의미적 Mapping을 검토한다. Primitive / Semantic / Component / Local Value 및 소유권 구분은 기존 합의를 유지한다. 개별 Token 값, 이름, public 계약 및 Layout/Layering 세부 계약은 미확정이다. 다음 안건은 Color Scale의 단계 및 색상 생성 방식이다.
+Scale 단계는 Hybrid 방식으로 구성한다. 기존 50, 100, 200, 300, 400, 500, 600, 700, 800, 900의 10단계를 기본 Scale Preset으로 제공한다. 소비자는 단계의 명칭과 개수를 자유롭게 정의할 수 있다. 모든 Palette 및 Scale에 동일한 단계 구조를 강제하지 않는다.
+
+| 생성 방식 | 책임 |
+| --- | --- |
+| Generated | 기준 색상과 생성 규칙으로 단계별 색상 파생 |
+| Explicit | 단계별 색상값 직접 정의 |
+| Hybrid | 자동 생성 결과의 일부 단계 수정 |
+
+세 가지 방식 모두 허용한다. 사용자 정의 Scale은 Semantic Mapping에서 명시적으로 참조한다. 기본 Preset의 단계 명칭은 기존 호환성을 고려하되 실제 값과 생성 알고리즘은 후속 설계에서 결정한다. 색공간, gamut 처리, 생성 파라미터, 부분 변경의 구체적 해석 계약은 미확정이다.
+
+## 6. 후속 설계
+
+각 Foundation 영역의 실제 자원 및 의미적 Mapping을 검토한다. Primitive / Semantic / Component / Local Value 및 소유권 구분은 기존 합의를 유지한다. 개별 Token 값, 이름, public 계약 및 Layout/Layering 세부 계약은 미확정이다. 다음 안건은 Color Scale의 생성 색공간 및 알고리즘이다.
