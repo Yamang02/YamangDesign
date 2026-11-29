@@ -98,7 +98,7 @@ Perceptual Pattern은 사용자가 인식하는 시각적 의미와 인상을 �
 
 ### Variant (합의)
 
-Variant는 동일한 표현 대상의 선택 가능한 표현 방식이며 의미적 표현 축으로 구성한다. Emphasis, Intent, Appearance, Size는 축의 예시이다. 검증된 조합은 Variant Preset으로 제공한다. Visual State와 구분하고 모든 축의 적용 및 조합을 강제하지 않는다. 세부 계약은 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)에서 검토한다.
+Variant는 동일한 표현 대상의 선택 가능한 표현 방식이며 의미적 표현 축으로 구성한다. Emphasis, Intent, Appearance, Size는 축의 예시이다. 검증된 권장 조합은 Variant Preset으로 일원화한다. Recipe가 정의한 축의 자유로운 조합 및 Preset의 부분 변경을 허용하며 미적 선호만으로 제한하지 않는다. Constraint는 접근성 및 기술적으로 필요한 경우에만 정의한다. Visual State와 구분하며 모든 Recipe에 동일 축을 강제하지 않는다. 세부 계약은 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)에서 검토한다.
 
 ## 3. 나머지 용어 검토안
 
