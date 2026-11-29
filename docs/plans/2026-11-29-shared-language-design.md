@@ -70,7 +70,7 @@ Mode는 독립적인 완성 Theme을 강제하지 않으며 Semantic Mapping에�
 
 Preset은 특정 디자인 계층에 한정되지 않는다. Palette Preset, System Color Preset, Style Preset, Mapping Preset, Typography Preset, Theme Preset 등의 사전 정의 구성을 포함한다. 소비 제품은 검증된 Theme Preset을 사용하거나 개별 자산을 조합할 수 있다.
 
-위 구성 요소는 개념적 책임을 나타내며 필수 필드나 물리적 객체 구조를 확정하지 않는다. Theme Resolution의 논리적 우선순위는 Foundation Defaults → Preset → Theme → Mode → Override로 합의했다. 세부 정책은 [Library Distribution Architecture](./2026-11-29-library-distribution-design.md) §3.2를 따른다. Mode별 Mapping, 세부 병합 규칙, fallback, 참조 검증 및 실제 CSS scope 적용은 후속 설계 대상이다.
+위 구성 요소는 개념적 책임을 나타내며 필수 필드나 물리적 객체 구조를 확정하지 않는다. Theme Resolution의 논리적 우선순위는 Foundation Defaults → Preset → Theme → Mode → Override로 합의했다. 세부 정책은 [Library Distribution Architecture](./2026-11-29-library-distribution-design.md) §3.2를 따른다. Resolver 오류 및 진단의 상위 정책도 같은 문서 §3.3에서 합의했다. Mode별 Mapping, 세부 병합 규칙, 구체적 진단 계약 및 실제 CSS scope 적용은 후속 설계 대상이다.
 
 ### Typography / Density / Spacing / Control Size
 
@@ -138,4 +138,4 @@ Integration은 Anatomy, Variant, Visual State 등의 표현 계약을 실제 구
 
 ## 3. 후속 검토
 
-초기 Shared Language 정의는 합의 완료이다. Pattern Specification의 최소 구성 및 명세 책임을 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)에서 합의했다. 대표 Specimen 선정 및 검증 기준도 같은 문서에서 합의했다. 초기 구현/배포 전략은 Vertical Slice로 합의했다. Foundation 분류와 Palette 구성을 합의했다. Color Scale 단계 및 생성 방식을 합의했다. Foundation 세부 자원 설계 및 색상 생성 실험은 Vertical Slice 구현 계획 및 검증으로 이관한다. 다음 안건은 통합 Definition / Resolver / Theme 설계이며 상위 기술 계약을 우선 확정한다. 실제 사례와 검증에서 용어의 적합성을 재검토할 수 있다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다.
+초기 Shared Language 정의는 합의 완료이다. Pattern Specification의 최소 구성 및 명세 책임을 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)에서 합의했다. 대표 Specimen 선정 및 검증 기준도 같은 문서에서 합의했다. 초기 구현/배포 전략은 Vertical Slice로 합의했다. Foundation 분류와 Palette 구성을 합의했다. Color Scale 단계 및 생성 방식을 합의했다. Foundation 세부 자원 설계 및 색상 생성 실험은 Vertical Slice 구현 계획 및 검증으로 이관한다. Definition / Resolver / Theme의 상위 계약을 합의했다. 다음 안건은 통합 Presentation / CSS / Export 설계이다. 실제 사례와 검증에서 용어의 적합성을 재검토할 수 있다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다.
