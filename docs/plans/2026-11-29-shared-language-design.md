@@ -41,6 +41,8 @@ Palette와 Semantic Mapping의 책임을 독립적으로 정의한다. Palette�
 
 Palette 구성은 Hybrid 방식을 채택한다. 기존 5색 구성을 기본 Preset으로 보존하며 색상 자원의 명칭 및 개수를 고정하지 않는다. 세부 정책은 [Token Inventory & Foundation Taxonomy](./2026-11-30-token-inventory-design.md)를 따른다.
 
+Color Scale은 기존 10단계 기본 Preset 및 사용자 정의 단계 구성을 지원한다. Generated / Explicit / Hybrid 생성 방식을 허용한다. 구체적인 색공간 및 알고리즘은 미확정이며 세부 정책은 [Token Inventory & Foundation Taxonomy](./2026-11-30-token-inventory-design.md)를 따른다.
+
 As-Is: `src/domain/palettes/index.ts`의 createPalette는 색상 파생 및 neutral override와 bgStrategy/default mapping 및 palette mapping 병합을 함께 수행한다. 이 결합은 후속 정비 대상이다. 기존 preset의 디자인 의도는 보존한다.
 
 ### System Color
@@ -51,7 +53,7 @@ System Color Palette는 색상 자원을 제공하며 Semantic Mapping은 해당
 
 As-Is: [system-colors.ts](../../src/domain/tokens/global/system-colors.ts)는 default 및 muted preset과 50/500/700 scale을 정의한다. [system color variables](../../src/domain/tokens/system-colors.ts)와 [ThemeTokenSet](../../src/domain/themes/token-set.ts)은 각각 --sys-color-* 및 --ds-color-feedback-* 경로를 제공한다. 동일 의미의 색상 자원과 mapping을 일관되게 해석하도록 정비한다.
 
-기존 scale 단계 유지 여부, namespace 통합 여부, Mode별 mapping, override 순서 및 구체적인 색상값은 후속 Token Architecture에서 확정한다. 이 합의는 기능적 의미를 색상만으로 전달하거나 접근성 검증 없이 조합을 허용하는 것을 의미하지 않는다.
+System Color의 기본 scale 구성, namespace 통합 여부, Mode별 mapping, override 순서 및 구체적인 색상값은 후속 Token Architecture에서 확정한다. 이 합의는 기능적 의미를 색상만으로 전달하거나 접근성 검증 없이 조합을 허용하는 것을 의미하지 않는다.
 
 ### Theme / Mode / Preset
 
@@ -136,4 +138,4 @@ Integration은 Anatomy, Variant, Visual State 등의 표현 계약을 실제 구
 
 ## 3. 후속 검토
 
-초기 Shared Language 정의는 합의 완료이다. Pattern Specification의 최소 구성 및 명세 책임을 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)에서 합의했다. 대표 Specimen 선정 및 검증 기준도 같은 문서에서 합의했다. 초기 구현/배포 전략은 Vertical Slice로 합의했다. Foundation 분류와 Palette 구성을 합의했다. Color Scale의 단계 및 색상 생성 방식부터 이어서 검토한다. Mode별 Mapping 및 조합 우선순위, 실제 Token inventory, 물리적 연결 계약은 후속 기술 설계에서 확정한다. 실제 사례와 검증에서 용어의 적합성을 재검토할 수 있다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다.
+초기 Shared Language 정의는 합의 완료이다. Pattern Specification의 최소 구성 및 명세 책임을 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)에서 합의했다. 대표 Specimen 선정 및 검증 기준도 같은 문서에서 합의했다. 초기 구현/배포 전략은 Vertical Slice로 합의했다. Foundation 분류와 Palette 구성을 합의했다. Color Scale 단계 및 생성 방식을 합의했다. 생성 색공간 및 알고리즘부터 이어서 검토한다. Mode별 Mapping 및 조합 우선순위, 실제 Token inventory, 물리적 연결 계약은 후속 기술 설계에서 확정한다. 실제 사례와 검증에서 용어의 적합성을 재검토할 수 있다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다.
