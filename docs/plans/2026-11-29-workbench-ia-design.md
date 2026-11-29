@@ -99,6 +99,10 @@ Library 문서에서 integration 예시를 열람할 수 있되 의존성을 설
 
 Native HTML + React Aria Components(RAC)를 Workbench의 기본 구현 체계로 선정한다. 단순 표현 및 동작은 Native HTML을 우선하며, 복합 상호작용은 RAC를 우선한다. Workbench 자체 UI에도 동일 정책을 적용한다. Recipe마다 하나의 대표 Specimen을 유지하고 Radix, Base UI 등은 Anatomy, State, Interaction, Accessibility, Composition 또는 Integration에서 실질적인 연구 가치가 있을 때만 추가한다. 단순 API 문법 차이로 중복 구현하지 않는다. 표현 검증은 Recipe 단위, 동작 연구는 Mechanism 단위로 수행한다. RAC의 API 및 data attribute는 YamangDesign의 공용 표현 계약으로 강제하지 않는다. 외부 배포 Library의 실행/peer dependency에 Headless UI를 포함하지 않으며 소비 제품은 Mechanism을 자유롭게 선택한다. 실제 통합 검증과 개별 Specimen 선정은 후속 Functional Pattern Inventory 및 구현 계획에서 진행한다.
 
+### Representative Specimen (합의, 2026-11-30)
+
+일반적인 실제 사용 맥락을 대표하는 Specimen을 Recipe별 하나 선정한다. Workbench 공통 기능을 통해 동일 Specimen의 표현 조건을 변경하며 검증한다. 선정 및 검증 기준의 정본은 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)의 대표 Specimen 절을 따른다. 세부 UI와 자동화는 미확정이다.
+
 ## 8. 상태 및 공개 기준
 
 자산의 배포 상태와 integration의 검증 상태는 독립이다.
