@@ -138,7 +138,7 @@ Palette, System Color Palette, Semantic Mapping, Style, Typography, Density의 �
 | Palette | preset 및 resolved scale export | 사용자 입력, 파생, scale 생성 |
 | Style | resolved preset CSS | 배경 등 입력 기반 계산 |
 | Theme | 완전한 preset CSS/JSON | 조합 및 custom theme 생성 |
-| Presentation | recipe CSS, anatomy/state metadata | typed recipe lookup 또는 class/attribute 조회 (형식 미확정) |
+| Presentation | recipe CSS, anatomy/state metadata | typed recipe lookup 또는 class/attribute 조회 (세부 API 미확정) |
 | Knowledge | Markdown, metadata | 조회 API/MCP는 후속 후보 |
 
 정적 CSS는 최소한 (a) 공통 기초 값, (b) 완성된 preset 또는 제품이 생성한 theme 값, (c) component stylesheet로 논리적 분리가 가능해야 한다. 단독 theme export가 공통 기초 CSS를 포함할지 명시적으로 요구할지는 미확정이다. 정적 사용에 필수인 모든 CSS import를 문서화하고 implicit JS side effect를 금지한다. preset 조합의 전수 CSS 배포는 요구하지 않는다.
@@ -153,7 +153,7 @@ Primitive (기존 Global의 기초 자원) / Semantic / Component 세 계층을 
 
 동일 preset 입력의 정적 CSS와 동적 결과는 공통 변수 이름 및 의미, 최종 유효 값에서 일치해야 한다. CSS alias가 있으면 단순 문자열 일치가 아닌 해석된 값으로 비교한다. 제품 CSS override는 가능하되 JS 조회 결과를 자동으로 변경하지 않음을 명시한다. JS와 CSS 결과를 동시에 일치시켜야 하는 override는 canonical 입력으로 처리한다.
 
-Theme 적용은 scope 기반을 우선 검토한다. root 강제 적용 및 브라우저 저장은 core 책임이 아니다. 완전 격리와 부분 상속을 구분하고, 이전 theme 전용 변수가 잔류하지 않도록 제거/초기화 정책을 설계한다. Portal, nested scope, SSR 초기 CSS, hydration, viewport/print 차이는 별도 검증한다. CSS-only mode switching과 system preference 사용은 JS 없이 가능한 범위를 검토한다.
+Theme 적용은 명시적 scope 기반으로 하며 중첩 Theme을 지원한다(2026-11-30 합의). root 강제 적용 및 브라우저 저장은 core 책임이 아니다. 완전 격리와 부분 상속을 구분하고, 이전 theme 전용 변수가 잔류하지 않도록 제거/초기화 정책을 설계한다. Portal, nested scope, SSR 초기 CSS, hydration, viewport/print 차이는 별도 검증한다. CSS-only mode switching과 system preference 사용은 JS 없이 가능한 범위를 검토한다.
 
 Namespace 변경, cascade layer, specificity, reset/font opt-in, public override 허용 범위는 세부 검토 안건이다. 오류 및 기본값의 상위 정책은 §3.3을 따른다. 기존 --ds-* 명칭 변경은 확정하지 않는다.
 
@@ -173,7 +173,7 @@ Public CSS token 이름과 의미 역시 API로 취급한다. 제거/변경에�
 
 ## 8. Presentation Contract 및 Mechanism 독립성
 
-합의된 방향은 외부에 표현을 제공하고 Mechanism 결합을 제품에 위임하는 것이다. 아래 세부 형태는 가안이다.
+합의된 방향은 외부에 표현을 제공하고 Mechanism 결합을 제품에 위임하는 것이다.
 
 | 수준 | 공용 자산 | 소비 제품 책임 |
 | --- | --- | --- |
@@ -182,13 +182,23 @@ Public CSS token 이름과 의미 역시 API로 취급한다. 제거/변경에�
 | Anatomy | trigger, content, item 등 의미 있는 표현 영역 | 실제 DOM/slot 매핑 |
 | Specification | 시각 상태, 배치, composition 및 사용 지침 | 상호작용 및 접근성 검증 |
 
-CSS, typed TS 조회 및 JSON metadata를 동일 표현 정의에서 제공할 수 있는지 검토한다. 모든 표현을 JSON DSL로 만드는 것은 요구하지 않는다. 브라우저 표현 규칙은 §3.1의 Authored CSS 정책을 따르며, metadata 및 class 계약의 중복·불일치를 방지한다. 단순 token 소비와 recipe 소비 모두 가능해야 한다.
+2026-11-30 합의: Class로 Recipe와 Anatomy를 식별하고 Data Attribute로 Variant와 Visual State를 표현한다. 브라우저의 native pseudo-class 등은 기존 Authored CSS 책임에 따라 활용할 수 있다. 실제 상태 및 slot 연결은 소비 제품이 담당한다. 동일한 해석 결과에서 CSS, JSON 및 TypeScript 소비 계약을 제공한다. 모든 표현을 JSON DSL로 만드는 것은 요구하지 않는다. 브라우저 표현 규칙은 §3.1의 Authored CSS 정책을 따르며, metadata 및 class 계약의 중복·불일치를 방지한다. 단순 token 소비와 recipe 소비 모두 가능해야 한다.
 
 외부 Headless UI별 data attribute를 공용 recipe에 무분별하게 추가하지 않는다. 의미 있는 표현 상태를 정의하고 소비자가 연결한다. 상태들은 동시에 존재할 수 있으며 focus/pressed/selected/disabled 등의 우선순위와 조합을 별도 설계한다. anatomy는 DOM 계층을 강제하지 않으며 라이브러리별 기능 차이를 숨기는 universal adapter를 만들지 않는다. CSS만으로 제공할 수 없는 focus trap, dismiss, collection selection, keyboard navigation, ARIA, portal routing 등은 제품의 mechanism 책임이다. YamangDesign은 contrast/focus 표현, reduced-motion 및 사용 명세에 대한 책임을 유지한다.
 
 Native HTML + React Aria Components(RAC)를 Workbench의 기본 구현 체계로 선정한다. 단순 표현 및 동작은 Native HTML을 우선하며, 복합 상호작용은 RAC를 우선한다. Workbench 자체 UI에도 동일 정책을 적용한다. Recipe마다 하나의 대표 Specimen을 유지하고 Radix, Base UI 등은 Anatomy, State, Interaction, Accessibility, Composition 또는 Integration에서 실질적인 연구 가치가 있을 때만 추가한다. 단순 API 문법 차이로 중복 구현하지 않는다. 표현 검증은 Recipe 단위, 동작 연구는 Mechanism 단위로 수행한다. RAC의 API 및 data attribute는 YamangDesign의 공용 표현 계약으로 강제하지 않는다. 외부 배포 Library의 실행/peer dependency에 Headless UI를 포함하지 않으며 소비 제품은 Mechanism을 자유롭게 선택한다. 실제 통합 검증과 개별 Specimen 선정은 후속 Functional Pattern Inventory 및 구현 계획에서 진행한다. 동일 recipe의 실제 소비 사례, 상태/슬롯 대응, interaction 차이와 한계, 결합 예제를 기록한다. Reference integration은 실행 의존성 없이 문서/예제 소스로 열람할 수 있는 후보이며 stable package API와 구분한다.
 
 공용 스타일은 특정 Headless UI 없이 import 가능해야 한다. Native 및 RAC 대표 Specimen으로 검증하고, 다른 Mechanism의 검증은 실질적인 계약 차이가 있는 사례에 한정한다. 제품의 실제 접근성은 해당 제품 구현에서 재검증한다.
+
+### 8.1. Presentation / CSS / Export 상위 계약 (합의, 2026-11-30)
+
+| 영역 | 정책 |
+| --- | --- |
+| Presentation Binding | Class 기반 Recipe/Anatomy 식별, Data Attribute 기반 Variant/State 표현 |
+| CSS Scope | 명시적 적용 범위 및 중첩 Theme 지원 |
+| Export Contract | 동일 해석 결과에 기반한 CSS, JSON, TypeScript 소비 계약 |
+
+특정 Headless UI 또는 React 의존성을 요구하지 않는다. 개별 Selector, Namespace 및 Cascade Layer의 상세 구현은 Vertical Slice에서 확정한다. scope 격리, Portal, SSR, print, 정적/동적 parity의 실행 검증도 구현 계획에 포함한다. 기존 §3.1 및 §4~5의 소유권과 소비 정책을 유지한다.
 
 ## 9. 세부 설계 및 검증 순서
 
@@ -197,7 +207,7 @@ Native HTML + React Aria Components(RAC)를 Workbench의 기본 구현 체계로
 2026-11-30 범위 축소 합의: Foundation별 상세 Token 목록/값, Semantic Mapping, 색상 생성 실험 및 Recipe별 상세 명세는 Vertical Slice 구현 계획 및 검증으로 이관한다. 상위 기술 구조를 먼저 확정한다.
 
 1. Definition / Resolver / Theme: 상위 계약 합의 완료(§3.1~3.3).
-2. Presentation / CSS / Export: recipe/anatomy/state 연결 계약, scope/cascade, namespace, CSS-only와 JS의 동등성, CSS/JSON/TS 제공.
+2. Presentation / CSS / Export: 상위 계약 합의 완료(§8.1).
 3. Package / Distribution: 최소 package 경계, exports, versioning 및 배포/소비 검증.
 4. Workbench IA / Flow / Surface: 연구 및 검증 경험, 기존 페이지 및 실험 기능 보존. [Workbench IA 설계안](./2026-11-29-workbench-ia-design.md) 참조.
 5. Governance: 최소 운영, 호환성 및 릴리스 정책.
