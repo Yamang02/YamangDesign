@@ -1,6 +1,6 @@
 # YamangDesign — Pattern Systemization
 
-- Status: 부분 합의 (2026-11-29). Variant의 다축 구성, 자유 조합 및 Preset 제공 정책 확정. Pattern Specification과 나머지 세부 계약은 검토안.
+- Status: 부분 합의 (2026-11-29). Variant의 다축 구성, 자유 조합 및 Preset 제공 정책, Anatomy 및 Visual State 정책 확정. Pattern Specification과 나머지 세부 계약은 검토안.
 - [Shared Language](./2026-11-29-shared-language-design.md)
 - [Functional Pattern Inventory](./2026-11-29-functional-pattern-inventory-design.md)
 - [Perceptual Pattern Inventory](./2026-11-29-perceptual-pattern-inventory-design.md)
@@ -37,6 +37,26 @@ As-Is: [ButtonProps](../../src/app/components/Button/Button.types.ts)의 variant
 
 각 Recipe가 정의한 축은 자유 조합을 기본으로 한다. 소비자는 Preset을 선택하거나 일부 축을 변경하거나 직접 조합할 수 있다. 권장 조합은 Preset으로 일원화하며 Recommended / Supported / Unsupported의 별도 분류 체계를 도입하지 않는다. 미적 적합성 또는 일반적인 선호만으로 조합을 제한하지 않는다. 접근성 및 기술적 필수 제약은 필요한 범위에서 명시한다. 자유 조합은 모든 가능한 조합의 사전 검증이나 접근성 보장을 의미하지 않는다. Custom Variant는 별도 물리적 타입이나 등록 절차를 강제하지 않는 개념적 명칭이다.
 
-## 3. 후속 검토
+## 3. Anatomy 및 Visual State (합의)
 
-Preset override 및 기본값 해석, 접근성·기술적 필수 제약의 검증 방식, Anatomy 및 Visual State 조합, Recipe/Composition 경계, Pattern Specification의 최소 요구사항, 대표 Specimen 및 우선순위를 검토한다. Library의 Mechanism 독립성과 Density 기반 상대 크기 정책을 유지한다. 구현이나 CSS 변경은 수행하지 않는다.
+Anatomy는 UI를 구성하는 의미 있는 표현 영역이다. Recipe별 필요한 영역을 정의한다. Dialog의 Root, Title, Content, Actions, Close 등은 예시이며 DOM 계층이나 React Component 구조를 강제하지 않는다.
+
+Visual State는 실제 UI 상태에 대응하는 표현 조건이다. 공통 의미 체계에서 Recipe별 필요한 상태를 선택한다.
+
+| 분류 | 상태 예시 |
+| --- | --- |
+| Interaction | Hovered, Pressed, Focused, Focus Visible |
+| Availability | Disabled, Readonly |
+| Selection | Selected, Checked, Indeterminate |
+| Disclosure | Expanded, Open |
+| Validation | Invalid |
+| Progress | Pending, Loading |
+| Navigation | Current |
+
+복수 상태의 동시 적용을 허용한다. Selected와 Focus Visible 등 서로 다른 의미를 유지한다. 전역적인 상태 우선순위를 강제하지 않으며 충돌하는 표현 속성에 한해서 Recipe가 처리 규칙을 정의한다. 실제 상태와 Anatomy를 표현 계약에 연결하는 Mechanism Binding은 소비 제품의 책임이다. 모든 Recipe에 동일한 Anatomy나 State를 강제하지 않으며 특정 Headless UI의 상태 모델을 공용 계약으로 채택하지 않는다.
+
+표의 상태 명칭 및 분류는 예시이다. 실제 state vocabulary, 적용 범위, 충돌 처리 및 CSS selector 계약은 후속 기술 설계에서 검증한다.
+
+## 4. 후속 검토
+
+Preset override 및 기본값 해석, 접근성·기술적 필수 제약의 검증 방식, Anatomy 및 Visual State의 물리적 연결 계약, Recipe/Composition 경계, Pattern Specification의 최소 요구사항, 대표 Specimen 및 우선순위를 검토한다. Library의 Mechanism 독립성과 Density 기반 상대 크기 정책을 유지한다. 구현이나 CSS 변경은 수행하지 않는다.

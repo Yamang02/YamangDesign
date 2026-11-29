@@ -100,6 +100,10 @@ Perceptual Pattern은 사용자가 인식하는 시각적 의미와 인상을 �
 
 Variant는 동일한 표현 대상의 선택 가능한 표현 방식이며 의미적 표현 축으로 구성한다. Emphasis, Intent, Appearance, Size는 축의 예시이다. 검증된 권장 조합은 Variant Preset으로 일원화한다. Recipe가 정의한 축의 자유로운 조합 및 Preset의 부분 변경을 허용하며 미적 선호만으로 제한하지 않는다. Constraint는 접근성 및 기술적으로 필요한 경우에만 정의한다. Visual State와 구분하며 모든 Recipe에 동일 축을 강제하지 않는다. 세부 계약은 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)에서 검토한다.
 
+### Anatomy / Visual State (합의)
+
+Anatomy는 UI를 구성하는 의미 있는 표현 영역이며 Recipe별 필요한 영역을 정의한다. Visual State는 실제 UI 상태에 대응하는 표현 조건이며 공통 의미 체계에서 Recipe별 필요한 상태를 선택한다. 복수 상태의 동시 적용을 허용하고 충돌하는 표현 속성은 Recipe별 처리 규칙으로 해결한다. 특정 DOM 구조, Component 계층 및 Headless UI 상태 모델을 강제하지 않는다. 실제 Mechanism Binding은 소비 제품의 책임이다. 세부 계약은 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)을 따른다.
+
 ## 3. 나머지 용어 검토안
 
 분류는 개념적 관점이며 코드 계층이나 package 경계를 강제하지 않는다.
@@ -108,8 +112,6 @@ Variant는 동일한 표현 대상의 선택 가능한 표현 방식이며 의�
 | --- | --- | --- |
 | Foundation | Token | 식별 가능한 이름을 가진 재사용 가능한 디자인 값 |
 | Presentation | Recipe | 디자인 자원을 구체적인 UI 표현으로 연결하는 규칙 |
-| Presentation | Anatomy | UI를 구성하는 의미 있는 표현 영역 |
-| Presentation | Visual State | UI 상태에 대응하는 시각적 표현 |
 | Presentation | Composition | 복수 표현 요소의 조합 규칙 |
 | Realization | Component | 실제로 렌더링되는 UI 구현 단위 |
 | Realization | Mechanism | UI 동작을 실현하는 기술적 구현 |
