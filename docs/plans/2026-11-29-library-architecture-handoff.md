@@ -67,7 +67,7 @@
 
 ### 즉시 재개: Color Scale 생성 색공간 및 알고리즘
 
-생성 색공간과 알고리즘을 검토한 뒤 Color Semantic Mapping 범위를 구체화한다.
+[Color Spaces & Scale Generation](../references/color-spaces-and-scale-generation.md)에 학습 자료와 OKLCH 기반 생성기 권장 방향을 추가했다. 세부 알고리즘과 HSL 호환성은 비교 검증 후 결정하며 이후 Color Semantic Mapping 범위를 구체화한다.
 
 ### 이후 설계 순서 (권장, 세부 순서는 논의에 따라 조정)
 
