@@ -85,15 +85,19 @@ Foundation의 상위 분류 및 확장 정책을 유지한다. 개별 Token 목�
 
 2026-11-30 합의: Class 기반 Recipe/Anatomy 식별, Data Attribute 기반 Variant/State 표현, 명시적 CSS scope 및 중첩 Theme 지원, 동일 해석 결과에서 CSS/JSON/TS 소비 계약 제공. 정본은 [Library Distribution Architecture](./2026-11-29-library-distribution-design.md) §8.1이다. 개별 Selector/Namespace/Cascade Layer와 실제 통합 검증은 Vertical Slice로 이관한다.
 
-### 즉시 재개: Package / Distribution
+### 완료: Package / Distribution
 
-최소 package 경계, exports 및 배포·소비 계약을 검토한다.
+2026-11-30 합의: 단일 배포 Package + Subpath Exports, 독립 Workbench Application, pnpm Workspace, npm Registry, ESM/TS Declaration, SemVer/Changesets, GitHub Actions 및 GitHub Pages. 논리적 책임을 분리하되 배포 단위를 최소화한다. 정본은 [Library Distribution Architecture](./2026-11-29-library-distribution-design.md) §7이다. Package/폴더 명칭, 정확한 exports, Registry 권한 및 build tool은 미확정이다.
+
+### 즉시 재개: Workbench IA / Flow / Surface
+
+[Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md)의 기존 가안을 기준으로 소비/연구 목적별 정보 구조와 핵심 흐름 및 surface를 통합 검토한다.
 
 남은 상위 설계는 다음 5개 통합 안건으로 제한한다. 세부 항목은 상위 계약을 결정하는 데 필요한 만큼만 논의한다.
 
 1. Definition / Resolver / Theme: 상위 계약 합의 완료.
 2. Presentation / CSS / Export: 상위 계약 합의 완료.
-3. Package / Distribution: 최소 package 경계, exports, 배포 및 소비 검증.
+3. Package / Distribution: 상위 계약 합의 완료.
 4. Workbench IA / Flow / Surface: 연구 및 검증 경험, 기존 페이지 이관.
 5. Governance: 최소 운영 및 호환성 정책.
 
