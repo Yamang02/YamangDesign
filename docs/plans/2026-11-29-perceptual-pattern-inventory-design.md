@@ -49,4 +49,4 @@ Functional Pattern은 사용자 목적, Perceptual Pattern은 지각적 목적, 
 
 ## 5. 후속 설계
 
-Pattern Systemization에서 Functional/Perceptual Family를 실제 사용 맥락, 재사용 가능한 표현 계약, 적용 조건, 예외, 검증 및 대표 Specimen에 연결한다. Foundation의 개별 Token 값과 물리적 계층은 Technical Architecture에서 결정한다.
+Pattern Systemization에서 Functional/Perceptual Family를 실제 사용 맥락, 재사용 가능한 표현 계약, 적용 조건, 예외, 검증 및 대표 Specimen에 연결한다. Foundation의 논리적 영역 분류는 [Token Inventory & Foundation Taxonomy](./2026-11-30-token-inventory-design.md)에서 합의했다. 개별 Token 값과 물리적 계층은 Technical Architecture에서 결정한다.
