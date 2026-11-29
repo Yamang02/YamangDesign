@@ -66,6 +66,10 @@ Scale 단계는 Hybrid 방식으로 구성한다. 기존 50, 100, 200, 300, 400,
 
 세 가지 방식 모두 허용한다. 사용자 정의 Scale은 Semantic Mapping에서 명시적으로 참조한다. 기본 Preset의 단계 명칭은 기존 호환성을 고려하되 실제 값과 생성 알고리즘은 후속 설계에서 결정한다. 색공간, gamut 처리, 생성 파라미터, 부분 변경의 구체적 해석 계약은 미확정이다.
 
-## 6. 후속 설계
+## 6. Color Foundation — 생성 색공간 참고 및 설계 방향
+
+[Color Spaces & Scale Generation](../references/color-spaces-and-scale-generation.md)에 OKLCH의 지각적 특성, HSL과의 차이, Gamut Mapping, W3C 및 Material HCT 사례를 정리했다. OKLCH 기반 기본 생성기 및 설정 가능한 Anchor/Lightness/Chroma/Hue 규칙을 권장 방향으로 기록한다. 구체적 알고리즘, 출력 gamut, 기존 HSL 호환성 및 생성 파라미터는 비교 검증 후 결정한다.
+
+## 7. 후속 설계
 
 각 Foundation 영역의 실제 자원 및 의미적 Mapping을 검토한다. Primitive / Semantic / Component / Local Value 및 소유권 구분은 기존 합의를 유지한다. 개별 Token 값, 이름, public 계약 및 Layout/Layering 세부 계약은 미확정이다. 다음 안건은 Color Scale의 생성 색공간 및 알고리즘이다.
