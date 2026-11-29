@@ -1,13 +1,13 @@
-# YamangDesign — Library Distribution & Design Foundation
+# YamangDesign — Design & Presentation Library — Distribution Architecture
 
-- Status: 방향 합의 (Hybrid SSOT, 정적 CSS / 동적 API 분리). 세부 계약은 검토안이며 구현 승인 아님.
+- Status: 방향 합의 (Hybrid SSOT, 정적 CSS / 동적 API 분리, Presentation 중심 배포, Mechanism은 소비 제품 소유, Workbench 연구 환경 분리). 세부 계약은 검토안이며 구현 승인 아님.
 - Baseline: YamangDesign master `5dbb4adfe7dd9cdf100ba93b1e8ba01bf6a43727`
 - Reference consumer: Portfolio Public, Portfolio Admin, Company, ClipPro (`design/clip-working-context`, `321294c3bb2b8ece3bd4cd969b01c2643607a367`).
 - Scope: architecture review and distribution contract. 기존 docs/design 및 구현은 현재 상태의 기준으로 유지한다.
 
 ## 1. 목표 및 합의
 
-YamangDesign은 디자인 데이터, 디자인 해석 로직, UI 및 Interaction 계약을 제공하는 독립 Design System이다. Workbench는 해당 계약을 소비하는 검증 Application이다.
+YamangDesign은 디자인 데이터, 디자인 해석 로직, UI 표현 자산과 표현 명세를 제공하는 Design & Presentation Library이다. Workbench는 이를 실제 UI와 다양한 Interaction Mechanism으로 연구·검증하는 Application이다. 배포 라이브러리는 특정 Headless UI의 실행 의존성이나 범용 Interaction 구현을 제공하지 않는다. 제품은 Mechanism 선정, 설치, 상태/슬롯 연결, 접근성 및 제품 동작을 소유한다. Workbench의 실험용 구현과 배포 계약을 동일시하지 않는다.
 
 Hybrid SSOT를 채택한다. 선언적 정의(스케일, 매핑, 프리셋, 토큰 스키마)와 순수 TypeScript Resolver(색상 파생, 매핑 해석, 스타일 생성, 조합)를 각각 소유한다. 같은 값이나 규칙을 CSS/JSON/TS에 수작업으로 중복 정의하지 않는다. 선언적 정의의 물리적 저장 형식(JSON 또는 TS 데이터)은 미확정이다.
 
@@ -58,10 +58,12 @@ flowchart TD
   B --> CSS[Static CSS]
   B --> JSON[JSON / DTCG]
   A --> S[Scoped CSS Variables]
-  CSS --> UI[Product UI / React Components]
+  CSS --> UI[Product-owned UI / Mechanism]
   S --> UI
   JSON --> K[Tools / Documentation]
-  UI --> W[Workbench as consumer]
+  CSS --> W[Workbench specimens / integrations]
+  S --> W
+  JSON --> W
 ```
 
 - Definition: 이름, 타입, 의미, 기본값, 참조, preset. 원본을 단일화한다.
@@ -69,7 +71,8 @@ flowchart TD
 - Resolved contract: 표현 환경 재현에 필요한 전체 유효 token과 메타데이터. Theme 객체와 CSS 값의 불일치를 허용하지 않는다.
 - Exporter: CSS/JSON/DTCG 및 문서용 데이터 생성. 런타임 의존성 없이 빌드 시 실행 가능해야 한다.
 - Runtime adapter: 선택한 DOM scope에 적용. React 상태와 브라우저 저장소는 별도 책임이다.
-- Components: 동일한 public token contract 소비. 동적 provider가 없더라도 정적 CSS 환경에서 표현 가능해야 한다. Interaction에 필요한 React context는 별도 판단한다.
+- Presentation: public token을 사용하는 Recipe, Anatomy(표현 영역), Variant/Size/Density, Visual State 및 표현 규칙. 외부 라이브러리의 DOM/상태 모델을 표준화하지 않는다.
+- Product UI: 소비자가 Native HTML 또는 선택한 Headless UI의 실제 상태와 표현 계약을 연결한다. Workbench의 reference integration은 배포 의존성이 아니다.
 - Workbench: preset 편집, 저장, 실험용 토큰 및 연구용 UI 소유. 배포 라이브러리를 역으로 의존하게 하지 않는다.
 
 ## 4. 정적 제공과 동적 제공
@@ -82,12 +85,12 @@ flowchart TD
 | Palette | preset 및 resolved scale export | 사용자 입력, 파생, scale 생성 |
 | Style | resolved preset CSS | 배경 등 입력 기반 계산 |
 | Theme | 완전한 preset CSS/JSON | 조합 및 custom theme 생성 |
-| UI | component CSS | React component/hook 및 interaction |
+| Presentation | recipe CSS, anatomy/state metadata | typed recipe lookup 또는 class/attribute 조회 (형식 미확정) |
 | Knowledge | Markdown, metadata | 조회 API/MCP는 후속 후보 |
 
 정적 CSS는 최소한 (a) 공통 기초 값, (b) 완성된 preset 또는 제품이 생성한 theme 값, (c) component stylesheet로 논리적 분리가 가능해야 한다. 단독 theme export가 공통 기초 CSS를 포함할지 명시적으로 요구할지는 미확정이다. 정적 사용에 필수인 모든 CSS import를 문서화하고 implicit JS side effect를 금지한다. preset 조합의 전수 CSS 배포는 요구하지 않는다.
 
-CSS-only 사용자는 자체 UI에서 custom property를 참조한다. React UI 사용자는 동일 CSS를 import하고 component를 사용할 수 있다. 동적 사용자는 resolver로 custom theme을 생성하고 scope adapter로 적용한다. Node/build script 소비자는 동일 resolver로 제품 CSS를 미리 생성할 수 있어야 한다.
+CSS-only 사용자는 자체 UI에서 custom property를 참조한다. React 등 UI 구현체의 소비자는 동일 CSS를 import하고 자신이 소유한 Component에 표현 계약을 연결한다. 동적 사용자는 resolver로 custom theme을 생성하고 scope adapter로 적용한다. Node/build script 소비자는 동일 resolver로 제품 CSS를 미리 생성할 수 있어야 한다.
 
 ## 5. Token 및 적용 계약 검토
 
@@ -103,23 +106,42 @@ Namespace 변경, cascade layer, specificity, reset/font opt-in, public override
 
 Portfolio Public은 브랜드 preset 및 콘텐츠 표현을 소유한다. Admin은 control density와 관리 UI 조합을 소유한다. Public Preview와 공개 화면은 동일 제품 renderer 및 preset을 소비한다. Resume는 print 표현과 문서 레이아웃을 제품에서 소유한다. YamangDesign은 이들 세 환경의 독립 theme 적용을 지원한다.
 
-ClipPro의 regular/compact control scale, action primitive, field adornment, dialog, overlay, content state 및 rail composition은 편입 후보이다. Workspace, media, character 등 도메인 의미와 동작은 제품에 남긴다. [E264](https://github.com/Yamang02/clipPro/tree/design/clip-working-context/docs/workflow/epic/E264.2026-11-27_design-system-enforcement)는 P00 완료 및 후속 계획 상태로 확인했으며 구현 완료로 간주하지 않는다. 실제 UI 추출 검증은 별도 진행한다.
+ClipPro의 regular/compact control scale, action primitive, field adornment, dialog, overlay, content state 및 rail composition은 표현 규칙 및 reference specimen 편입 후보이다. RAC 기반 Mechanism 코드는 Workbench reference integration 후보로만 평가한다. Workspace, media, character 등 도메인 의미와 동작은 제품에 남긴다. [E264](https://github.com/Yamang02/clipPro/tree/design/clip-working-context/docs/workflow/epic/E264.2026-11-27_design-system-enforcement)는 P00 완료 및 후속 계획 상태로 확인했으며 구현 완료로 간주하지 않는다. 실제 UI 추출 검증은 별도 진행한다.
 
-Markdown parsing/rendering, sanitization, extension은 foundation과 독립적으로 검토한다. 디자인 표현은 동일 token contract를 소비한다. Asset resolver 및 제품 도메인 renderer는 제품 소유이다.
+Markdown typography, heading, table, code, callout, disclosure 등의 표현은 동일 token/recipe contract를 소비한다. Parsing/rendering, sanitization, extension 및 editor 실행 구현의 공용 package 제공은 별도 수요 확인 전 보류한다. Asset resolver 및 제품 도메인 renderer는 제품 소유이다.
 
 ## 7. 배포 구조 가안 및 보류
 
-core / react / markdown 및 apps/workbench는 후보이다. 정적 CSS를 core의 subpath로 제공할지 별도 package로 제공할지는 설치 의존성, 독립 버전 필요성, CSS 소비자 검증 결과에 따라 결정한다. 초기부터 개념별 package를 만들지 않는다. npm, ESM, TS declaration, 명시적 exports, React peer dependencies, CSS side-effect 보존, pnpm workspace, SemVer/Changesets, GitHub Actions 및 Pages는 검토 후보이다. Registry 이름/권한, build tool 및 headless UI 선정은 미확정이다.
+core / styles 및 apps/workbench를 우선 검토한다. core는 순수 정의/해석, styles는 정적 token CSS 및 presentation recipe 제공 후보이다. styles를 core의 subpath로 제공할지 별도 package로 제공할지는 설치 의존성, 독립 버전 필요성, CSS 소비자 검증 결과에 따라 결정한다. react/markdown 실행 package는 초기 기본 범위에서 제외하고 필요성이 검증될 때 별도 논의한다. 초기부터 개념별 package를 만들지 않는다. npm, ESM, TS declaration, 명시적 exports, CSS side-effect 보존, pnpm workspace, SemVer/Changesets, GitHub Actions 및 Pages는 검토 후보이다. Registry 이름/권한, build tool 및 Workbench 실험용 headless UI 선정은 미확정이다. 배포 core/styles는 React 및 Headless UI에 대한 필수/peer dependency를 갖지 않는다.
 
 Public CSS token 이름과 의미 역시 API로 취급한다. 제거/변경에는 호환성 정책이 필요하다. JSON/manifest/schema와 라이브러리 버전 간 정합성을 검증한다. CDN, Source Registry, Figma, MCP는 후속 검토이며 backend 구축은 현재 요구하지 않는다.
 
-## 8. 세부 설계 및 검증 순서
+## 8. Presentation Contract 및 Mechanism 독립성
+
+합의된 방향은 외부에 표현을 제공하고 Mechanism 결합을 제품에 위임하는 것이다. 아래 세부 형태는 가안이다.
+
+| 수준 | 공용 자산 | 소비 제품 책임 |
+| --- | --- | --- |
+| Token | 색상, spacing, typography, radius 등 | 제품 theme 및 override |
+| Recipe | 요소별 CSS 조합, variant, size/density | class 및 attribute 연결 |
+| Anatomy | trigger, content, item 등 의미 있는 표현 영역 | 실제 DOM/slot 매핑 |
+| Specification | 시각 상태, 배치, composition 및 사용 지침 | 상호작용 및 접근성 검증 |
+
+CSS, typed TS 조회 및 JSON metadata를 동일 표현 정의에서 제공할 수 있는지 검토한다. 모든 표현을 JSON DSL로 만드는 것은 요구하지 않는다. CSS 자체가 적절한 원본인 경우 이를 허용하고 metadata 및 class 계약의 중복·불일치를 방지한다. 단순 token 소비와 recipe 소비 모두 가능해야 한다.
+
+외부 Headless UI별 data attribute를 공용 recipe에 무분별하게 추가하지 않는다. 의미 있는 표현 상태를 정의하고 소비자가 연결한다. 상태들은 동시에 존재할 수 있으며 focus/pressed/selected/disabled 등의 우선순위와 조합을 별도 설계한다. anatomy는 DOM 계층을 강제하지 않으며 라이브러리별 기능 차이를 숨기는 universal adapter를 만들지 않는다. CSS만으로 제공할 수 없는 focus trap, dismiss, collection selection, keyboard navigation, ARIA, portal routing 등은 제품의 mechanism 책임이다. YamangDesign은 contrast/focus 표현, reduced-motion 및 사용 명세에 대한 책임을 유지한다.
+
+Workbench에서는 Native HTML, React Aria Components(RAC), Radix Primitives, Base UI, Headless UI, Ark UI 등을 필요한 사례별로 실험할 수 있다. 초기부터 모두 설치하거나 모든 component를 모든 라이브러리로 구현하는 것을 요구하지 않는다. 동일 recipe의 실제 소비 사례, 상태/슬롯 대응, interaction 차이와 한계, 결합 예제를 기록한다. Reference integration은 실행 의존성 없이 문서/예제 소스로 열람할 수 있는 후보이며 stable package API와 구분한다.
+
+공용 스타일은 특정 Headless UI 없이 import 가능해야 한다. Native와 서로 다른 두 mechanism을 사용한 복합 specimen으로 계약을 검증하는 것을 추천한다. 제품의 실제 접근성은 해당 제품 구현에서 재검증한다.
+
+## 9. 세부 설계 및 검증 순서
 
 1. Token inventory: 실제 선언/생성/소비 경로, 누락/중복, shell 및 demo 소유권 분류.
 2. Definition/Resolver 계약: Global/Semantic/Component, palette/style/mode/density/typography, precedence 및 validation.
 3. Resolved contract 및 export: CSS-only와 JS 경로의 동등성, JSON 및 DTCG export 범위.
 4. Theme scope 및 CSS: nested scope/portal/SSR/print, namespace, reset, cascade.
-5. Component/Workbench 경계: static CSS 기반 component 테스트, ClipPro 추출 audit, 기존 실험 기능 보존.
+5. Presentation/Workbench 경계: recipe/anatomy/state 계약, static CSS 기반 specimen 테스트, 다중 mechanism 비교, ClipPro 추출 audit, 기존 실험 기능 보존. [Workbench IA 설계안](./2026-11-29-workbench-ia-design.md) 참조.
 6. Package 및 release 설계: clean consumer 설치, exports, versioning, CI, migration.
 7. 사용자 승인 후 Epic/Phase 및 구현 계획 수립.
 

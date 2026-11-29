@@ -1,0 +1,115 @@
+# YamangDesign — Workbench IA & UI Direction
+
+- Status: 검토안 (Library/Workbench 책임 분리는 합의, 메뉴/레이아웃/명칭은 미확정).
+- Baseline: master `5dbb4adfe7dd9cdf100ba93b1e8ba01bf6a43727`.
+- Parent: [Library Distribution Architecture](./2026-11-29-library-distribution-design.md).
+- Scope: 정보 구조와 주요 사용자 흐름, UI surface 가안. 구현 및 시각 디자인 확정 아님.
+
+## 1. As-Is
+
+[nav-categories.ts](../../src/app/config/nav-categories.ts)와 [App.tsx](../../src/App.tsx) 기준 메뉴:
+
+| 영역 | 실제 Navigation |
+| --- | --- |
+| Playground | 단일 진입 |
+| Layouts | Landing, Dashboard, Article |
+| Labs | Palette, Style, Font, Tokens, Spacing, Grid, Motion, Responsive, CraftLab |
+| Build | Atoms, Molecules, Organisms |
+| Context | Service, Shell, Admin Shell |
+| Art | Water Lilies, La Danse II, Composition, Golconda, Starry Night |
+| Design Settings | Header에서 별도 진입, preset 등 설정 |
+
+[Main.tsx](../../src/app/pages/main/Main.tsx)는 hero CTA 및 module tile로 Navigation을 연결한다. App은 PageName state와 switch로 페이지를 전환하며, ThemeProvider 아래 Header/Main/Footer 및 Inspector를 구성한다. Theme 설정 저장/마이그레이션은 App 및 Provider에 결합되어 있다. 현재 URL 기반 deep link는 이 진입 코드에서 확인되지 않는다. 실제 브라우저 검증 및 전체 하위 페이지 UI 실사는 미수행이다.
+
+## 2. Intent
+
+- 외부 소비자가 어떤 자산을 어떤 포맷/버전으로 사용 가능한지 찾을 수 있다.
+- 연구자가 동일 디자인 표현을 다양한 실제 Mechanism으로 실험하고 차이를 기록할 수 있다.
+- 실험 결과를 검토하여 범용 표현 계약으로 편입한다.
+- 기존 Palette/Style 조합 연구 및 Art/Craft의 표현 연구 가치를 보존한다.
+- Workbench 전용 chrome과 preview 표현을 분리하고 여러 독립 theme을 검증한다.
+
+## 3. IA 대안
+
+| 대안 | 장점 | 한계 |
+| --- | --- | --- |
+| 기존 메뉴 유지 + Distribution 추가 | 변경 최소 | 연구와 stable 자산 탐색이 혼재 |
+| 단일 사이트, 소비와 연구를 목적별로 분리 (추천) | 기존 호스팅 유지, 책임 명확 | 탐색 재구성 및 metadata 필요 |
+| 문서 사이트와 Workbench 별도 앱 | 릴리스/접근 분리 | 초기 운영·배포 비용 증가 |
+
+추천안은 단일 Workbench 사이트 내부에서 Library와 Research를 명확한 목적별 영역으로 구성하는 것이다. 별도 앱/도메인은 검증된 필요가 있을 때 결정한다.
+
+## 4. Target IA 가안
+
+```text
+Home
+Library
+  Getting Started
+  Foundations (Color, Typography, Spacing, Grid, Motion, Responsive)
+  Themes (Palette, Style, Preset, Mode)
+  Presentation (Actions, Fields, Selection, Navigation, Overlay, Feedback...)
+  Patterns (Layout, Shell, Content)
+  Distribution (CSS, TS API, JSON, version, usage)
+Workbench
+  Theme Studio (Design Settings, comparison, playground)
+  Specimens (component/pattern, visual state, density, theme)
+  Integrations (Native / chosen Headless UI comparisons)
+  Contexts (Landing, Dashboard, Article, Service, Shell, Admin)
+Research
+  Craft
+  Art
+```
+
+상기 구조는 의미적 분류이며 top-level Navigation 개수/명칭 및 실제 routes를 확정하지 않는다. Home은 소비 시작과 연구 진입을 구분한다. Library는 stable/public 계약의 탐색 및 사용 문서, Workbench는 조작 가능한 실험, Research는 배포 계약 밖의 탐구를 소유한다. 동일 recipe의 명세는 한 곳에서 소유하고 specimen/experiment는 참조한다. Pattern은 범용 composition 명세를 의미하며 제품의 완성 UI 배포를 의미하지 않는다.
+
+## 5. 기존 콘텐츠 대응 가안
+
+| 기존 | Target 후보 | 비고 |
+| --- | --- | --- |
+| Palette/Style/Font/Tokens/Spacing/Grid/Motion/Responsive Labs | Foundations/Themes 문서 + Theme Studio 실험 | 명세와 실험을 분리, 기존 기능 유지 |
+| Design Settings/Playground | Theme Studio | draft/apply/export 및 scope 구분 |
+| Atoms/Molecules/Organisms | Presentation/Patterns + Specimens | Atomic 분류 강제 대신 기능/사용 목적 중심 |
+| Layouts/Context | Contexts + stable Pattern 문서 | 실험 화면과 배포 명세 구분 |
+| Art/Craft | Research | 표현 연구 지속, stable package 편입 별도 검토 |
+
+기존 화면 삭제 및 기능 축소를 승인하는 내용은 아니다.
+
+## 6. 주요 사용자 흐름
+
+1. 소비자: Home → Getting Started → Theme/Recipe 선택 → 지원 버전과 CSS/TS/JSON 사용법 확인 → 제품에서 직접 Mechanism 연결.
+2. 연구자: Workbench → specimen 선택 → Theme/Mode/Density 설정 → Mechanism 선택 또는 비교 → state/keyboard/overlay 및 표현 검증 → 관찰 및 한계 기록 → 범용화 검토.
+3. 디자인 설정: Theme Studio → draft 조합 → 독립 preview 비교 → validation → export; Workbench 저장과 public artifact 생성은 분리한다.
+4. AI/도구: versioned manifest/metadata와 명세를 조회하여 사용 가능한 토큰/recipe 및 제약을 식별한다.
+
+## 7. UI surface 가안
+
+Library 문서는 탐색/검색, 본문, 필요 시 목차/사용 예제 중심으로 구성한다. Workbench는 선택된 실험 대상과 실제 preview를 중심으로 구성한다. 제안 surface:
+
+- 상단: Library / Workbench / Research 진입, 현재 릴리스 정보.
+- 좌측: 현재 영역 내 탐색(대상/분류); 작은 화면에서는 접힘 또는 별도 탐색.
+- 중앙: 실제 동작하는 specimen 또는 나란히 비교 가능한 preview.
+- 보조 영역: 현재 recipe, theme, state, anatomy, token 참조, 구현 연결 코드 및 검증 결과 Inspector.
+- Theme Studio: 명시적 draft, 적용 범위, reset, export; 서로 독립인 preview를 비교하고 Workbench chrome에 영향을 주지 않도록 검증한다.
+
+Library 문서에서 integration 예시를 열람할 수 있되 의존성을 설치하거나 자체 wrapper를 제공하는 것으로 오해하지 않도록 한다. preview를 interaction mock으로 대체하지 않는다. 동일 조건 비교에서는 theme/density/viewport를 맞추되 mechanism별 기능 차이를 숨기지 않는다. 고정 3단 layout을 모든 화면에 강제하지 않는다.
+
+## 8. 상태 및 공개 기준
+
+자산의 배포 상태와 integration의 검증 상태는 독립이다.
+
+- 자산: Experimental / Candidate / Stable (명칭 가안).
+- Integration: 미검증 / specimen 검증 / 제약 확인 (명칭 가안).
+- stable CSS/recipe에는 공개 버전 및 사용 계약을 표시한다.
+- 실험용 코드 및 토큰은 배포 export에 자동 포함하지 않는다.
+- Workbench는 public import 경로를 사용하여 배포 계약을 검증하고, 개발 중 draft를 쓰는 경우 명시적으로 구분한다.
+- 모든 Headless UI를 지원한다고 선언하지 않는다. 검증한 버전/대상/상태/한계를 기록한다.
+
+## 9. Architecture 연계 및 후속 결정
+
+Workbench의 자체 theme/state/storage, routing, inspector와 library의 definition/resolver/exporter/presentation을 분리한다. URL deep link 및 GitHub Pages 호환 전략, 버전별 문서, manifest 생성, integration 로딩/번들 비용, 접근성 검증 방법은 후속 설계한다. Storybook은 중복 역할과 실익을 검토한 뒤 결정한다.
+
+진행 순서: Intent/ownership → asset taxonomy 및 IA 합의 → 핵심 flow → surface/UI 설계 → 실제 기존 페이지 inventory 및 migration plan → implementation approval. Library 계약의 세부 설계와 IA는 상호 검증하되 구현을 앞당기지 않는다.
+
+검증 후보: 소비자는 실험 자산과 stable 자산을 구분; 동일 recipe가 서로 다른 mechanism에서 실제로 동작; 변경된 preview theme이 다른 preview와 chrome에 누출되지 않음; 기존 연구 콘텐츠 보존; library 배포 의존성에 Headless UI 미포함.
+
+이 문서의 메뉴, 명칭 및 layout은 제안이며 확정된 UI 또는 구현 완료 상태가 아니다.
