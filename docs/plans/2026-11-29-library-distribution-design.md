@@ -116,7 +116,7 @@ Markdown typography, heading, table, code, callout, disclosure 등의 표현은 
 
 ## 7. 배포 구조 가안 및 보류
 
-core / styles 및 apps/workbench를 우선 검토한다. core는 순수 정의/해석, styles는 정적 token CSS 및 presentation recipe 제공 후보이다. styles를 core의 subpath로 제공할지 별도 package로 제공할지는 설치 의존성, 독립 버전 필요성, CSS 소비자 검증 결과에 따라 결정한다. react/markdown 실행 package는 초기 기본 범위에서 제외하고 필요성이 검증될 때 별도 논의한다. 초기부터 개념별 package를 만들지 않는다. npm, ESM, TS declaration, 명시적 exports, CSS side-effect 보존, pnpm workspace, SemVer/Changesets, GitHub Actions 및 Pages는 검토 후보이다. Registry 이름/권한, build tool 및 Workbench 실험용 headless UI 선정은 미확정이다. 배포 core/styles는 React 및 Headless UI에 대한 필수/peer dependency를 갖지 않는다.
+core / styles 및 apps/workbench를 우선 검토한다. core는 순수 정의/해석, styles는 정적 token CSS 및 presentation recipe 제공 후보이다. styles를 core의 subpath로 제공할지 별도 package로 제공할지는 설치 의존성, 독립 버전 필요성, CSS 소비자 검증 결과에 따라 결정한다. react/markdown 실행 package는 초기 기본 범위에서 제외하고 필요성이 검증될 때 별도 논의한다. 초기부터 개념별 package를 만들지 않는다. npm, ESM, TS declaration, 명시적 exports, CSS side-effect 보존, pnpm workspace, SemVer/Changesets, GitHub Actions 및 Pages는 검토 후보이다. Registry 이름/권한 및 build tool은 미확정이다. Workbench의 기본 Mechanism은 Native HTML + RAC로 합의했다. 배포 core/styles는 React 및 Headless UI에 대한 필수/peer dependency를 갖지 않는다.
 
 Public CSS token 이름과 의미 역시 API로 취급한다. 제거/변경에는 호환성 정책이 필요하다. JSON/manifest/schema와 라이브러리 버전 간 정합성을 검증한다. CDN, Source Registry, Figma, MCP는 후속 검토이며 backend 구축은 현재 요구하지 않는다.
 
@@ -135,9 +135,9 @@ CSS, typed TS 조회 및 JSON metadata를 동일 표현 정의에서 제공할 �
 
 외부 Headless UI별 data attribute를 공용 recipe에 무분별하게 추가하지 않는다. 의미 있는 표현 상태를 정의하고 소비자가 연결한다. 상태들은 동시에 존재할 수 있으며 focus/pressed/selected/disabled 등의 우선순위와 조합을 별도 설계한다. anatomy는 DOM 계층을 강제하지 않으며 라이브러리별 기능 차이를 숨기는 universal adapter를 만들지 않는다. CSS만으로 제공할 수 없는 focus trap, dismiss, collection selection, keyboard navigation, ARIA, portal routing 등은 제품의 mechanism 책임이다. YamangDesign은 contrast/focus 표현, reduced-motion 및 사용 명세에 대한 책임을 유지한다.
 
-Workbench에서는 Native HTML, React Aria Components(RAC), Radix Primitives, Base UI, Headless UI, Ark UI 등을 필요한 사례별로 실험할 수 있다. 초기부터 모두 설치하거나 모든 component를 모든 라이브러리로 구현하는 것을 요구하지 않는다. 동일 recipe의 실제 소비 사례, 상태/슬롯 대응, interaction 차이와 한계, 결합 예제를 기록한다. Reference integration은 실행 의존성 없이 문서/예제 소스로 열람할 수 있는 후보이며 stable package API와 구분한다.
+Native HTML + React Aria Components(RAC)를 Workbench의 기본 구현 체계로 선정한다. 단순 표현 및 동작은 Native HTML을 우선하며, 복합 상호작용은 RAC를 우선한다. Workbench 자체 UI에도 동일 정책을 적용한다. Recipe마다 하나의 대표 Specimen을 유지하고 Radix, Base UI 등은 Anatomy, State, Interaction, Accessibility, Composition 또는 Integration에서 실질적인 연구 가치가 있을 때만 추가한다. 단순 API 문법 차이로 중복 구현하지 않는다. 표현 검증은 Recipe 단위, 동작 연구는 Mechanism 단위로 수행한다. RAC의 API 및 data attribute는 YamangDesign의 공용 표현 계약으로 강제하지 않는다. 외부 배포 Library의 실행/peer dependency에 Headless UI를 포함하지 않으며 소비 제품은 Mechanism을 자유롭게 선택한다. 실제 통합 검증과 개별 Specimen 선정은 후속 Functional Pattern Inventory 및 구현 계획에서 진행한다. 동일 recipe의 실제 소비 사례, 상태/슬롯 대응, interaction 차이와 한계, 결합 예제를 기록한다. Reference integration은 실행 의존성 없이 문서/예제 소스로 열람할 수 있는 후보이며 stable package API와 구분한다.
 
-공용 스타일은 특정 Headless UI 없이 import 가능해야 한다. Native와 서로 다른 두 mechanism을 사용한 복합 specimen으로 계약을 검증하는 것을 추천한다. 제품의 실제 접근성은 해당 제품 구현에서 재검증한다.
+공용 스타일은 특정 Headless UI 없이 import 가능해야 한다. Native 및 RAC 대표 Specimen으로 검증하고, 다른 Mechanism의 검증은 실질적인 계약 차이가 있는 사례에 한정한다. 제품의 실제 접근성은 해당 제품 구현에서 재검증한다.
 
 ## 9. 세부 설계 및 검증 순서
 

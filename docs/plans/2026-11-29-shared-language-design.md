@@ -84,6 +84,10 @@ Density와 Control Size를 완전히 독립적인 축으로 취급하지 않는�
 
 최소 조작 영역, 가독성 및 접근성 제약은 Density나 Base Unit 변경으로 무효화되지 않는다. 실제 Scale 단계, CSS 단위, Density 및 Control Size의 이름과 값, 예외 Scaling의 허용 범위 및 검증 정책은 후속 Token Architecture에서 결정한다. 논의 중 제시된 픽셀값은 설명용 예시이며 확정 token 값이 아니다.
 
+### Primary Mechanism 및 Specimen 정책 (합의)
+
+Native HTML + React Aria Components(RAC)를 Workbench의 기본 구현 체계로 선정한다. 단순 표현 및 동작은 Native HTML을 우선하며, 복합 상호작용은 RAC를 우선한다. Workbench 자체 UI에도 동일 정책을 적용한다. Recipe마다 하나의 대표 Specimen을 유지하고 Radix, Base UI 등은 Anatomy, State, Interaction, Accessibility, Composition 또는 Integration에서 실질적인 연구 가치가 있을 때만 추가한다. 단순 API 문법 차이로 중복 구현하지 않는다. 표현 검증은 Recipe 단위, 동작 연구는 Mechanism 단위로 수행한다. RAC의 API 및 data attribute는 YamangDesign의 공용 표현 계약으로 강제하지 않는다. 외부 배포 Library의 실행/peer dependency에 Headless UI를 포함하지 않으며 소비 제품은 Mechanism을 자유롭게 선택한다. 실제 통합 검증과 개별 Specimen 선정은 후속 Functional Pattern Inventory 및 구현 계획에서 진행한다.
+
 ## 3. 나머지 용어 검토안
 
 분류는 개념적 관점이며 코드 계층이나 package 경계를 강제하지 않는다.

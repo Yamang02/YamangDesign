@@ -95,6 +95,10 @@ Library 문서는 탐색/검색, 본문, 필요 시 목차/사용 예제 중심�
 
 Library 문서에서 integration 예시를 열람할 수 있되 의존성을 설치하거나 자체 wrapper를 제공하는 것으로 오해하지 않도록 한다. preview를 interaction mock으로 대체하지 않는다. 동일 조건 비교에서는 theme/density/viewport를 맞추되 mechanism별 기능 차이를 숨기지 않는다. 고정 3단 layout을 모든 화면에 강제하지 않는다.
 
+### Primary Mechanism (합의)
+
+Native HTML + React Aria Components(RAC)를 Workbench의 기본 구현 체계로 선정한다. 단순 표현 및 동작은 Native HTML을 우선하며, 복합 상호작용은 RAC를 우선한다. Workbench 자체 UI에도 동일 정책을 적용한다. Recipe마다 하나의 대표 Specimen을 유지하고 Radix, Base UI 등은 Anatomy, State, Interaction, Accessibility, Composition 또는 Integration에서 실질적인 연구 가치가 있을 때만 추가한다. 단순 API 문법 차이로 중복 구현하지 않는다. 표현 검증은 Recipe 단위, 동작 연구는 Mechanism 단위로 수행한다. RAC의 API 및 data attribute는 YamangDesign의 공용 표현 계약으로 강제하지 않는다. 외부 배포 Library의 실행/peer dependency에 Headless UI를 포함하지 않으며 소비 제품은 Mechanism을 자유롭게 선택한다. 실제 통합 검증과 개별 Specimen 선정은 후속 Functional Pattern Inventory 및 구현 계획에서 진행한다.
+
 ## 8. 상태 및 공개 기준
 
 자산의 배포 상태와 integration의 검증 상태는 독립이다.
