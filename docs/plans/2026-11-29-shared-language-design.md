@@ -1,6 +1,6 @@
 # YamangDesign — Shared Language
 
-- Status: 부분 합의. Style / Style Preset 및 Palette / Semantic Mapping / System Color 관련 정의 확정 (2026-11-29). 나머지 용어와 기술 계약은 검토안.
+- Status: 부분 합의. Style / Style Preset 및 Palette / Semantic Mapping / System Color 및 Theme / Mode / Preset / Resolved Theme 관련 정의 확정 (2026-11-29). 나머지 용어와 기술 계약은 검토안.
 - [Purpose & Values](./2026-11-29-purpose-and-values-design.md)
 - [Design Principles](./2026-11-29-design-principles-design.md)
 - [Methodology](../references/design-systems-kholmatova.md)
@@ -25,7 +25,7 @@ Style은 디자인의 시각적 특성을 구성하는 표현 체계이다. 특�
 
 Style Preset은 Minimalism, Brutalism, Neumorphism 등의 구체적 표현 방향을 재사용할 수 있도록 사전 정의한 구성이다.
 
-Style의 관여 범위에는 Shape, Stroke, Elevation, Material, Typography, Motion, Spatial, Effect 등이 포함될 수 있다. Typography와 Motion은 독립적인 구성이 가능해야 하며 Style Preset은 기본 표현 설정을 제안할 수 있다. 이는 개념적 범위이며 모든 축이 Style 객체에 포함되어야 한다는 의미가 아니다. 중복 정의 및 충돌은 후속 Theme 조합/override 계약에서 결정한다. Preset과 Theme의 관계, 물리적 스키마, 기존 StyleName 및 createVars의 변경은 미확정이다.
+Style의 관여 범위에는 Shape, Stroke, Elevation, Material, Typography, Motion, Spatial, Effect 등이 포함될 수 있다. Typography와 Motion은 독립적인 구성이 가능해야 하며 Style Preset은 기본 표현 설정을 제안할 수 있다. 이는 개념적 범위이며 모든 축이 Style 객체에 포함되어야 한다는 의미가 아니다. 중복 정의 및 충돌은 후속 Theme 조합/override 계약에서 결정한다. Preset과 Theme의 물리적 스키마, 기존 StyleName 및 createVars의 변경은 미확정이다.
 
 ### Palette 및 Semantic Mapping
 
@@ -51,6 +51,23 @@ As-Is: [system-colors.ts](../../src/domain/tokens/global/system-colors.ts)는 de
 
 기존 scale 단계 유지 여부, namespace 통합 여부, Mode별 mapping, override 순서 및 구체적인 색상값은 후속 Token Architecture에서 확정한다. 이 합의는 기능적 의미를 색상만으로 전달하거나 접근성 검증 없이 조합을 허용하는 것을 의미하지 않는다.
 
+### Theme / Mode / Preset
+
+| 용어 | 합의된 정의 |
+| --- | --- |
+| Theme | 하나의 디자인 표현 환경을 구성하는 자산의 조합 |
+| Mode | 표현 환경에 대응하기 위한 조건별 구성 |
+| Preset | 재사용할 수 있도록 사전 정의된 디자인 구성 |
+| Resolved Theme | 모든 구성 및 Mapping이 해석된 최종 디자인 데이터 |
+
+Theme Definition은 Palette, System Color Palette, Style, Semantic Mapping, Typography, Density 등의 구성 및 참조를 표현한다. Theme Resolution은 선택된 Mode와 override 및 Mapping을 해석하여 Resolved Theme을 생성한다. 정적 CSS, TypeScript API 및 JSON export는 동일한 해석 계약을 기반으로 한다.
+
+Mode는 독립적인 완성 Theme을 강제하지 않으며 Semantic Mapping에만 제한되지 않는다. Light / Dark 등의 조건에서 필요한 Theme 구성의 일부를 변경할 수 있다. 색상, Shape, Elevation, Material, Stroke 등이 변경 대상이 될 수 있다. 동일 Theme의 정체성과 의미적 역할을 유지한다.
+
+Preset은 특정 디자인 계층에 한정되지 않는다. Palette Preset, System Color Preset, Style Preset, Mapping Preset, Typography Preset, Theme Preset 등의 사전 정의 구성을 포함한다. 소비 제품은 검증된 Theme Preset을 사용하거나 개별 자산을 조합할 수 있다.
+
+위 구성 요소는 개념적 책임을 나타내며 필수 필드나 물리적 객체 구조를 확정하지 않는다. Mode별 Mapping, override 우선순위, fallback, 참조 검증 및 실제 CSS scope 적용은 후속 설계 대상이다.
+
 ## 3. 나머지 용어 검토안
 
 분류는 개념적 관점이며 코드 계층이나 package 경계를 강제하지 않는다.
@@ -61,10 +78,7 @@ As-Is: [system-colors.ts](../../src/domain/tokens/global/system-colors.ts)는 de
 | Design Language | Perceptual Pattern | 일관된 인상을 형성하는 지각적 설계 패턴 |
 | Foundation | Token | 식별 가능한 이름을 가진 재사용 가능한 디자인 값 |
 | Foundation | Typography | 문자의 시각적 표현 체계 |
-| Foundation | Mode | 표현 환경에 따른 디자인 값의 변화 조건 |
 | Foundation | Density | UI의 공간 및 정보 밀도 |
-| Foundation | Theme | 디자인 표현 환경을 구성하는 정의의 조합 |
-| Foundation | Preset | 재사용할 수 있도록 사전 정의된 구성 |
 | Presentation | Recipe | 디자인 자원을 구체적인 UI 표현으로 연결하는 규칙 |
 | Presentation | Variant | 동일한 표현 대상의 선택 가능한 표현 방식 |
 | Presentation | Anatomy | UI를 구성하는 의미 있는 표현 영역 |
@@ -77,4 +91,4 @@ As-Is: [system-colors.ts](../../src/domain/tokens/global/system-colors.ts)는 de
 
 ## 4. 다음 검토
 
-Mode별 Mapping 및 Theme / Mode / Preset의 구성 관계를 검토한다. 실제 토큰 인벤토리 및 패턴 조사에서 용어의 적합성을 재검증한다.
+Typography / Density 및 나머지 Foundation·Presentation·Realization 용어를 검토한다. Mode별 Mapping 및 조합 우선순위는 후속 기술 설계에서 확정한다. 실제 토큰 인벤토리 및 패턴 조사에서 용어의 적합성을 재검증한다.
