@@ -96,6 +96,10 @@ Functional Pattern은 반복되는 사용자 요구 및 기능적 목적을 기�
 
 Perceptual Pattern은 사용자가 인식하는 시각적 의미와 인상을 기준으로 분류한다. 표현 자원 및 Style Preset과 구분하며 하나의 지각적 목적을 여러 표현 자원과 Style로 실현할 수 있도록 한다. 초기 10개 Family는 [Perceptual Pattern Inventory](./2026-11-29-perceptual-pattern-inventory-design.md)를 따른다.
 
+### Variant (합의)
+
+Variant는 동일한 표현 대상의 선택 가능한 표현 방식이며 의미적 표현 축으로 구성한다. Emphasis, Intent, Appearance, Size는 축의 예시이다. 검증된 조합은 Variant Preset으로 제공한다. Visual State와 구분하고 모든 축의 적용 및 조합을 강제하지 않는다. 세부 계약은 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)에서 검토한다.
+
 ## 3. 나머지 용어 검토안
 
 분류는 개념적 관점이며 코드 계층이나 package 경계를 강제하지 않는다.
@@ -104,7 +108,6 @@ Perceptual Pattern은 사용자가 인식하는 시각적 의미와 인상을 �
 | --- | --- | --- |
 | Foundation | Token | 식별 가능한 이름을 가진 재사용 가능한 디자인 값 |
 | Presentation | Recipe | 디자인 자원을 구체적인 UI 표현으로 연결하는 규칙 |
-| Presentation | Variant | 동일한 표현 대상의 선택 가능한 표현 방식 |
 | Presentation | Anatomy | UI를 구성하는 의미 있는 표현 영역 |
 | Presentation | Visual State | UI 상태에 대응하는 시각적 표현 |
 | Presentation | Composition | 복수 표현 요소의 조합 규칙 |
