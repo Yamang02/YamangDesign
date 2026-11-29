@@ -65,19 +65,22 @@
 
 2026-11-30 합의: 기존 10단계 기본 Scale Preset 및 사용자 정의 단계 허용. Generated / Explicit / Hybrid 방식 모두 지원. 정본은 [Token Inventory & Foundation Taxonomy](./2026-11-30-token-inventory-design.md)를 따른다.
 
-### 즉시 재개: Color Scale 생성 색공간 및 알고리즘
+### 합의: 남은 설계 범위 축소 (2026-11-30)
 
-[Color Spaces & Scale Generation](../references/color-spaces-and-scale-generation.md)에 학습 자료와 OKLCH 기반 생성기 권장 방향을 추가했다. 세부 알고리즘과 HSL 호환성은 비교 검증 후 결정하며 이후 Color Semantic Mapping 범위를 구체화한다.
+Foundation의 상위 분류 및 확장 정책을 유지한다. 개별 Token 목록/값, Semantic Mapping의 세부 역할, 색상 생성 알고리즘 및 실험, Recipe별 상세 표현 계약, 초기 구현 대상 상세 명세와 전수 인벤토리는 Vertical Slice 구현 계획 및 검증으로 이관한다. 보류는 기존 합의의 취소나 접근성·기술적 필수 제약의 면제를 의미하지 않는다. 구현에 필요한 범위에서 구체화한다.
 
-### 이후 설계 순서 (권장, 세부 순서는 논의에 따라 조정)
+### 즉시 재개: Definition / Resolver / Theme
 
-1. Token inventory: Foundation 영역별 자원 및 Mapping 구체화, 남은 선언/소비 전수 검증, 소유권 분류.
-2. Technical Architecture: canonical definition 및 resolver schema, theme/mode/override/mapping precedence, fallback/오류/참조 검증, public token namespace, 정적 CSS와 동적 API의 parity, export 형식.
-3. Theme scope 및 CSS: nested scope, portal, SSR, print, cascade, reset, public/private override. Presentation의 class/attribute/state/anatomy 연결 계약 및 preset 해석.
-4. Package, exports 및 release 설계. 실제 소비처 기준의 최소 패키지 구성과 검증. React/Markdown runtime package는 필요성 검증 전 보류.
-5. Workbench IA → flow → surface, 기존 페이지 migration, Theme Studio, Specimens, Integrations, Contexts 및 Art/Craft 연구 보존.
-6. Shared Practices & Governance: 연구→검증→stable 편입, 호환성, 문서 및 릴리스 관리. 세부 lifecycle은 미확정.
-7. 설계 승인 후 implementation-plan-authoring 또는 epic-lifecycle을 통해 구현 계획 작성. 별도 승인 없이 코드 변경하지 않는다.
+남은 상위 설계는 다음 5개 통합 안건으로 제한한다. 세부 항목은 상위 계약을 결정하는 데 필요한 만큼만 논의한다.
+
+1. Definition / Resolver / Theme: canonical definition, 참조 및 해석, Theme/Mode/Preset/override, 검증 및 오류 처리.
+2. Presentation / CSS / Export: 표현 연결 계약, namespace, scope/cascade/SSR/portal/print, 정적·동적 parity, CSS/JSON/TS 제공.
+3. Package / Distribution: 최소 package 경계, exports, 배포 및 소비 검증.
+4. Workbench IA / Flow / Surface: 연구 및 검증 경험, 기존 페이지 이관.
+5. Governance: 최소 운영 및 호환성 정책.
+
+5개 안건의 설계 합의 이후 implementation-plan-authoring 또는 epic-lifecycle로 Vertical Slice 구현 계획을 작성한다. 별도 승인 없이 코드를 변경하지 않는다.
+
 
 ## 4. 조사 근거와 제한
 
