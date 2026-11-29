@@ -1,6 +1,6 @@
 # YamangDesign — Shared Language
 
-- Status: 부분 합의. Style 및 Style Preset 정의 확정 (2026-11-29). 나머지 용어와 기술 계약은 검토안.
+- Status: 부분 합의. Style / Style Preset 및 Palette / Semantic Mapping 관련 정의 확정 (2026-11-29). 나머지 용어와 기술 계약은 검토안.
 - [Purpose & Values](./2026-11-29-purpose-and-values-design.md)
 - [Design Principles](./2026-11-29-design-principles-design.md)
 - [Methodology](../references/design-systems-kholmatova.md)
@@ -27,6 +27,20 @@ Style Preset은 Minimalism, Brutalism, Neumorphism 등의 구체적 표현 방�
 
 Style의 관여 범위에는 Shape, Stroke, Elevation, Material, Typography, Motion, Spatial, Effect 등이 포함될 수 있다. Typography와 Motion은 독립적인 구성이 가능해야 하며 Style Preset은 기본 표현 설정을 제안할 수 있다. 이는 개념적 범위이며 모든 축이 Style 객체에 포함되어야 한다는 의미가 아니다. 중복 정의 및 충돌은 후속 Theme 조합/override 계약에서 결정한다. Preset과 Theme의 관계, 물리적 스키마, 기존 StyleName 및 createVars의 변경은 미확정이다.
 
+### Palette 및 Semantic Mapping
+
+| 용어 | 합의된 정의 |
+| --- | --- |
+| Color | 개별 색상 값 |
+| Color Scale | 체계적으로 구성된 색상 단계의 집합 |
+| Palette | 복수의 색상 자원 및 Scale의 구성 |
+| Semantic Role | 디자인 요소가 담당하는 의미적 역할 |
+| Semantic Mapping | 색상 자원을 Semantic Role에 연결하는 규칙 |
+
+Palette와 Semantic Mapping의 책임을 독립적으로 정의한다. Palette는 기본 Semantic Mapping을 권장 설정으로 제안할 수 있으며 소비 제품은 독립적인 Mapping을 선택 또는 교체할 수 있다. Palette 생성과 의미 해석은 논리적으로 구분한다. Mapping의 전체 교체와 부분 override, 적용 우선순위, 누락된 역할과 참조의 오류 처리, Mode별 Mapping 및 System Color의 소유권은 후속 설계에서 확정한다.
+
+As-Is: `src/domain/palettes/index.ts`의 createPalette는 색상 파생 및 neutral override와 bgStrategy/default mapping 및 palette mapping 병합을 함께 수행한다. 이 결합은 후속 정비 대상이다. 기존 preset의 디자인 의도는 보존한다.
+
 ## 3. 나머지 용어 검토안
 
 분류는 개념적 관점이며 코드 계층이나 package 경계를 강제하지 않는다.
@@ -36,7 +50,6 @@ Style의 관여 범위에는 Shape, Stroke, Elevation, Material, Typography, Mot
 | Design Language | Functional Pattern | 반복적으로 사용되는 기능적 설계 패턴 |
 | Design Language | Perceptual Pattern | 일관된 인상을 형성하는 지각적 설계 패턴 |
 | Foundation | Token | 식별 가능한 이름을 가진 재사용 가능한 디자인 값 |
-| Foundation | Palette | 색상 자원의 구성 |
 | Foundation | Typography | 문자의 시각적 표현 체계 |
 | Foundation | Mode | 표현 환경에 따른 디자인 값의 변화 조건 |
 | Foundation | Density | UI의 공간 및 정보 밀도 |
@@ -54,4 +67,4 @@ Style의 관여 범위에는 Shape, Stroke, Elevation, Material, Typography, Mot
 
 ## 4. 다음 검토
 
-Palette / Semantic Mapping / System Color의 의미와 소유권을 검토한다. 그 후 Theme / Mode / Preset의 구성 관계를 검토한다. 실제 토큰 인벤토리 및 패턴 조사에서 용어의 적합성을 재검증한다.
+System Color의 의미와 소유권 및 Mode별 Mapping을 검토한다. 그 후 Theme / Mode / Preset의 구성 관계를 검토한다. 실제 토큰 인벤토리 및 패턴 조사에서 용어의 적합성을 재검증한다.
