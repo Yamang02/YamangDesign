@@ -9,6 +9,8 @@
 
 ## 1. 목표 및 합의
 
+상위 목적, 가치 및 Generative 중심의 디자인 정체성은 [Purpose & Values](./2026-11-29-purpose-and-values-design.md)를 따른다.
+
 YamangDesign은 디자인 데이터, 디자인 해석 로직, UI 표현 자산과 표현 명세를 제공하는 Design & Presentation Library이다. Workbench는 이를 실제 UI와 다양한 Interaction Mechanism으로 연구·검증하는 Application이다. 배포 라이브러리는 특정 Headless UI의 실행 의존성이나 범용 Interaction 구현을 제공하지 않는다. 제품은 Mechanism 선정, 설치, 상태/슬롯 연결, 접근성 및 제품 동작을 소유한다. Workbench의 실험용 구현과 배포 계약을 동일시하지 않는다.
 
 Hybrid SSOT를 채택한다. 선언적 정의(스케일, 매핑, 프리셋, 토큰 스키마)와 순수 TypeScript Resolver(색상 파생, 매핑 해석, 스타일 생성, 조합)를 각각 소유한다. 같은 값이나 규칙을 CSS/JSON/TS에 수작업으로 중복 정의하지 않는다. 선언적 정의의 물리적 저장 형식(JSON 또는 TS 데이터)은 미확정이다.
