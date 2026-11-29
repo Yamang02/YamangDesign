@@ -57,9 +57,13 @@
 
 2026-11-30 합의: 6개 Foundation 영역 및 Layout/Layering의 별도 책임 구분. 주요 As-Is 조사와 합의 정본은 [Token Inventory & Foundation Taxonomy](./2026-11-30-token-inventory-design.md)를 따른다. 전수 Token 조사는 미완료이다.
 
-### 즉시 재개: Color 영역 자원 및 Mapping 범위
+### 완료: Color Palette 구성
 
-Foundation 영역별 자원과 의미적 Mapping을 구체화한다.
+2026-11-30 합의: Hybrid 방식. 기존 5색 구성을 기본 Palette Preset으로 보존하며 색상 자원의 명칭과 개수를 자유롭게 정의할 수 있다. 정본은 [Token Inventory & Foundation Taxonomy](./2026-11-30-token-inventory-design.md)를 따른다.
+
+### 즉시 재개: Color Scale 단계 및 색상 생성 방식
+
+Scale 구성과 생성 알고리즘을 검토한 뒤 Color Semantic Mapping 범위를 구체화한다.
 
 ### 이후 설계 순서 (권장, 세부 순서는 논의에 따라 조정)
 
