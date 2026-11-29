@@ -134,4 +134,4 @@ Integration은 Anatomy, Variant, Visual State 등의 표현 계약을 실제 구
 
 ## 3. 후속 검토
 
-초기 Shared Language 정의는 합의 완료이다. Pattern Specification의 최소 구성부터 이어서 검토한다. Mode별 Mapping 및 조합 우선순위, 실제 Token inventory, 물리적 연결 계약은 후속 기술 설계에서 확정한다. 실제 사례와 검증에서 용어의 적합성을 재검토할 수 있다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다.
+초기 Shared Language 정의는 합의 완료이다. Pattern Specification의 최소 구성 및 명세 책임을 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md)에서 합의했다. 대표 Specimen 선정 및 검증 기준부터 이어서 검토한다. Mode별 Mapping 및 조합 우선순위, 실제 Token inventory, 물리적 연결 계약은 후속 기술 설계에서 확정한다. 실제 사례와 검증에서 용어의 적합성을 재검토할 수 있다. [설계 인계 문서](./2026-11-29-library-architecture-handoff.md)를 참조한다.
