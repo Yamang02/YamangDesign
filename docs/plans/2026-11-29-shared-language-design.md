@@ -70,7 +70,7 @@ Mode는 독립적인 완성 Theme을 강제하지 않으며 Semantic Mapping에�
 
 Preset은 특정 디자인 계층에 한정되지 않는다. Palette Preset, System Color Preset, Style Preset, Mapping Preset, Typography Preset, Theme Preset 등의 사전 정의 구성을 포함한다. 소비 제품은 검증된 Theme Preset을 사용하거나 개별 자산을 조합할 수 있다.
 
-위 구성 요소는 개념적 책임을 나타내며 필수 필드나 물리적 객체 구조를 확정하지 않는다. Mode별 Mapping, override 우선순위, fallback, 참조 검증 및 실제 CSS scope 적용은 후속 설계 대상이다.
+위 구성 요소는 개념적 책임을 나타내며 필수 필드나 물리적 객체 구조를 확정하지 않는다. Theme Resolution의 논리적 우선순위는 Foundation Defaults → Preset → Theme → Mode → Override로 합의했다. 세부 정책은 [Library Distribution Architecture](./2026-11-29-library-distribution-design.md) §3.2를 따른다. Mode별 Mapping, 세부 병합 규칙, fallback, 참조 검증 및 실제 CSS scope 적용은 후속 설계 대상이다.
 
 ### Typography / Density / Spacing / Control Size
 
