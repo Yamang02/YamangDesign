@@ -114,6 +114,18 @@ Articles와 Usage & Integration은 독립 Lv1 영역으로 두지 않는다. Art
 
 UI Patterns뿐 아니라 Design Foundations와 Themes & Presets의 자산 상세 페이지에도 조작 영역(Interactive Area)과 설명·학습 영역(Description Area)을 명확히 분리하는 원칙을 적용한다. Interactive Area는 Preview, Controls, Inspector 및 접힌 Usage를 필요한 범위에서 제공한다. Description Area는 목적, 구성, 설계 근거 및 관련 콘텐츠를 시각자료 중심으로 설명한다. 공통 UI 문법을 유지하되 Preview의 표현 방식 및 Controls는 자산의 특성에 맞게 구성하며 모든 자산에 동일한 Layout이나 항목을 강제하지 않는다. Foundation은 개별 표현 자원과 시각화, Themes & Presets는 구성 자원 및 조합의 전체 UI 인상, UI Patterns는 개별 UI 표현을 중심으로 검토한다. 세부 Controls의 허용 범위, 저장/Export 정책 및 Workbench로의 설정 전달 계약은 미확정이다.
 
+### 4.8. Workbench Lv1 및 Playground 구성 원칙 (합의, 2026-11-30)
+
+| Lv1 | 책임 |
+| --- | --- |
+| Theme Studio | 디자인 자원 조합, 편집, 저장 및 Export. 고정 Preview에서 설정 변경을 확인한다. |
+| Playground | 블록 기반 WYSIWYG 구성 및 복수 디자인 조건의 비교 검증. |
+| Contexts | 사전 정의된 실제 서비스 환경에서 디자인 표현 검증. 기존 Layouts 및 Context 콘텐츠를 통합 검토한다. |
+
+Specimens와 Integrations는 독립 Lv1으로 두지 않는다. 대표 Specimen을 Library 및 Workbench에서 재사용하고 필요한 Mechanism 비교는 해당 검증 맥락에서 제공한다.
+
+Playground는 기본 Vertical Stack Canvas를 제공하며 Layout, UI Pattern, Content 블록을 직접 추가할 수 있다. Layout(Stack, Row, Grid 등)은 배치 및 관계를 담당하고 중첩할 수 있다. UI Pattern은 Recipe 및 Composition을 활용하며 자체 Composition이 허용하는 내부 영역에 자식을 포함할 수 있다. Content는 검증에 필요한 텍스트 및 이미지 등의 콘텐츠를 담당한다. Layout을 먼저 추가해야 하는 순서를 강제하지 않으며 Grid는 Layout의 한 종류이다. 블록의 추가·삭제·순서 및 소속 변경, 기존 블록의 Layout 그룹화, 필요한 배치 속성 및 표현 조건 변경을 지원하는 방향을 채택한다. 자유 좌표 및 픽셀 배치, 임의 DOM/CSS 편집, 사용자 정의 Interaction 제작, 완성 애플리케이션 생성은 초기 범위에서 제외한다. 구체적인 블록 목록, 중첩 제약, 비교 단위, 저장 형식, 편집 조작 및 Surface는 후속 설계에서 결정한다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
