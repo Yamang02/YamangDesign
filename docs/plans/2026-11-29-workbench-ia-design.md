@@ -79,6 +79,10 @@ Research
 
 상기 트리의 Lv0만 합의했다. Lv1 이하 명칭, 분류, 계층, 실제 routes는 미확정이다. Home은 소비 시작과 연구 진입을 구분한다. Library는 stable/public 계약의 탐색 및 사용 문서, Workbench는 조작 가능한 실험, Research는 배포 계약 밖의 탐구를 소유한다. 동일 recipe의 명세는 한 곳에서 소유하고 specimen/experiment는 참조한다. Pattern은 범용 composition 명세를 의미하며 제품의 완성 UI 배포를 의미하지 않는다.
 
+### 4.3. Library IA 분류 방향 (합의, 2026-11-30)
+
+Library의 Lv1은 소비 목적 중심의 혼합형 구조를 채택한다. 관련 자산은 동일한 탐색 영역에 묶고 기술적 taxonomy는 하위 탐색 및 상세 정보에서 활용한다. Recipe와 Composition은 UI Pattern의 탐색을 위해 별도의 최상위 분류로 강제하지 않는다. Getting Started / Design Foundations / Themes & Presets / UI Patterns / Usage & Integration은 세부 책임과 명칭을 검토할 초기 후보이다. Lv1의 최종 목록 및 Lv2 이하, navigation 배치와 routes는 미확정이다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
@@ -137,4 +141,4 @@ Workbench의 자체 theme/state/storage, routing, inspector와 library의 defini
 
 검증 후보: 소비자는 실험 자산과 stable 자산을 구분; 동일 recipe가 서로 다른 mechanism에서 실제로 동작; 변경된 preview theme이 다른 preview와 chrome에 누출되지 않음; 기존 연구 콘텐츠 보존; library 배포 의존성에 Headless UI 미포함.
 
-Lv0만 합의된 상태이다. 하위 IA, Flow, Surface 및 layout은 검토안이며 구현 완료 상태가 아니다.
+Lv0 및 Library 하위 IA의 소비 목적 중심 분류 방향을 합의했다. 세부 IA, Flow, Surface 및 layout은 미확정이며 구현 완료 상태가 아니다.
