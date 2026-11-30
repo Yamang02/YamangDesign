@@ -171,6 +171,10 @@ Workbench를 포함한 사이트는 React + TypeScript + Vite 기반 정적 웹 
 
 Theme Studio와 Playground의 사용자 작업 결과는 브라우저 로컬 스토리지에 저장하고 파일 Export를 제공한다. 서버 저장, 계정 기반 동기화는 요구하지 않는다. 로컬 저장과 외부 파일 Export는 독립적인 기능으로 구분한다. Theme과 Composition은 독립적인 작업 대상으로 취급하며 동일 Composition에 여러 Theme을 적용할 수 있도록 한다. 구체적인 브라우저 저장 기술(localStorage/IndexedDB), 저장 Schema, Draft 자동 보존 및 명시적 저장의 세부 동작, Import 계약, Export 형식별 상세 계약은 후속 설계에서 확정한다. 브라우저 데이터 삭제 등에 따른 로컬 데이터 유실 가능성을 고려한다.
 
+### 4.18. Theme Studio Preview 및 공간 활용 요구사항 (합의, 2026-11-30)
+
+Theme Studio는 개별 UI 요소를 나열하는 Specimen Board가 아닌 실제 화면 형태의 Preview를 기본으로 제공한다. 목록, 표시 영역 및 Controls Panel의 공간 배정을 재검토하고 기존의 접을 수 없는 Sidebar로 인해 표시 영역이 제한되는 문제를 개선한다. 반응형 환경에서도 주요 콘텐츠 표시 공간을 확보해야 한다. 공통 Panel의 배치, 접기 및 크기 조절 방식, 좁은 화면에서의 전환 정책과 구체적인 Preview 콘텐츠는 후속 Surface 합의에서 결정한다. 기존 Application Shell 계승 원칙은 유지한다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
@@ -229,4 +233,4 @@ Workbench의 자체 theme/state/storage, routing, inspector와 library의 defini
 
 검증 후보: 소비자는 실험 자산과 stable 자산을 구분; 동일 recipe가 서로 다른 mechanism에서 실제로 동작; 변경된 preview theme이 다른 preview와 chrome에 누출되지 않음; 기존 연구 콘텐츠 보존; library 배포 의존성에 Headless UI 미포함.
 
-Lv0/Lv1 IA, Home 및 영역별 Root Page, 주요 콘텐츠 Surface 원칙, Theme Scope, 기존 Shell 계승, 정적 배포, HashRouter 및 브라우저 로컬 저장/Export 원칙을 합의했다. §4.3–4.17의 후속 합의가 앞선 가안과 충돌할 경우 후속 합의를 우선한다. 세부 IA, 작업 상태 보존 및 전달, 상세 Flow/Surface, Governance 및 Migration은 아직 검토 대상이며 구현 완료 상태가 아니다.
+Lv0/Lv1 IA, Home 및 영역별 Root Page, 주요 콘텐츠 Surface 원칙, Theme Scope, 기존 Shell 계승, 정적 배포, HashRouter 및 브라우저 로컬 저장/Export 원칙을 합의했다. §4.3–4.18의 후속 합의가 앞선 가안과 충돌할 경우 후속 합의를 우선한다. 세부 IA, 작업 상태 보존 및 전달, 상세 Flow/Surface, Governance 및 Migration은 아직 검토 대상이며 구현 완료 상태가 아니다.
