@@ -15,7 +15,7 @@ Lifecycle은 디자인 자산의 성숙도를 나타낸다.
 
 Stable은 검증된 소비 계약을 의미한다. 실제 Package 포함 여부와 독립적이다. 승격은 자동으로 처리하지 않으며 별도 승인 조직이나 심사 절차를 요구하지 않는다.
 
-콘텐츠 공개 여부, Package 배포 여부 및 Integration 검증 여부는 각각 독립적으로 판단한다. 공개 Research 실험 자산은 Package 배포 없이 존재할 수 있으며 Stable 자산이 반드시 Package에 포함될 필요는 없다. 실험 자산을 Package Export에 자동 포함하지 않는다.
+콘텐츠 공개 여부, Package 배포 여부 및 Integration 검증 여부는 각각 독립적으로 판단한다. 공개 Research 실험 자산은 Package 배포 없이 존재할 수 있으며 Stable 자산이 반드시 Package에 포함될 필요는 없다. 실험 자산을 Package Export에 자동 포함하지 않는다. 공개 소비 계약의 참조 완결성은 §5.1을 따른다.
 
 기존 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md) §7의 대표 Specimen 검증 기준 및 [Library Distribution](./2026-11-29-library-distribution-design.md) §3.3의 기술적 유효성/접근성/권장 사항 구분을 유지한다.
 
@@ -63,6 +63,19 @@ Integration은 자산의 Lifecycle과 독립적으로 관리한다. 별도의 In
 
 Stable 자산만 정식 Package 배포 대상으로 허용하며 Stable 승격이 자동 배포를 의미하지 않는다. Experimental 및 Candidate는 Workbench 및 Research에서 연구·검증 목적으로 활용한다. 공개 여부는 별도로 판단하며 기존 공개 제한 정책을 유지한다. 별도의 Experimental Package 및 Preview Release는 실제 필요성이 생기기 전까지 도입하지 않는다.
 
+### 5.1. 배포 참조 완결성 (리뷰 F-01 반영, 합의, 2026-11-30)
+
+공개 소비 계약에 필요한 직접 및 간접 참조는 배포 결과 안에서 충족되어야 한다. 소비 시점에 필요한 다른 디자인 자산의 공개 계약은 해당 자산도 Stable이며 Package에서 소비 가능하도록 명시적으로 편입한 경우에만 참조할 수 있다. 참조 관계만으로 자산을 자동 공개하거나 Package에 편입하지 않는다.
+
+| 참조 유형 | 처리 원칙 |
+| --- | --- |
+| 소비 시 필요한 공개 자산 참조 | 참조 대상의 Stable 및 Package 편입 자격 확인, 배포 결과에서 참조 해석 가능 보장 |
+| 빌드 시 내부 참조 | 참조를 완전히 해석한 산출물의 공개 소비 계약을 검증; 내부 입력 자산의 독립 Stable 승격 또는 공개는 강제하지 않음 |
+| 외부 자원 참조 | 필요한 외부 자원 및 지원 조건을 명시 |
+| 충족되지 않은 필수 참조 | 해당 소비 계약의 배포 차단 |
+
+예를 들어 Stable Theme의 Definition이 소비 시 Candidate Palette를 필요로 한다면 해당 Definition은 배포할 수 없다. Palette가 빌드 시 완전히 해석되고 결과의 공개 계약이 검증되었다면 Resolved CSS는 배포할 수 있다. 동일 원칙을 TS 및 JSON의 해석된 산출물에도 적용한다. 소비 형태별 지원 범위를 명시하며 제공하는 동일 해석 결과의 일관성을 유지한다. 기존 비공개 자산의 공개 제한 정책은 그대로 적용한다.
+
 ## 6. 변경 및 호환성 정책 (합의, 2026-11-30)
 
 단일 배포 Package를 Version 관리 단위로 삼는다. 개별 자산에 독립 Version을 부여하지 않으며 변경 이력은 Changeset 및 Changelog를 통해 추적한다. SemVer는 공개 소비 계약의 호환성을 기준으로 적용한다.
@@ -97,7 +110,7 @@ Stable 자산만 정식 Package 배포 대상으로 허용하며 Stable 승격�
 
 | 검증 유형 | 검증 대상 | 처리 |
 | --- | --- | --- |
-| Technical | 참조, 타입, Resolution, Build, Export 등 해당 소비 계약의 기술적 유효성 | 실패 시 배포 차단 |
+| Technical | 참조, 타입, Resolution, Build, Export, 배포 참조 완결성 등 해당 소비 계약의 기술적 유효성 | 실패 시 배포 차단 |
 | Accessibility | 대비, 가독성, 상태 식별 등 해당 자산의 필수 접근성 기준 | 실패 시 Stable 승격 및 배포 차단 |
 | Compatibility | 기존 공개 소비 계약 유지 여부 | 호환성 영향에 따라 SemVer 적용 |
 | Recommendation | 미적 조화 및 권장 조합 | 안내만 제공 |

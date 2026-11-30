@@ -111,7 +111,21 @@ Foundation의 상위 분류 및 확장 정책을 유지한다. 개별 Token 목�
 
 기존 [Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md) §8 및 Library Distribution/Pattern Systemization 문서를 먼저 검토한다. 자산 등록, 검증, 공개/배포 자격, 변경·호환성 관리의 최소 정책을 논의한다. Experimental / Candidate / Stable Lifecycle 및 Stable의 검증된 소비 계약 의미를 합의했다. 정본은 [Asset Governance](./2026-11-30-asset-governance-design.md) §1이다. §2의 Lifecycle 진입 조건 및 책임 기반 검증을 합의했다. §3의 Integration 검증 기록 기반 관리도 합의했다. §4의 자산 정보 SSOT 및 재사용 원칙을 합의했다. 구체적인 등록 방식과 Metadata Schema는 Vertical Slice에서 결정한다. §5의 Stable 한정 정식 Package 배포 정책을 합의했다. §6의 Package 단위 SemVer 및 Changeset/Changelog 기반 자산 변경 이력 관리 정책을 합의했다. §7의 사전 안내 기반 Deprecation 및 Major Release 제거 정책을 합의했다. §8의 문서와 구현 계약 일관성 정책을 합의했다. §9의 필수 검증 운영 정책(자동 검증과 Workbench 기반 수동 검증 병행)을 합의했다. 구체적인 등록 기준, Schema, 테스트 도구, 세부 검증 항목 및 CI Pipeline은 Vertical Slice에서 구체화한다. 공개 콘텐츠 여부, Library Package 배포 여부, Integration 검증 여부는 서로 독립적으로 판단한다. 과도한 승인 절차와 전수 Mechanism 구현을 요구하지 않는다.
 
-Governance 상위 정책 합의를 완료했다. 다음 안건은 Migration Strategy이며, 기존 코드 및 자산 Inventory와 Target IA 대응, 재사용/수정/이관/제거 판단 기준, 연구 자산 보존 및 단계적 전환을 검토한다. 이후 Vertical Slice의 구체적 대상과 구현 계획을 검토한다. 이미 합의한 Definition / Resolver / Theme, Presentation / CSS / Export, Package / Distribution, Workbench IA / Flow / Surface의 상위 정책을 반복 논의하지 않는다.
+Governance 상위 정책 합의를 완료했다.
+
+### 완료: Independent Architecture & Product Review 반영 (2026-11-30)
+
+리뷰 기준 HEAD: `08bbcb98f4cf9ee99538431eda8260c333553424`. 사용자 제공 독립 리뷰의 판단은 Ready with Revisions (Critical 0 / High 1 / Medium 2 / Low 0)이다. 문서 및 제한적 정적 코드 조사에 근거하며 실행 검증 결과가 아니다.
+
+- F-01 (High): 배포 참조 완결성 원칙을 합의하여 [Asset Governance](./2026-11-30-asset-governance-design.md) §5.1 및 [Library Distribution](./2026-11-29-library-distribution-design.md) §4.1에 반영했다. Migration 이전 정책 보완을 완료했다.
+- F-02 (Medium): 기존 ResponsiveLab의 표시 폭과 실제 viewport 조건 불일치. [Workbench IA](./2026-11-29-workbench-ia-design.md) §9의 Vertical Slice 필수 검증으로 이관했다.
+- F-03 (Medium): 기존 Inspector의 root 기준 값 조회와 콘텐츠 Theme Scope 불일치. 동일 문서 §9의 Vertical Slice 필수 검증으로 이관했다.
+
+리뷰의 나머지 검증 제안은 Vertical Slice 후보로 유지한다. 전체 Playground 편집 기능의 구현 완료를 Library 배포 검증의 선행 조건으로 삼지 않는다. 기존 Target Architecture는 유지하며, Migration Strategy 및 구현 계획은 아직 미확정이다.
+
+### 다음 안건: Migration Strategy
+
+다음 안건은 Migration Strategy이며, 기존 코드 및 자산 Inventory와 Target IA 대응, 재사용/수정/이관/제거 판단 기준, 연구 자산 보존 및 단계적 전환을 검토한다. 이후 Vertical Slice의 구체적 대상과 구현 계획을 검토한다. 이미 합의한 Definition / Resolver / Theme, Presentation / CSS / Export, Package / Distribution, Workbench IA / Flow / Surface의 상위 정책을 반복 논의하지 않는다.
 
 상위 설계 합의 이후 implementation-plan-authoring 또는 epic-lifecycle로 Vertical Slice 구현 계획을 작성한다. 별도 승인 없이 코드를 변경하지 않는다.
 

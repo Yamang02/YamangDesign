@@ -263,6 +263,16 @@ Native HTML + React Aria Components(RAC)를 Workbench의 기본 구현 체계로
 
 ## 9. Architecture 연계 및 후속 결정
 
+### Independent Review 후속 검증 (F-02 / F-03, 2026-11-30)
+
+Target 정책을 유지한다. 다음은 기존 구현의 정적 조사에서 발견된 재사용 위험이며 Vertical Slice의 필수 검증 항목이다.
+
+- F-02 — Preview viewport (§4.19, §4.24): 기존 ResponsiveLab의 내부 요소 width/maxWidth 조절은 viewport 기반 Media Query의 조건을 재현하지 못한다. 표시 폭과 논리적 viewport를 구분하고 독립 viewport 및 A/B Split/Switch 전환 시 실제 반응형 조건과 설정값이 일치하는지 검증한다. 구체적인 browsing context 또는 렌더링 방식은 미확정이다.
+- F-03 — Inspector Scope (§4.5, §4.14): 기존 useCssVar는 document.documentElement 기준으로 값을 조회한다. 검사 대상 요소 및 해당 Theme Scope의 실제 적용값을 기준으로 조회하며 Resolver 해석값을 함께 표시할 경우 실제 적용값과 구분한다. 중첩 Theme, 국소 Override, A/B 독립 Scope에서 검증한다. 범용 DOM Inspector로 확장하지 않는다.
+
+기존 ResponsiveLab 및 Inspector를 그대로 재사용 가능한 것으로 판단하지 않는다. 실제 실행 검증은 미수행이며 구현 방식은 Vertical Slice에서 결정한다.
+
+
 Workbench의 자체 theme/state/storage, routing, inspector와 library의 definition/resolver/exporter/presentation을 분리한다. URL deep link 및 GitHub Pages 호환 전략, 버전별 문서, manifest 생성, integration 로딩/번들 비용, 접근성 검증 방법은 후속 설계한다. Storybook은 중복 역할과 실익을 검토한 뒤 결정한다.
 
 진행 순서: Intent/ownership → asset taxonomy 및 IA 합의 → 핵심 flow → surface/UI 설계 → 실제 기존 페이지 inventory 및 migration plan → implementation approval. Library 계약의 세부 설계와 IA는 상호 검증하되 구현을 앞당기지 않는다.

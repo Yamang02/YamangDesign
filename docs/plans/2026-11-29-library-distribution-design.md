@@ -145,6 +145,10 @@ Palette, System Color Palette, Semantic Mapping, Style, Typography, Density의 �
 
 CSS-only 사용자는 자체 UI에서 custom property를 참조한다. React 등 UI 구현체의 소비자는 동일 CSS를 import하고 자신이 소유한 Component에 표현 계약을 연결한다. 동적 사용자는 resolver로 custom theme을 생성하고 scope adapter로 적용한다. Node/build script 소비자는 동일 resolver로 제품 CSS를 미리 생성할 수 있어야 한다.
 
+### 4.1. 소비 형태별 참조 완결성 (리뷰 F-01 반영, 합의, 2026-11-30)
+
+[Asset Governance](./2026-11-30-asset-governance-design.md) §5.1의 참조 완결성 정책을 적용한다. CSS / TS / JSON의 각 공개 소비 계약은 소비 시 필요한 참조가 배포 결과에서 충족되거나 명시된 외부 지원 조건으로 충족되어야 한다. 빌드 시 완전히 해석된 산출물은 해당 결과의 계약을 검증하며, 원본 Definition 재해석을 제공한다고 간주하지 않는다. 동일 해석 결과의 일관성은 유지하되 소비 형태별 지원 범위를 명시한다. 참조를 통한 자산 자동 공개 및 미충족 필수 참조의 배포를 금지한다. 구체적인 참조 탐색 및 빌드/Export 검증 방식은 Vertical Slice에서 결정한다.
+
 ## 5. Token 및 적용 계약 검토
 
 Foundation의 논리적 분류는 Color, Typography, Space & Size, Shape, Surface, Motion의 6개 영역으로 합의했다. Layout 및 Layering은 Composition 및 Presentation 규격으로 관리한다. 세부 정본과 As-Is 조사 결과는 [Token Inventory & Foundation Taxonomy](./2026-11-30-token-inventory-design.md)를 따른다.
