@@ -82,10 +82,15 @@ P11 이후 P12와 P17을 병행할 수 있다. Library 및 Contexts/Research의 
 | Migration Strategy | 전 Phase |
 | Library Architecture Handoff | 실행 인계 완료; 역사적 근거 보존 |
 
+## 후속
+| 항목 | 종류 | 처분 |
+| --- | --- | --- |
+| 사용자 전역 Skill yamang-art, yamang-art-page-workflow(~/.claude/skills)가 이동 전 src 경로를 참조한다 | 핸드오프 | master 병합 시점에 apps/workbench 경로로 갱신. 병합 전 갱신하면 master 작업이 깨진다 |
+
 ## 상태
 - [x] P01 완료
 - [x] P02 완료
-- [ ] P03 완료
+- [x] P03 완료
 - [ ] P04 완료
 - [ ] P05 완료
 - [ ] P06 완료
