@@ -175,7 +175,7 @@ Markdown typography, heading, table, code, callout, disclosure 등의 표현은 
 | 배포 | npm Registry |
 | Module | ESM 및 TypeScript Declaration |
 | 진입점 | 명시적 Subpath Exports |
-| 버전 관리 | SemVer 및 Changesets |
+| 버전 관리 | Package 단위 SemVer 및 Changesets; 자산별 독립 Version 미도입 ([Asset Governance](./2026-11-30-asset-governance-design.md) §6) |
 | CI/CD | GitHub Actions |
 | Workbench 호스팅 | GitHub Pages |
 

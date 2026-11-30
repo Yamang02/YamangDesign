@@ -20,7 +20,7 @@
 | 06 Pattern Systemization | [Pattern Systemization](./2026-11-29-pattern-systemization-design.md) | 부분 합의, 상위 체계화 정책 및 Vertical Slice 전략 합의 완료 |
 | 07 Technical Architecture | [Library Distribution Architecture](./2026-11-29-library-distribution-design.md) | 상위 방향 및 [Foundation 분류](./2026-11-30-token-inventory-design.md) 합의, 세부 계약 미확정 |
 | 08 Pattern Library & Workbench | [Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md) | Lv0/Lv1 및 주요 Flow/Surface 정책 합의, 세부 계약 미확정 |
-| 09 Shared Practices & Governance | [Asset Governance](./2026-11-30-asset-governance-design.md) | 부분 합의: Lifecycle, 검증, 자산 정보 SSOT 및 배포 자격 |
+| 09 Shared Practices & Governance | [Asset Governance](./2026-11-30-asset-governance-design.md) | 부분 합의: Lifecycle, 검증, 자산 정보 SSOT, 배포 및 Version 관리 |
 
 이 문서는 합의 사항의 색인 및 진행 지점을 기록한다. 세부 의미와 정책의 정본은 위 개별 설계 문서이다. 기존 docs/design 문서는 As-Is 및 역사적 근거로 검토하고 최신 합의와 충돌할 경우 차이를 기록한다. 이전 문서의 미확정 제안을 합의로 승격하지 않는다.
 
@@ -109,7 +109,7 @@ Foundation의 상위 분류 및 확장 정책을 유지한다. 개별 Token 목�
 
 ### 진행 중: Asset Governance
 
-기존 [Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md) §8 및 Library Distribution/Pattern Systemization 문서를 먼저 검토한다. 자산 등록, 검증, 공개/배포 자격, 변경·호환성 관리의 최소 정책을 논의한다. Experimental / Candidate / Stable Lifecycle 및 Stable의 검증된 소비 계약 의미를 합의했다. 정본은 [Asset Governance](./2026-11-30-asset-governance-design.md) §1이다. §2의 Lifecycle 진입 조건 및 책임 기반 검증을 합의했다. §3의 Integration 검증 기록 기반 관리도 합의했다. §4의 자산 정보 SSOT 및 재사용 원칙을 합의했다. 구체적인 등록 방식과 Metadata Schema는 Vertical Slice에서 결정한다. §5의 Stable 한정 정식 Package 배포 정책을 합의했다. 다음 안건은 변경 및 호환성 정책이다. 공개 콘텐츠 여부, Library Package 배포 여부, Integration 검증 여부는 서로 독립적으로 판단한다. 과도한 승인 절차와 전수 Mechanism 구현을 요구하지 않는다.
+기존 [Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md) §8 및 Library Distribution/Pattern Systemization 문서를 먼저 검토한다. 자산 등록, 검증, 공개/배포 자격, 변경·호환성 관리의 최소 정책을 논의한다. Experimental / Candidate / Stable Lifecycle 및 Stable의 검증된 소비 계약 의미를 합의했다. 정본은 [Asset Governance](./2026-11-30-asset-governance-design.md) §1이다. §2의 Lifecycle 진입 조건 및 책임 기반 검증을 합의했다. §3의 Integration 검증 기록 기반 관리도 합의했다. §4의 자산 정보 SSOT 및 재사용 원칙을 합의했다. 구체적인 등록 방식과 Metadata Schema는 Vertical Slice에서 결정한다. §5의 Stable 한정 정식 Package 배포 정책을 합의했다. §6의 Package 단위 SemVer 및 Changeset/Changelog 기반 자산 변경 이력 관리 정책을 합의했다. 다음 안건은 Deprecation 및 제거 정책이다. 공개 콘텐츠 여부, Library Package 배포 여부, Integration 검증 여부는 서로 독립적으로 판단한다. 과도한 승인 절차와 전수 Mechanism 구현을 요구하지 않는다.
 
 남은 상위 설계는 Governance이며, 이후 Migration Strategy 및 Vertical Slice의 구체적 대상과 구현 계획을 검토한다. 이미 합의한 Definition / Resolver / Theme, Presentation / CSS / Export, Package / Distribution, Workbench IA / Flow / Surface의 상위 정책을 반복 논의하지 않는다.
 

@@ -63,6 +63,18 @@ Integration은 자산의 Lifecycle과 독립적으로 관리한다. 별도의 In
 
 Stable 자산만 정식 Package 배포 대상으로 허용하며 Stable 승격이 자동 배포를 의미하지 않는다. Experimental 및 Candidate는 Workbench 및 Research에서 연구·검증 목적으로 활용한다. 공개 여부는 별도로 판단하며 기존 공개 제한 정책을 유지한다. 별도의 Experimental Package 및 Preview Release는 실제 필요성이 생기기 전까지 도입하지 않는다.
 
-## 6. 후속 논의 (미확정)
+## 6. 변경 및 호환성 정책 (합의, 2026-11-30)
 
-자산 등록의 구체적 기준(필요 시 Vertical Slice),  변경 및 호환성, Deprecation 및 제거, 문서와 구현 계약 일관성, 접근성 및 기술 검증의 구체적 운영 정책을 논의한다. Schema 및 자동화 상세는 필요한 경우 Vertical Slice로 이관한다.
+단일 배포 Package를 Version 관리 단위로 삼는다. 개별 자산에 독립 Version을 부여하지 않으며 변경 이력은 Changeset 및 Changelog를 통해 추적한다. SemVer는 공개 소비 계약의 호환성을 기준으로 적용한다.
+
+| 변경 유형 | 기준 및 예시 |
+| --- | --- |
+| Patch | 기존 계약에 부합하는 오류 수정 |
+| Minor | 하위 호환성을 유지하는 Recipe, Token, Variant, Preset 등의 추가 |
+| Major | 공개 Token 제거, 기존 Anatomy 계약 변경 등 하위 호환성을 파괴하는 변경 |
+
+변경 대상의 종류만으로 Version 증가 수준을 결정하지 않고 실제 공개 소비 계약에 미치는 영향을 기준으로 판단한다.
+
+## 7. 후속 논의 (미확정)
+
+자산 등록의 구체적 기준(필요 시 Vertical Slice), Deprecation 및 제거, 문서와 구현 계약 일관성, 접근성 및 기술 검증의 구체적 운영 정책을 논의한다. Schema 및 자동화 상세는 필요한 경우 Vertical Slice로 이관한다.
