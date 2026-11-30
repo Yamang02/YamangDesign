@@ -19,6 +19,26 @@ Stable은 검증된 소비 계약을 의미한다. 실제 Package 포함 여부�
 
 기존 [Pattern Systemization](./2026-11-29-pattern-systemization-design.md) §7의 대표 Specimen 검증 기준 및 [Library Distribution](./2026-11-29-library-distribution-design.md) §3.3의 기술적 유효성/접근성/권장 사항 구분을 유지한다.
 
-## 2. 후속 논의 (미확정)
+## 2. Lifecycle 진입 조건 및 책임 기반 검증 (합의, 2026-11-30)
 
-단계별 승격의 구체적 필수 조건, Integration 검증 상태와 근거, 등록 기준 및 Metadata, 공개/Package 편입 조건, 변경 및 호환성, Deprecation 및 제거, 문서와 구현 계약 일관성, 접근성 및 기술 검증의 구체적 운영 정책을 논의한다. Schema 및 자동화 상세는 필요한 경우 Vertical Slice로 이관한다.
+| 상태 | 진입 조건 |
+| --- | --- |
+| Experimental | 식별 정보, 연구 목적 |
+| Candidate | 재사용 목적, 사용 맥락, 소비 계약 정의 |
+| Stable | 소비 계약 확정, 필수 검증 통과, 사용 문서 구비 |
+
+Stable 승격에는 자산이 소유하는 소비 계약에 해당하는 필수 검증만 적용한다. 모든 자산에 동일한 검증 항목을 강제하지 않는다. 기존 대표 Specimen 및 Resolver 검증 정책을 재사용한다.
+
+| 자산 (예시) | 주요 검증 대상 |
+| --- | --- |
+| Palette | 색상 정의 및 참조 유효성 |
+| Theme | Resolution, Semantic Mapping, 접근성 |
+| Recipe | 표현 계약, 대표 Specimen, 접근성 |
+| Composition | 배치 및 관계, 조합 가능성 |
+| Preset | 구성 유효성, 해석 결과, 적용 맥락 |
+
+위 표는 책임 기반 검증의 예시이며 전수 체크리스트 또는 상세 테스트 명세가 아니다.
+
+## 3. 후속 논의 (미확정)
+
+Integration 검증 상태와 근거, 등록 기준 및 Metadata, 공개/Package 편입 조건, 변경 및 호환성, Deprecation 및 제거, 문서와 구현 계약 일관성, 접근성 및 기술 검증의 구체적 운영 정책을 논의한다. Schema 및 자동화 상세는 필요한 경우 Vertical Slice로 이관한다.
