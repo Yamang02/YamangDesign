@@ -1,6 +1,6 @@
 # YamangDesign — Workbench IA & UI Direction
 
-- Status: Library/Workbench 책임 분리 및 Lv0 IA 합의 완료 (2026-11-30). Lv1 이하 IA, Flow, Surface, 실제 routes 및 layout은 미확정.
+- Status: Lv0/Lv1 IA, 주요 Flow/Surface 정책 및 Workbench 편집 모델 합의 (2026-11-30). 세부 계약 및 구현 계획 미확정. 다음 상위 안건은 Governance.
 - Baseline: master `5dbb4adfe7dd9cdf100ba93b1e8ba01bf6a43727`.
 - Parent: [Library Distribution Architecture](./2026-11-29-library-distribution-design.md).
 - Scope: 정보 구조와 주요 사용자 흐름, UI surface 가안. 구현 및 시각 디자인 확정 아님.
@@ -56,7 +56,7 @@
 
 ### 4.2. Lv1 이하 (기존 검토안, 미합의)
 
-다음 트리는 논의 출발점이며 하위 분류를 확정하지 않는다.
+다음 트리는 역사적 검토안이다. 현재 합의된 Lv1 및 주요 정책은 §4.6–4.25를 따른다.
 
 ```text
 Home
