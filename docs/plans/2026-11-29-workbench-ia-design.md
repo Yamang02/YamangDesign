@@ -175,6 +175,12 @@ Theme Studio와 Playground의 사용자 작업 결과는 브라우저 로컬 스
 
 Theme Studio는 개별 UI 요소를 나열하는 Specimen Board가 아닌 실제 화면 형태의 Preview를 기본으로 제공한다. 목록, 표시 영역 및 Controls Panel의 공간 배정을 재검토하고 기존의 접을 수 없는 Sidebar로 인해 표시 영역이 제한되는 문제를 개선한다. 반응형 환경에서도 주요 콘텐츠 표시 공간을 확보해야 한다. 공통 Panel의 배치, 접기 및 크기 조절 방식, 좁은 화면에서의 전환 정책과 구체적인 Preview 콘텐츠는 후속 Surface 합의에서 결정한다. 기존 Application Shell 계승 원칙은 유지한다.
 
+### 4.19. 공통 Panel Layout 및 반응형 정책 (합의, 2026-11-30)
+
+콘텐츠 Surface는 Explorer(목록 및 탐색), Main Surface(콘텐츠 표시 및 실제 Preview), Controls(설정 및 속성 편집), Inspector(적용값 및 구성 정보 확인)의 책임을 구분한다. 필요한 Panel만 배치하며 모든 페이지에 고정 3단 Layout을 강제하지 않는다. 보조 Panel은 독립적으로 접고 펼칠 수 있어야 하며 Main Surface는 남은 가용 공간을 사용한다. Focus 모드는 보조 Panel을 접어 Main Surface의 표시 공간을 확보한다.
+
+넓은 화면에서는 필요한 좌우 Panel을 동시에 dock하고 너비를 조절할 수 있도록 한다. 중간 화면에서는 필요한 Panel을 선택적으로 표시한다. 좁은 화면에서는 Main Surface를 우선하고 보조 Panel을 Drawer 또는 Sheet로 제공한다. 반응형 전환은 디바이스 분류 자체보다 Main Surface의 최소 가용 너비 확보를 기준으로 한다. Workbench의 Preview viewport는 Application Shell viewport와 독립적으로 조절할 수 있어야 한다. 구체적인 최소 너비, Panel별 기본 배치 및 너비, breakpoint, overlay 종류 및 상태 보존 정책은 개별 Surface와 구현 계획에서 결정한다. 기존 Application Shell의 구조와 스타일은 계승한다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
@@ -233,4 +239,4 @@ Workbench의 자체 theme/state/storage, routing, inspector와 library의 defini
 
 검증 후보: 소비자는 실험 자산과 stable 자산을 구분; 동일 recipe가 서로 다른 mechanism에서 실제로 동작; 변경된 preview theme이 다른 preview와 chrome에 누출되지 않음; 기존 연구 콘텐츠 보존; library 배포 의존성에 Headless UI 미포함.
 
-Lv0/Lv1 IA, Home 및 영역별 Root Page, 주요 콘텐츠 Surface 원칙, Theme Scope, 기존 Shell 계승, 정적 배포, HashRouter 및 브라우저 로컬 저장/Export 원칙을 합의했다. §4.3–4.18의 후속 합의가 앞선 가안과 충돌할 경우 후속 합의를 우선한다. 세부 IA, 작업 상태 보존 및 전달, 상세 Flow/Surface, Governance 및 Migration은 아직 검토 대상이며 구현 완료 상태가 아니다.
+Lv0/Lv1 IA, Home 및 영역별 Root Page, 주요 콘텐츠 Surface 원칙, Theme Scope, 기존 Shell 계승, 정적 배포, HashRouter 및 브라우저 로컬 저장/Export 원칙을 합의했다. §4.3–4.19의 후속 합의가 앞선 가안과 충돌할 경우 후속 합의를 우선한다. 세부 IA, 작업 상태 보존 및 전달, 상세 Flow/Surface, Governance 및 Migration은 아직 검토 대상이며 구현 완료 상태가 아니다.
