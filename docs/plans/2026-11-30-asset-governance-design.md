@@ -75,6 +75,10 @@ Stable 자산만 정식 Package 배포 대상으로 허용하며 Stable 승격�
 
 변경 대상의 종류만으로 Version 증가 수준을 결정하지 않고 실제 공개 소비 계약에 미치는 영향을 기준으로 판단한다.
 
-## 7. 후속 논의 (미확정)
+## 7. Deprecation 및 제거 정책 (합의, 2026-11-30)
 
-자산 등록의 구체적 기준(필요 시 Vertical Slice), Deprecation 및 제거, 문서와 구현 계약 일관성, 접근성 및 기술 검증의 구체적 운영 정책을 논의한다. Schema 및 자동화 상세는 필요한 경우 Vertical Slice로 이관한다.
+공개 소비 계약의 제거에 앞서 Deprecated 표시와 대체 자산 또는 Migration 방법을 안내한다. Deprecated 상태에서도 기존 소비 계약의 호환성을 유지한다. 하위 호환성을 파괴하는 실제 제거는 Major Release에서 진행한다. 고정된 유예 기간이나 Release 횟수는 강제하지 않는다.
+
+## 8. 후속 논의 (미확정)
+
+자산 등록의 구체적 기준(필요 시 Vertical Slice), 문서와 구현 계약 일관성, 접근성 및 기술 검증의 구체적 운영 정책을 논의한다. Schema 및 자동화 상세는 필요한 경우 Vertical Slice로 이관한다.
