@@ -1,6 +1,6 @@
 # YamangDesign — Asset Governance
 
-- Status: 부분 합의. 구현 승인 아님.
+- Status: 상위 정책 합의 완료. 구현 승인 아님.
 - Date: 2026-11-30.
 
 ## 1. Asset Lifecycle 및 배포 자격 (합의)
@@ -93,6 +93,17 @@ Stable 자산만 정식 Package 배포 대상으로 허용하며 Stable 승격�
 
 자동으로 파생 가능한 정보를 문서에 수동으로 중복 작성하지 않는다. 배포 계약에 해당하는 정의와 문서는 동일한 Package Version을 기준으로 제공한다. 소비 계약 변경 시 관련 문서와 검증 사례를 함께 갱신한다. 문서 생성 방식 및 일관성 검증 자동화의 구체적인 구현은 Vertical Slice에서 결정한다.
 
-## 9. 후속 논의 (미확정)
+## 9. 필수 검증 운영 정책 (합의, 2026-11-30)
 
-자산 등록의 구체적 기준(필요 시 Vertical Slice), 접근성 및 기술 검증의 구체적 운영 정책을 논의한다. Schema 및 자동화 상세는 필요한 경우 Vertical Slice로 이관한다.
+| 검증 유형 | 검증 대상 | 처리 |
+| --- | --- | --- |
+| Technical | 참조, 타입, Resolution, Build, Export 등 해당 소비 계약의 기술적 유효성 | 실패 시 배포 차단 |
+| Accessibility | 대비, 가독성, 상태 식별 등 해당 자산의 필수 접근성 기준 | 실패 시 Stable 승격 및 배포 차단 |
+| Compatibility | 기존 공개 소비 계약 유지 여부 | 호환성 영향에 따라 SemVer 적용 |
+| Recommendation | 미적 조화 및 권장 조합 | 안내만 제공 |
+
+기계적으로 판단할 수 있는 항목은 자동 검증하며 실제 표현 및 사용 맥락에 대한 판단은 Workbench 기반 수동 검증으로 수행한다. §2의 책임 기반 검증 및 기존 Resolver 진단 정책을 유지한다. 소비 제품이 소유하는 Interaction 및 제품 접근성 검증 책임을 대체하지 않는다.
+
+## 10. 상위 설계 종료 및 후속 범위
+
+Asset Governance 상위 정책 합의를 완료한다. 자산 등록의 구체적 기준, Schema, 테스트 도구, 세부 검증 항목, CI Pipeline 및 자동화는 Vertical Slice에서 필요한 범위부터 구체화한다. 다음 논의는 Migration Strategy이다. 구현 및 master 병합은 별도 승인 전 진행하지 않는다.
