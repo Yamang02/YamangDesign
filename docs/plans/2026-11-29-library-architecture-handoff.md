@@ -4,8 +4,8 @@
 - Repository: [Yamang02/YamangDesign](https://github.com/Yamang02/YamangDesign)
 - Branch: `design/library-architecture`
 - Original baseline: master `5dbb4adfe7dd9cdf100ba93b1e8ba01bf6a43727`
-- Handoff 직전 합의 commit: `5bb7ec4878aa9cdcafeb2b85c2b83b560316a69b`. Realization 및 본 인계 문서는 이를 parent로 하는 commit에 반영한다.
-- Date of design decisions: 2026-11-29.
+- Handoff 기준 설계 commit: `2f7231d0265771f7b7c752b1f9abd7f7ec192134` (직전 실질 합의 `2ea7ddb409a3ea1dd6243a4c22d23c101475e6db`).
+- Date of design decisions: 2026-11-29–30.
 
 ## 1. 문서 및 진행 상태
 
@@ -19,7 +19,7 @@
 | 05 Perceptual Pattern Inventory | [Perceptual Pattern Inventory](./2026-11-29-perceptual-pattern-inventory-design.md) | 초기 10개 Family 분류 합의 |
 | 06 Pattern Systemization | [Pattern Systemization](./2026-11-29-pattern-systemization-design.md) | 부분 합의, 상위 체계화 정책 및 Vertical Slice 전략 합의 완료 |
 | 07 Technical Architecture | [Library Distribution Architecture](./2026-11-29-library-distribution-design.md) | 상위 방향 및 [Foundation 분류](./2026-11-30-token-inventory-design.md) 합의, 세부 계약 미확정 |
-| 08 Pattern Library & Workbench | [Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md) | 책임 및 기본 Mechanism과 Lv0 IA 합의, Lv1 이하 IA/flow/surface 미확정 |
+| 08 Pattern Library & Workbench | [Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md) | Lv0/Lv1 및 주요 Flow/Surface 정책 합의, 세부 계약 미확정 |
 | 09 Shared Practices & Governance | 별도 설계 예정 | 미확정 |
 
 이 문서는 합의 사항의 색인 및 진행 지점을 기록한다. 세부 의미와 정책의 정본은 위 개별 설계 문서이다. 기존 docs/design 문서는 As-Is 및 역사적 근거로 검토하고 최신 합의와 충돌할 경우 차이를 기록한다. 이전 문서의 미확정 제안을 합의로 승격하지 않는다.
@@ -91,21 +91,29 @@ Foundation의 상위 분류 및 확장 정책을 유지한다. 개별 Token 목�
 
 ### 완료: Workbench Lv0 IA
 
-2026-11-30 합의: 단일 사이트의 Lv0는 Home / Library / Workbench / Research이다. Library는 사용, Workbench는 조합 및 검증, Research는 탐구를 담당한다. Lv1 이하 및 실제 navigation 배치/routes는 미합의이다.
+2026-11-30 합의: 단일 사이트의 Lv0는 Home / Library / Workbench / Research이다. Library는 사용, Workbench는 조합 및 검증, Research는 탐구를 담당한다. 이후 Lv1 및 주요 Flow/Surface 정책을 추가 합의했다.
 
-### 즉시 재개: Workbench Lv1 이하 IA
+### 완료: Workbench IA / Flow / Surface 상위 정책
 
-[Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md) §4.2의 기존 하위 IA는 검토안으로만 사용한다. 기존 콘텐츠와 사용자 목적을 확인하며 하위 분류를 논의한다. IA 합의 후 Flow → Surface 순서로 진행한다.
+정본: [Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md) §4.3–4.25. 후속 합의가 기존 가안보다 우선한다.
 
-남은 상위 설계는 다음 5개 통합 안건으로 제한한다. 세부 항목은 상위 계약을 결정하는 데 필요한 만큼만 논의한다.
+- Home: 단일 Hero, 세 영역 Root Page로 이동.
+- Library: UI Patterns(기본 진입), Design Foundations, Themes & Presets, Getting Started. Catalog와 상세 페이지, Interactive Area와 Description Area 분리, Preview/Controls/읽기 전용 Inspector/접힌 Usage, 시각자료 중심 학습. 독립 Articles 메뉴 없음.
+- Workbench: Theme Studio(기본 진입), Playground, Contexts. 실제 화면 Preview, Theme 구성·편집·저장·Export. Playground는 Container/UI Pattern/Content 블록, Layout은 Container 속성, Canvas는 Root Container. Click 선택, Right Click Context Menu, Shift+Click 복수 선택, Drag & Drop, 터치 및 키보드 보조 접근. Edit/Preview 분리, A/B Split/Switch 비교, 동일 Composition과 독립 비교 조건, 논리적 Viewport 보존. Theme Studio와 Playground 공통 Undo/Redo, 별도 Version History 제외.
+- Contexts: 범용 Examples와 선별된 Project Cases를 구분, 대표 사례 상단 및 Description의 UI 비교 중심. Controls 선택적 제공. 미승인 비공개 자산은 공개 저장소 및 빌드 제외.
+- Research: Craft/Art 통합 Gallery가 기본 진입, 기존 연구 자산 보존.
+- Application Shell: 기존 구조/스타일 계승, 고정 Light Theme. 사용자 Theme은 콘텐츠 Scope에 한정. 보조 Panel 접기/펼치기, 넓은 화면 Resize, Focus, Docked→Selective→Overlay, 독립 Preview viewport.
+- 공통 Controls: Label 및 유형별 입력 UI 재사용, Slider+Field와 Color Picker+Field 양방향 동기화, 도메인 변경 로직 분리.
+- React/TS/Vite + React Router HashRouter + GitHub Pages 유지, Backend/서버 DB 미도입. 사용자 작업 결과의 브라우저 로컬 저장 및 파일 Export.
+- 미확정: Lv2 이하 세부 탐색, 구체 route 계약, 상태 전달/복귀, Storage 기술·Schema·Draft·Import/Export 상세, 블록별 제약, Panel 너비/breakpoint, 비교 상태/Undo 이력 경계, 실제 UI 및 구현 검증.
 
-1. Definition / Resolver / Theme: 상위 계약 합의 완료.
-2. Presentation / CSS / Export: 상위 계약 합의 완료.
-3. Package / Distribution: 상위 계약 합의 완료.
-4. Workbench IA / Flow / Surface: Lv0 합의 완료, Lv1 이하 IA 및 Flow/Surface 미확정.
-5. Governance: 최소 운영 및 호환성 정책.
+### 즉시 재개: Asset Governance
 
-5개 안건의 설계 합의 이후 implementation-plan-authoring 또는 epic-lifecycle로 Vertical Slice 구현 계획을 작성한다. 별도 승인 없이 코드를 변경하지 않는다.
+기존 [Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md) §8 및 Library Distribution/Pattern Systemization 문서를 먼저 검토한다. 자산 등록, 검증, 공개/배포 자격, 변경·호환성 관리의 최소 정책을 논의한다. Experimental/Candidate/Stable 및 Integration 검증 상태의 명칭은 아직 가안이다. 공개 콘텐츠 여부, Library Package 배포 여부, Integration 검증 여부는 서로 독립적으로 판단한다. 과도한 승인 절차와 전수 Mechanism 구현을 요구하지 않는다.
+
+남은 상위 설계는 Governance이며, 이후 Migration Strategy 및 Vertical Slice의 구체적 대상과 구현 계획을 검토한다. 이미 합의한 Definition / Resolver / Theme, Presentation / CSS / Export, Package / Distribution, Workbench IA / Flow / Surface의 상위 정책을 반복 논의하지 않는다.
+
+상위 설계 합의 이후 implementation-plan-authoring 또는 epic-lifecycle로 Vertical Slice 구현 계획을 작성한다. 별도 승인 없이 코드를 변경하지 않는다.
 
 
 ## 4. 조사 근거와 제한
