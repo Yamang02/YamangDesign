@@ -187,6 +187,8 @@ Theme Studio의 편집 영역은 Preset, Color, Typography, Space & Size, Shape,
 
 설정 항목별로 별도 입력 UI를 반복 구현하지 않는다. Label과 값 유형에 적합한 입력 요소를 조합하는 공통 편집 UI를 구성하고 Theme Studio, Playground 및 Library의 Controls에서 재사용한다. 공통화는 Label 배치, 입력 요소, 값 표시 및 입력 수준의 유효성 검증 등 UI 책임에 한정한다. 개별 설정의 의미, 변경 정책 및 도메인 검증은 해당 편집 영역이 소유한다. 구체적인 컴포넌트 명칭, Props, 입력 유형 목록, 설정별 매핑 및 기본 Panel 배치는 후속 설계에서 확정한다. 외부 배포 Library에 Workbench 편집 UI를 포함하는 것을 요구하지 않는다.
 
+Slider 등 연속적인 수치 조절 Control은 직접 수치를 입력할 수 있는 Field를 함께 제공한다. Slider와 Field는 동일한 설정값을 공유하고 양방향으로 동기화하며 해당 설정의 단위 및 유효 범위를 일관되게 처리한다. 구체적인 입력 중 검증 및 값 확정 시점은 구현 설계에서 결정한다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
