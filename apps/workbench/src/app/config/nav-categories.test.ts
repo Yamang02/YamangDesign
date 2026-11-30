@@ -2,10 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { navCategories } from './nav-categories';
 
 describe('navCategories', () => {
-  it('places layouts before labs', () => {
+  it('places playground, layouts, then labs in the navigation', () => {
     const ids = navCategories.map((category) => category.id);
-    expect(ids[0]).toBe('layouts');
-    expect(ids[1]).toBe('labs');
+    expect(ids.slice(0, 3)).toEqual(['playground', 'layouts', 'labs']);
   });
 
   it('defines three layout pages in layouts dropdown', () => {
