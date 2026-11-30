@@ -79,6 +79,20 @@ Stable 자산만 정식 Package 배포 대상으로 허용하며 Stable 승격�
 
 공개 소비 계약의 제거에 앞서 Deprecated 표시와 대체 자산 또는 Migration 방법을 안내한다. Deprecated 상태에서도 기존 소비 계약의 호환성을 유지한다. 하위 호환성을 파괴하는 실제 제거는 Major Release에서 진행한다. 고정된 유예 기간이나 Release 횟수는 강제하지 않는다.
 
-## 8. 후속 논의 (미확정)
+## 8. 문서와 구현 계약의 일관성 (합의, 2026-11-30)
 
-자산 등록의 구체적 기준(필요 시 Vertical Slice), 문서와 구현 계약 일관성, 접근성 및 기술 검증의 구체적 운영 정책을 논의한다. Schema 및 자동화 상세는 필요한 경우 Vertical Slice로 이관한다.
+기존 Hybrid SSOT 및 Pattern Specification의 책임 구분을 유지한다.
+
+| 정보 | 관리 주체 |
+| --- | --- |
+| 사용 목적, 맥락, 설계 근거 | Authored Documentation |
+| Token, Variant, Anatomy 정의 | TypeScript Definition |
+| CSS 표현 규칙 | Authored CSS |
+| 자산 목록, 지원 속성, 현재 상태 | SSOT 기반 파생 정보 |
+| 실제 사용 예시 | Representative Specimen |
+
+자동으로 파생 가능한 정보를 문서에 수동으로 중복 작성하지 않는다. 배포 계약에 해당하는 정의와 문서는 동일한 Package Version을 기준으로 제공한다. 소비 계약 변경 시 관련 문서와 검증 사례를 함께 갱신한다. 문서 생성 방식 및 일관성 검증 자동화의 구체적인 구현은 Vertical Slice에서 결정한다.
+
+## 9. 후속 논의 (미확정)
+
+자산 등록의 구체적 기준(필요 시 Vertical Slice), 접근성 및 기술 검증의 구체적 운영 정책을 논의한다. Schema 및 자동화 상세는 필요한 경우 Vertical Slice로 이관한다.
