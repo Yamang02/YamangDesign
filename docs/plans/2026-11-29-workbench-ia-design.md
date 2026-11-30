@@ -155,6 +155,10 @@ Home에서 각 영역의 주요 콘텐츠로 직접 진입한다. Library의 Roo
 
 Global Navigation과 별개로 맥락 기반 진입점을 제공한다. Library에서 탐색 중인 자산 및 디자인 설정을 활용하여 Workbench의 실험으로 연결하고, Workbench에서 사용 중인 자산의 명세 및 설계 원리를 Library에서 확인할 수 있도록 연결한다. Contexts와 Research에서도 관련 Library 자원으로 연결한다. 구체적인 설정 전달, 복귀 상태, URL 및 Navigation의 물리적 배치는 후속 Flow/Surface 설계에서 결정한다.
 
+### 4.14. Application Shell 및 콘텐츠 Theme Scope (합의, 2026-11-30)
+
+Application Shell은 간결한 고정 Light Theme으로 제공하며 디자인 자산의 Theme 편집 및 선택 상태와 독립적으로 유지한다. 사용자 정의 Theme 변경을 사이트 전역에 전파하지 않는다. Library는 자산별 설명 목적에 맞는 독립적인 기본 예시 및 국소 Controls를 제공하며 자산 간 Theme 공유를 기본 요구사항으로 삼지 않는다. Workbench는 사용자 정의 Theme의 구성, 적용 및 검증을 담당한다. Research는 연구 목적에 따라 Theme을 선택적으로 적용할 수 있다. Contexts는 사례의 표현 목적에 맞는 Theme을 사용한다. 기존 Global Design Settings의 편집 기능을 Theme Studio 중심으로 이관하는 방향은 후속 Surface 설계에서 구체화한다. 작업 상태의 보존 기간, 저장 방식 및 영역 간 전달 계약은 별도로 결정한다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
