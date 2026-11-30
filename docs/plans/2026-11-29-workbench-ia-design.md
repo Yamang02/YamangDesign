@@ -149,6 +149,12 @@ Craft는 실제 구현 예제와 기술적 원리 및 필요한 사용 코드를
 
 Home은 YamangDesign의 정체성을 간결하게 소개하고 Library, Workbench, Research 각 영역의 루트 페이지로 직접 이동할 수 있는 단일 Hero Section으로 구성한다. 별도의 기능 소개 섹션, 자산 목록 및 학습 콘텐츠를 중복 배치하지 않는다. Hero의 실제 문구, 시각 표현, 진입 요소의 배치 및 각 영역 루트의 routing은 후속 Surface 설계에서 구체화한다.
 
+### 4.13. 영역 Root Page 및 영역 간 진입 (합의, 2026-11-30)
+
+Home에서 각 영역의 주요 콘텐츠로 직접 진입한다. Library의 Root Page는 UI Patterns Catalog, Workbench의 Root Page는 Theme Studio, Research의 Root Page는 Craft 및 Art 통합 Gallery로 구성한다. 별도의 영역 소개 Landing Page를 중복 생성하지 않는다.
+
+Global Navigation과 별개로 맥락 기반 진입점을 제공한다. Library에서 탐색 중인 자산 및 디자인 설정을 활용하여 Workbench의 실험으로 연결하고, Workbench에서 사용 중인 자산의 명세 및 설계 원리를 Library에서 확인할 수 있도록 연결한다. Contexts와 Research에서도 관련 Library 자원으로 연결한다. 구체적인 설정 전달, 복귀 상태, URL 및 Navigation의 물리적 배치는 후속 Flow/Surface 설계에서 결정한다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
