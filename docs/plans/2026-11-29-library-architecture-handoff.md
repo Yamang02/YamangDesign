@@ -123,9 +123,9 @@ Governance 상위 정책 합의를 완료했다.
 
 리뷰의 나머지 검증 제안은 Vertical Slice 후보로 유지한다. 전체 Playground 편집 기능의 구현 완료를 Library 배포 검증의 선행 조건으로 삼지 않는다. 기존 Target Architecture는 유지하며, Migration Strategy 및 구현 계획은 아직 미확정이다.
 
-### 다음 안건: Migration Strategy
+### 진행 중: Migration Strategy
 
-다음 안건은 Migration Strategy이며, 기존 코드 및 자산 Inventory와 Target IA 대응, 재사용/수정/이관/제거 판단 기준, 연구 자산 보존 및 단계적 전환을 검토한다. 이후 Vertical Slice의 구체적 대상과 구현 계획을 검토한다. 이미 합의한 Definition / Resolver / Theme, Presentation / CSS / Export, Package / Distribution, Workbench IA / Flow / Surface의 상위 정책을 반복 논의하지 않는다.
+[Migration Strategy](./2026-11-30-migration-strategy-design.md) §1의 점진적 전환 전략을 합의했다. §2에 As-Is 구조 및 주요 경계의 정적 조사 결과를 기록했다. 다음 안건은 자산별 재사용/수정/이관/제거 판단 기준 및 Target IA 대응, 연구 자산 보존이다. 이후 Vertical Slice의 구체적 대상과 구현 계획을 검토한다. 이미 합의한 Definition / Resolver / Theme, Presentation / CSS / Export, Package / Distribution, Workbench IA / Flow / Surface의 상위 정책을 반복 논의하지 않는다.
 
 상위 설계 합의 이후 implementation-plan-authoring 또는 epic-lifecycle로 Vertical Slice 구현 계획을 작성한다. 별도 승인 없이 코드를 변경하지 않는다.
 
