@@ -35,4 +35,4 @@
 
 ## 3. 실행 인계
 
-자산별 Preserve/Refactor/Extract/Retire 작업 분류 및 실제 판단은 E35 P01에서 기록한다. 기존 콘텐츠의 Target IA 대응과 연구 자산 보존은 E35~E37에서 처리한다. 실행 순서와 범위는 [Epic Roadmap](../epic/README.md) 및 각 Epic/Phase를 따른다. 최초 Consumer는 Portfolio Public이며 E34는 Project List/Detail의 실제 소비 계약을 검증한다. 기존 파일을 전수 Stable 자산으로 간주하지 않는다. 참조 완결성을 고려하여 실제 배포 후보를 선정한다. 세부 Token 전수 조사, 실행/빌드 및 브라우저 검증은 아직 수행하지 않았다.
+자산별 Preserve/Refactor/Extract/Retire 작업 분류 및 실제 판단은 E33 P12에서 기록한다. 기존 콘텐츠의 Target IA 대응과 연구 자산 보존은 E33 P12~P25에서 처리한다. 실행 순서와 범위는 [E33 Library Architecture Migration](../epic/E33.2026-11-30_library-architecture-migration/Readme.md) 및 해당 Phase를 따른다. 최초 Consumer는 Portfolio Public이며 E33 P04~P11은 Project List/Detail의 실제 소비 계약을 검증한다. 기존 파일을 전수 Stable 자산으로 간주하지 않는다. 참조 완결성을 고려하여 실제 배포 후보를 선정한다. 세부 Token 전수 조사, 실행/빌드 및 브라우저 검증은 아직 수행하지 않았다.

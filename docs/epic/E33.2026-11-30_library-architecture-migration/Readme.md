@@ -1,0 +1,112 @@
+# Epic E33: Library Architecture Migration
+
+## 목표
+- 기존 Application 및 연구 콘텐츠를 보존하는 pnpm Workspace와 독립 Library Package가 구축된다.
+- Portfolio Public의 실제 Next.js 소비 사례에서 Foundation부터 표현 및 배포 계약까지 검증된다.
+- 기존 자산, Library Catalog, Workbench, Contexts 및 Research가 Target Architecture로 이관되고 대체된 Legacy만 제거된다.
+
+## 배경 / 맥락
+### 현재 상태
+- 상위 설계 합의 및 독립 Architecture Review를 완료했다. 기존 코드는 단일 Vite Application이며 실제 실행 검증은 미수행이다.
+- Portfolio Public을 최초 Consumer로 선정했다. 기준은 AI_Portfolio redesign/portfolio-v2 HEAD 3f49a53a9c9585d8ed7d540541e0e21b50b992eb 및 Project List/Detail이다.
+### 문제
+- 기존 Theme root 주입, React 결합 및 표현 계약을 독립 소비 구조로 전환해야 한다. 기존 연구 자산과 서비스 접근을 보존해야 한다.
+
+## 특이점
+- 상태: 구현 전 로컬 Epic Review 대상. 구현 및 master 병합 미승인.
+- 브랜치: `epic/E33-library-architecture-migration`; Phase는 `feat/E33/P##-scope`. 실행 브랜치는 리뷰 이후 생성한다.
+- Portfolio Admin은 초기 소비 범위에서 제외하고 Profile은 독립 유지한다. 제품 시각 디자인 및 도메인 UI는 Portfolio 소유이다.
+- Portfolio 소비 검증(P11)은 전체 Workbench 완성을 기다리지 않는다. 실제 외부 소비 검증은 로컬 package tarball 및 별도 검증 checkout을 사용한다.
+- 상위 설계 정책은 개별 설계 정본을 참조하고 여기서 재정의하지 않는다. 미확정 기술 계약 및 상세 UI는 선행 Phase에서 구체화하고 승인받는다.
+- 실제 npm 공개, Portfolio 운영 반영, master 병합은 별도 승인 전 금지한다.
+
+## Phase 목록
+- [P01: workspace-baseline](./P01.workspace-baseline.md) — 선행: 없음
+- [P02: workspace-structure](./P02.workspace-structure.md) — 선행: P01
+- [P03: workspace-contract](./P03.workspace-contract.md) — 선행: P02
+- [P04: contract-freeze](./P04.contract-freeze.md) — 선행: P03
+- [P05: foundation-resolver](./P05.foundation-resolver.md) — 선행: P04
+- [P06: recipe-presentation](./P06.recipe-presentation.md) — 선행: P04
+- [P07: layout-content](./P07.layout-content.md) — 선행: P04
+- [P08: preview-inspector](./P08.preview-inspector.md) — 선행: P04
+- [P09: package-export](./P09.package-export.md) — 선행: P05,P06,P07
+- [P10: specimen-integration](./P10.specimen-integration.md) — 선행: P05,P06,P07,P08,P09
+- [P11: portfolio-consumer](./P11.portfolio-consumer.md) — 선행: P09,P10
+- [P12: inventory](./P12.inventory.md) — 선행: P11
+- [P13: foundation-migration](./P13.foundation-migration.md) — 선행: P12
+- [P14: pattern-migration](./P14.pattern-migration.md) — 선행: P12
+- [P15: catalog](./P15.catalog.md) — 선행: P12
+- [P16: library-integration](./P16.library-integration.md) — 선행: P13,P14,P15
+- [P17: surface-contract](./P17.surface-contract.md) — 선행: P11
+- [P18: shell-navigation](./P18.shell-navigation.md) — 선행: P17
+- [P19: theme-studio](./P19.theme-studio.md) — 선행: P17
+- [P20: playground](./P20.playground.md) — 선행: P17
+- [P21: shared-surface](./P21.shared-surface.md) — 선행: P17
+- [P22: workbench-integration](./P22.workbench-integration.md) — 선행: P18,P19,P20,P21
+- [P23: contexts](./P23.contexts.md) — 선행: P11
+- [P24: research](./P24.research.md) — 선행: P11
+- [P25: contexts-research-integration](./P25.contexts-research-integration.md) — 선행: P23,P24,P18
+- [P26: legacy-retirement](./P26.legacy-retirement.md) — 선행: P16,P22,P25
+- [P27: release-verification](./P27.release-verification.md) — 선행: P26
+
+## 실행 그룹 및 병렬 배정
+| 그룹 | Phase | 실행 방식 |
+| --- | --- | --- |
+| Workspace | P01–P03 | 순차 |
+| 공통 계약 | P04 | 선행 확정 |
+| Vertical Slice | P05–P08 | 병렬 후보 |
+| Package / Specimen / Consumer | P09–P11 | 의존 순서에 따라 통합 |
+| Library 이관 | P12–P16 | P12 이후 P13–P15 병렬 후보, P16 통합 |
+| Workbench | P17–P22 | P17 이후 P18–P21 병렬 후보, P22 통합 |
+| Contexts / Research | P23–P25 | P23/P24 병렬 후보, P25 통합 |
+| 정리 및 Release | P26–P27 | 순차 |
+
+P11 이후 Library, Workbench, Contexts/Research 그룹의 독립 작업을 병행할 수 있다. P25는 P18 완료가 필요하다. P16/P22/P25의 공통 route/manifest/공유 설정 변경은 PM이 단독 소유권을 배정하고 순서를 조정한다. Phase 번호는 실행 순서가 아닌 식별자이며 명시된 선행 조건을 우선한다.
+
+## PM 실행 규칙
+- 로컬 리뷰에서 범위, 실제 write-set, 공통 인터페이스, 선행 조건, 독립 검증 및 누락 정책을 확인한다. 구현은 승인 후 진행한다.
+- 동일한 통합 baseline SHA에서 독립 worktree와 Phase branch를 생성한다. 한 worker는 한 Phase 또는 독립 하위 작업을 담당한다. package.json/lockfile, 공통 barrel/export, routes, CI, shared schema는 한 시점에 한 소유자만 변경한다.
+- Dispatch brief는 Phase 전문, 허용/금지 경로, 선행 계약, 목표, 검증 명령, 기대 결과 및 반환 형식을 포함한다. parallel-agent-dispatch, git-worktree-isolation, in-session-parallel-implementation, epic-lifecycle Skill을 따른다.
+- PM이 변경 겹침 및 contract drift를 확인한 뒤 spec review → quality review → 통합 검증 순으로 처리한다. 실패 및 미검증은 완료 처리하지 않는다. PM만 전체 상태/Readme를 갱신한다.
+
+## 설계 정본 및 인계 범위
+| 정본 (docs/plans) | 실행 책임 |
+| --- | --- |
+| Purpose & Values / Design Principles | 전 Phase 판단 기준 |
+| Shared Language / Functional Pattern Inventory / Perceptual Pattern Inventory | P04, P12 및 후속 자산 체계 |
+| Pattern Systemization | P04–P10, P12–P16 |
+| Token Inventory | P04–P07, P13 |
+| Library Distribution | P01–P04, P09–P11, P27 |
+| Workbench IA | P08/P10/P15, P17–P25 |
+| Asset Governance | P09/P10, P12–P16, P27 |
+| Migration Strategy | 전 Phase |
+| Library Architecture Handoff | 실행 인계 완료; 역사적 근거 보존 |
+
+## 상태
+- [ ] P01 완료
+- [ ] P02 완료
+- [ ] P03 완료
+- [ ] P04 완료
+- [ ] P05 완료
+- [ ] P06 완료
+- [ ] P07 완료
+- [ ] P08 완료
+- [ ] P09 완료
+- [ ] P10 완료
+- [ ] P11 완료
+- [ ] P12 완료
+- [ ] P13 완료
+- [ ] P14 완료
+- [ ] P15 완료
+- [ ] P16 완료
+- [ ] P17 완료
+- [ ] P18 완료
+- [ ] P19 완료
+- [ ] P20 완료
+- [ ] P21 완료
+- [ ] P22 완료
+- [ ] P23 완료
+- [ ] P24 완료
+- [ ] P25 완료
+- [ ] P26 완료
+- [ ] P27 완료
