@@ -13,8 +13,8 @@
 - 기존 Theme root 주입, React 결합 및 표현 계약을 독립 소비 구조로 전환해야 한다. 기존 연구 자산과 서비스 접근을 보존해야 한다.
 
 ## 특이점
-- 상태: 구현 전 로컬 Epic Review 대상. 구현 및 master 병합 미승인.
-- 브랜치: `epic/E33-library-architecture-migration`; Phase는 `feat/E33/P##-scope`. 실행 브랜치는 리뷰 이후 생성한다.
+- 상태: 구현 진행 중(2026-11-30 사용자 승인). master 병합 미승인.
+- 브랜치: `epic/E33-library-architecture-migration`(baseline `d2ba2d2`); Phase는 `feat/E33/P##-scope`이며 저장소 밖 `../YamangDesign.worktrees/E33-P##` worktree에서 실행한다.
 - Portfolio Admin 및 Profile은 초기 자산 선정의 대상이 아니다. 소비 제품의 기술 스택, Provider, 렌더링 전략, UI 구현 및 통합 검증은 각 소비 제품 소유이다.
 - P11은 Workbench와 소비 제품에서 독립된 최소 HTML/CSS 및 Node/TypeScript 소비 환경에서 로컬 tarball의 공개 계약을 검증한다. 특정 제품의 구현 또는 Framework fixture를 요구하지 않는다. P27은 최종 tarball에 같은 검증을 재실행한다.
 - 상위 설계 정책은 개별 설계 정본을 참조하고 여기서 재정의하지 않는다. 미확정 기술 계약 및 상세 UI는 선행 Phase에서 구체화하고 승인받는다.
@@ -83,7 +83,7 @@ P11 이후 P12와 P17을 병행할 수 있다. Library 및 Contexts/Research의 
 | Library Architecture Handoff | 실행 인계 완료; 역사적 근거 보존 |
 
 ## 상태
-- [ ] P01 완료
+- [x] P01 완료
 - [ ] P02 완료
 - [ ] P03 완료
 - [ ] P04 완료
