@@ -181,6 +181,12 @@ Theme Studio는 개별 UI 요소를 나열하는 Specimen Board가 아닌 실제
 
 넓은 화면에서는 필요한 좌우 Panel을 동시에 dock하고 너비를 조절할 수 있도록 한다. 중간 화면에서는 필요한 Panel을 선택적으로 표시한다. 좁은 화면에서는 Main Surface를 우선하고 보조 Panel을 Drawer 또는 Sheet로 제공한다. 반응형 전환은 디바이스 분류 자체보다 Main Surface의 최소 가용 너비 확보를 기준으로 한다. Workbench의 Preview viewport는 Application Shell viewport와 독립적으로 조절할 수 있어야 한다. 구체적인 최소 너비, Panel별 기본 배치 및 너비, breakpoint, overlay 종류 및 상태 보존 정책은 개별 Surface와 구현 계획에서 결정한다. 기존 Application Shell의 구조와 스타일은 계승한다.
 
+### 4.20. Theme Studio Controls 및 공통 편집 UI (합의, 2026-11-30)
+
+Theme Studio의 편집 영역은 Preset, Color, Typography, Space & Size, Shape, Surface, Motion, Overrides를 중심으로 구성한다. 기존 Theme 구성 및 Foundation 분류를 재사용하고 Basic/Advanced를 별도 페이지로 분리하지 않으며 각 설정 영역에서 필요한 깊이의 세부 설정을 점진적으로 공개한다. Theme Explorer, 실제 화면 형태의 Preview 및 Controls는 공통 Panel Layout 정책을 따른다.
+
+설정 항목별로 별도 입력 UI를 반복 구현하지 않는다. Label과 값 유형에 적합한 입력 요소를 조합하는 공통 편집 UI를 구성하고 Theme Studio, Playground 및 Library의 Controls에서 재사용한다. 공통화는 Label 배치, 입력 요소, 값 표시 및 입력 수준의 유효성 검증 등 UI 책임에 한정한다. 개별 설정의 의미, 변경 정책 및 도메인 검증은 해당 편집 영역이 소유한다. 구체적인 컴포넌트 명칭, Props, 입력 유형 목록, 설정별 매핑 및 기본 Panel 배치는 후속 설계에서 확정한다. 외부 배포 Library에 Workbench 편집 UI를 포함하는 것을 요구하지 않는다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
@@ -239,4 +245,4 @@ Workbench의 자체 theme/state/storage, routing, inspector와 library의 defini
 
 검증 후보: 소비자는 실험 자산과 stable 자산을 구분; 동일 recipe가 서로 다른 mechanism에서 실제로 동작; 변경된 preview theme이 다른 preview와 chrome에 누출되지 않음; 기존 연구 콘텐츠 보존; library 배포 의존성에 Headless UI 미포함.
 
-Lv0/Lv1 IA, Home 및 영역별 Root Page, 주요 콘텐츠 Surface 원칙, Theme Scope, 기존 Shell 계승, 정적 배포, HashRouter 및 브라우저 로컬 저장/Export 원칙을 합의했다. §4.3–4.19의 후속 합의가 앞선 가안과 충돌할 경우 후속 합의를 우선한다. 세부 IA, 작업 상태 보존 및 전달, 상세 Flow/Surface, Governance 및 Migration은 아직 검토 대상이며 구현 완료 상태가 아니다.
+Lv0/Lv1 IA, Home 및 영역별 Root Page, 주요 콘텐츠 Surface 원칙, Theme Scope, 기존 Shell 계승, 정적 배포, HashRouter 및 브라우저 로컬 저장/Export 원칙을 합의했다. §4.3–4.20의 후속 합의가 앞선 가안과 충돌할 경우 후속 합의를 우선한다. 세부 IA, 작업 상태 보존 및 전달, 상세 Flow/Surface, Governance 및 Migration은 아직 검토 대상이며 구현 완료 상태가 아니다.
