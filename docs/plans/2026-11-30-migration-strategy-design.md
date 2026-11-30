@@ -1,6 +1,6 @@
 # YamangDesign — Migration Strategy
 
-- Status: 점진적 전환 전략 합의. 세부 이관 대상 및 순서 검토 중. 구현 승인 아님.
+- Status: 점진적 전환 전략 합의; 실행 범위 Epic 인계 완료. 개별 이관 판단 및 실제 검증 미수행. 구현 승인 아님.
 - 조사 기준 HEAD: `a1fa298bd01d4ddf85a74347d6a028b2360c9d97` (2026-11-30).
 - 선행 정책: [Handoff](./2026-11-29-library-architecture-handoff.md), [Asset Governance](./2026-11-30-asset-governance-design.md).
 
@@ -33,6 +33,6 @@
 - src/app/hooks/useCssVar.ts 및 ComponentInspectorPanel: root 기준 CSS 값 조회. F-03에 따라 대상 요소/Scope 검증이 필요하다.
 - 기존 ResponsiveLab: F-02에 따라 표시 폭과 실제 viewport 조건의 일치 검증이 필요하다.
 
-## 3. 후속 논의
+## 3. 실행 인계
 
-자산별 재사용/수정/이관/제거 판단 기준, 기존 콘텐츠의 Target IA 대응, 연구 자산 보존 및 구체적인 전환 범위를 논의한다. 기존 파일을 전수 Stable 자산으로 간주하지 않는다. 참조 완결성을 고려하여 실제 배포 후보를 선정한다. 세부 Token 전수 조사, 실행/빌드 및 브라우저 검증은 아직 수행하지 않았다.
+자산별 Preserve/Refactor/Extract/Retire 작업 분류 및 실제 판단은 E35 P01에서 기록한다. 기존 콘텐츠의 Target IA 대응과 연구 자산 보존은 E35~E37에서 처리한다. 실행 순서와 범위는 [Epic Roadmap](../epic/README.md) 및 각 Epic/Phase를 따른다. 최초 Consumer는 Portfolio Public이며 E34는 Project List/Detail의 실제 소비 계약을 검증한다. 기존 파일을 전수 Stable 자산으로 간주하지 않는다. 참조 완결성을 고려하여 실제 배포 후보를 선정한다. 세부 Token 전수 조사, 실행/빌드 및 브라우저 검증은 아직 수행하지 않았다.

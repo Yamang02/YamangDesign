@@ -1,6 +1,6 @@
 # YamangDesign — Library Architecture Design Handoff
 
-- Status: 설계 논의 진행 중. 구현 승인 아님.
+- Status: 상위 설계 인계 완료 (closeout). 구현 전 Epic Review 대기. 개별 설계 정본 유지; 구현 승인 아님.
 - Repository: [Yamang02/YamangDesign](https://github.com/Yamang02/YamangDesign)
 - Branch: `design/library-architecture`
 - Original baseline: master `5dbb4adfe7dd9cdf100ba93b1e8ba01bf6a43727`
@@ -123,18 +123,18 @@ Governance 상위 정책 합의를 완료했다.
 
 리뷰의 나머지 검증 제안은 Vertical Slice 후보로 유지한다. 전체 Playground 편집 기능의 구현 완료를 Library 배포 검증의 선행 조건으로 삼지 않는다. 기존 Target Architecture는 유지하며, Migration Strategy 및 구현 계획은 아직 미확정이다.
 
-### 진행 중: Migration Strategy
+### 완료: Migration Strategy 실행 인계
 
-[Migration Strategy](./2026-11-30-migration-strategy-design.md) §1의 점진적 전환 전략을 합의했다. §2에 As-Is 구조 및 주요 경계의 정적 조사 결과를 기록했다. 다음 안건은 자산별 재사용/수정/이관/제거 판단 기준 및 Target IA 대응, 연구 자산 보존이다. 이후 Vertical Slice의 구체적 대상과 구현 계획을 검토한다. 이미 합의한 Definition / Resolver / Theme, Presentation / CSS / Export, Package / Distribution, Workbench IA / Flow / Surface의 상위 정책을 반복 논의하지 않는다.
+[Migration Strategy](./2026-11-30-migration-strategy-design.md) §1의 점진적 전환 전략을 합의했다. §2에 As-Is 구조 및 주요 경계의 정적 조사 결과를 기록했다. 자산별 처리 및 실제 이관 판단은 E35 P01, Target IA 및 연구 자산 보존은 E35~E37로 이관한다. 최초 Consumer는 Portfolio Public이며 Project List/Detail의 소비 검증 범위는 E34에 반영했다. 이미 합의한 Definition / Resolver / Theme, Presentation / CSS / Export, Package / Distribution, Workbench IA / Flow / Surface의 상위 정책을 반복 논의하지 않는다.
 
-상위 설계 합의 이후 implementation-plan-authoring 또는 epic-lifecycle로 Vertical Slice 구현 계획을 작성한다. 별도 승인 없이 코드를 변경하지 않는다.
+실행 인계의 정본은 [Epic Roadmap](../epic/README.md) 및 E33~E38의 Readme/Phase이다. 로컬 Epic Review 이후 PM이 실제 경로와 작업 계약을 확정한다. 상위 정책은 개별 설계 정본을 계속 따른다. 별도 승인 없이 코드를 변경하지 않는다.
 
 
 ## 4. 조사 근거와 제한
 
 - YamangDesign 기존 코드 및 docs/design의 정적 조사. 기존 Atoms/Molecules/Organisms, Admin 템플릿, Palette/Style/Theme/Token resolver, Workbench root 주입, CSS layer 및 namespace를 확인했다. 전수 token census 및 브라우저 렌더링/실행 검증은 미수행.
 - ClipPro: `Yamang02/clipPro`, `design/clip-working-context`. 참고: `docs/dev/frontend/design-system.md`, `docs/workflow/briefs/2026-11-17-storybook-design-system-specimens.md`, E264. 실제 Component 구현 전수 검증은 미수행.
-- Portfolio V2: `Yamang02/AI_Portfolio`, `redesign/portfolio-v2`. 참고: `docs/product/experience/public-surfaces.md`, `docs/product/experience/admin-surfaces.md`, `docs/product/behavior.md`. 설계 문서상의 요구사항이며 구현 완료로 간주하지 않는다.
+- Portfolio V2: `Yamang02/AI_Portfolio`, `redesign/portfolio-v2`. 참고: `docs/product/experience/public-surfaces.md`, `docs/product/experience/ia.md`, `docs/product/experience/flow.md`, `docs/dev/frontend/target-architecture.md` (Public 기준 HEAD `3f49a53a9c9585d8ed7d540541e0e21b50b992eb`; Admin 초기 소비 범위 제외). 설계 문서상의 요구사항이며 구현 완료로 간주하지 않는다.
 - 예상 소비처: AI_Portfolio Public, AI_Portfolio_Admin, Company, ClipPro. Company의 구체적 요구사항 미조사.
 - Kholmatova 저서 전체 미열람. 공식 목차/소개 및 공개 글/발표를 근거로 삼으며 YamangDesign의 기술 계약은 프로젝트 자체 해석이다.
 - Art/Craft 세부 표현 및 모든 소비처의 실제 UI 전수 분석은 미수행이다. 실제 통합·접근성·빌드 검증 및 코드 변경은 이 설계 인계에 포함하지 않는다.
