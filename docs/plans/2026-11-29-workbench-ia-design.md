@@ -159,6 +159,10 @@ Global Navigation과 별개로 맥락 기반 진입점을 제공한다. Library�
 
 Application Shell은 간결한 고정 Light Theme으로 제공하며 디자인 자산의 Theme 편집 및 선택 상태와 독립적으로 유지한다. 사용자 정의 Theme 변경을 사이트 전역에 전파하지 않는다. Library는 자산별 설명 목적에 맞는 독립적인 기본 예시 및 국소 Controls를 제공하며 자산 간 Theme 공유를 기본 요구사항으로 삼지 않는다. Workbench는 사용자 정의 Theme의 구성, 적용 및 검증을 담당한다. Research는 연구 목적에 따라 Theme을 선택적으로 적용할 수 있다. Contexts는 사례의 표현 목적에 맞는 Theme을 사용한다. 기존 Global Design Settings의 편집 기능을 Theme Studio 중심으로 이관하는 방향은 후속 Surface 설계에서 구체화한다. 작업 상태의 보존 기간, 저장 방식 및 영역 간 전달 계약은 별도로 결정한다.
 
+### 4.15. Application Shell 계승 원칙 (합의, 2026-11-30)
+
+기존 Application Shell의 구조와 시각적 스타일을 계승한다. Header, Footer 및 공통 Layout은 최대한 재사용하고 Header Navigation은 합의된 Lv0/Lv1 IA에 맞게 개편한다. Global Design Settings의 편집 책임은 Theme Studio로 이관하고 ThemeProvider의 적용 범위는 Application Shell과 콘텐츠 Scope로 분리한다. Component Inspector는 콘텐츠의 필요에 따라 제공한다. 새로운 기능에 필요한 Surface만 추가로 설계하며 기존 Shell의 전면적인 리디자인은 요구하지 않는다. 실제 화면의 시각적 검증과 재사용 가능한 구현 범위 확인은 후속 구현 계획에서 수행한다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
