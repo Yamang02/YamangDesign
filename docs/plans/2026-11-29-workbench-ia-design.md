@@ -191,6 +191,10 @@ Slider 등 연속적인 수치 조절 Control은 직접 수치를 입력할 수 
 
 Color Picker는 색상값을 직접 입력할 수 있는 Field와 함께 제공하며 두 입력 방식은 동일한 설정값을 공유하고 양방향으로 동기화한다. 지원 색상 형식 및 입력 검증의 세부 계약은 후속 구현 설계에서 결정한다.
 
+### 4.21. Playground 블록 모델 정정 (합의, 2026-11-30)
+
+§4.8의 Layout Block 정의를 Container Block으로 정정한다. Playground의 블록 유형은 Container, UI Pattern, Content이다. Container는 자식 블록의 그룹화 및 배치를 담당하며 Layout(Stack/Row/Grid 등)은 Container의 변경 가능한 배치 속성으로 정의한다. Gap, Padding, Alignment, Justification, Wrap, Size 등은 해당 Layout에 유효한 속성으로 제공한다. Container의 중첩을 허용하며 Canvas는 Root Container로 취급한다. Layout 변경 시 Container 자체를 교체하지 않고 배치 속성을 변경한다. 기존 블록 추가·삭제·순서 및 소속 변경, 그룹화와 UI Pattern의 허용된 자식 영역에 대한 원칙은 유지한다. 구체적인 속성 목록, 중첩 제약, 편집 Surface 및 조작 방식은 후속 합의에서 결정한다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
@@ -249,4 +253,4 @@ Workbench의 자체 theme/state/storage, routing, inspector와 library의 defini
 
 검증 후보: 소비자는 실험 자산과 stable 자산을 구분; 동일 recipe가 서로 다른 mechanism에서 실제로 동작; 변경된 preview theme이 다른 preview와 chrome에 누출되지 않음; 기존 연구 콘텐츠 보존; library 배포 의존성에 Headless UI 미포함.
 
-Lv0/Lv1 IA, Home 및 영역별 Root Page, 주요 콘텐츠 Surface 원칙, Theme Scope, 기존 Shell 계승, 정적 배포, HashRouter 및 브라우저 로컬 저장/Export 원칙을 합의했다. §4.3–4.20의 후속 합의가 앞선 가안과 충돌할 경우 후속 합의를 우선한다. 세부 IA, 작업 상태 보존 및 전달, 상세 Flow/Surface, Governance 및 Migration은 아직 검토 대상이며 구현 완료 상태가 아니다.
+Lv0/Lv1 IA, Home 및 영역별 Root Page, 주요 콘텐츠 Surface 원칙, Theme Scope, 기존 Shell 계승, 정적 배포, HashRouter 및 브라우저 로컬 저장/Export 원칙을 합의했다. §4.3–4.21의 후속 합의가 앞선 가안과 충돌할 경우 후속 합의를 우선한다. 세부 IA, 작업 상태 보존 및 전달, 상세 Flow/Surface, Governance 및 Migration은 아직 검토 대상이며 구현 완료 상태가 아니다.
