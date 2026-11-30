@@ -1,19 +1,22 @@
 const fs = require('node:fs');
+const path = require('node:path');
+
+const APP_SRC = path.resolve(__dirname, '../src');
 
 const LAB_CONTENT_ITEMS = ['sampleText','buttonLabels','inputPlaceholders','sectionTitles','formatters','fontFamilyLabels','semanticPreviews'];
 const SHOWCASE_ITEMS = ['showcaseSections','showcaseLabels','showcaseContent','showcaseSectionTokens','ATOM_USED_IN','buttonShowcase','cardShowcase','inputShowcase','selectShowcase','iconShowcase','ShowcaseSectionId'];
 const BUILD_ITEMS = ['MOLECULES','ORGANISMS','MoleculeId','OrganismId','MoleculeDef','OrganismDef'];
 
 const files = [
-  'src/app/pages/labs/PaletteLab/PaletteLab.tsx',
-  'src/app/pages/labs/Playground/Playground.tsx',
-  'src/app/pages/labs/Playground/PreviewPanel.tsx',
-  'src/app/pages/labs/StyleLab/StyleLab.tsx',
-  'src/app/pages/labs/TokenLab/TokenLab.tsx',
-  'src/app/pages/labs/DesignSettingsLab/ComponentMappingTab.tsx',
-  'src/app/pages/build/Molecules.tsx',
-  'src/app/pages/build/Organisms.tsx',
-];
+  'app/pages/labs/PaletteLab/PaletteLab.tsx',
+  'app/pages/labs/Playground/Playground.tsx',
+  'app/pages/labs/Playground/PreviewPanel.tsx',
+  'app/pages/labs/StyleLab/StyleLab.tsx',
+  'app/pages/labs/TokenLab/TokenLab.tsx',
+  'app/pages/labs/DesignSettingsLab/ComponentMappingTab.tsx',
+  'app/pages/build/Molecules.tsx',
+  'app/pages/build/Organisms.tsx',
+].map((file) => path.join(APP_SRC, file));
 
 const importDomainConstants = /import\s+(type\s+)?\{([^}]+)\}\s+from\s+'@domain\/constants';/g;
 
