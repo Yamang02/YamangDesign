@@ -39,6 +39,14 @@ Stable 승격에는 자산이 소유하는 소비 계약에 해당하는 필수 
 
 위 표는 책임 기반 검증의 예시이며 전수 체크리스트 또는 상세 테스트 명세가 아니다.
 
-## 3. 후속 논의 (미확정)
+## 3. Integration 검증 기록 (합의, 2026-11-30)
 
-Integration 검증 상태와 근거, 등록 기준 및 Metadata, 공개/Package 편입 조건, 변경 및 호환성, Deprecation 및 제거, 문서와 구현 계약 일관성, 접근성 및 기술 검증의 구체적 운영 정책을 논의한다. Schema 및 자동화 상세는 필요한 경우 Vertical Slice로 이관한다.
+Integration은 자산의 Lifecycle과 독립적으로 관리한다. 별도의 Integration Lifecycle 또는 상태 전이 체계를 두지 않는다.
+
+검증 기록에는 Mechanism, 검증 대상 Version, 검증 범위, 결과 및 확인된 제약을 포함한다. 검증 기록을 근거로 지원 범위와 제약을 표시하며 검증 기록이 없는 대상은 미검증으로 표시한다. 검증되지 않은 Mechanism의 사용을 제한하지 않으며 모든 Mechanism의 호환성을 보증하지 않는다.
+
+대표 Specimen 및 Primary Mechanism 정책을 유지한다. 개별 기록의 Schema와 검증 자동화는 Vertical Slice에서 필요한 범위부터 구체화한다.
+
+## 4. 후속 논의 (미확정)
+
+등록 기준 및 Metadata, 공개/Package 편입 조건, 변경 및 호환성, Deprecation 및 제거, 문서와 구현 계약 일관성, 접근성 및 기술 검증의 구체적 운영 정책을 논의한다. Schema 및 자동화 상세는 필요한 경우 Vertical Slice로 이관한다.

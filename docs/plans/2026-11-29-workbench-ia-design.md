@@ -255,7 +255,7 @@ Native HTML + React Aria Components(RAC)를 Workbench의 기본 구현 체계로
 자산의 배포 상태와 integration의 검증 상태는 독립이다.
 
 - 자산: Experimental / Candidate / Stable (합의, 2026-11-30). Stable은 검증된 소비 계약을 의미하며 Package 포함 여부와 독립적이다. 정본은 [Asset Governance](./2026-11-30-asset-governance-design.md) §1을 따른다.
-- Integration: 미검증 / specimen 검증 / 제약 확인 (명칭 가안).
+- Integration: 별도 Lifecycle 없이 Mechanism, Version, 검증 범위, 결과 및 제약을 기록한다 (합의, 2026-11-30). 정본은 [Asset Governance](./2026-11-30-asset-governance-design.md) §3이다.
 - stable CSS/recipe에는 공개 버전 및 사용 계약을 표시한다.
 - 실험용 코드 및 토큰은 배포 export에 자동 포함하지 않는다.
 - Workbench는 public import 경로를 사용하여 배포 계약을 검증하고, 개발 중 draft를 쓰는 경우 명시적으로 구분한다.
