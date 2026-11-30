@@ -207,6 +207,10 @@ Playground는 Edit Mode와 Preview Mode를 명시적으로 구분한다. Edit Mo
 
 Comparison은 동일한 Composition을 공유하고 Theme, Mode, Density, Viewport 등 비교 조건을 각 비교 대상별로 독립 관리한다. Split View는 비교 대상을 동시에 표시하고 Switch View는 전체 가용 표시 너비에서 선택한 비교 대상을 교대로 표시한다. 표시 방식 전환 시 비교 조건 및 Composition을 유지한다. Split View의 물리적인 영역 분할로 인해 설정한 논리적 Preview viewport가 의도치 않게 변경되지 않아야 한다. 좁은 화면에서는 Switch View를 기본으로 제공한다. 초기 비교는 A/B를 기본으로 하며 비교 대상의 최대 개수, 논리적 viewport를 표시하는 구체적인 방식, 비교 상태의 저장 및 실제 UI Interaction State 동기화 정책은 후속 설계에서 결정한다.
 
+### 4.25. Workbench 작업 이력 (합의, 2026-11-30)
+
+Theme Studio와 Playground는 공통 Undo / Redo 체계를 제공한다. 이력 관리의 범위는 편집 단위의 변경이며 별도의 Version History 기능은 초기 범위에서 제외한다. 구체적인 편집 트랜잭션 경계, 연속 입력의 이력 병합, 이력 보존 범위 및 단축키는 후속 설계에서 결정한다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
@@ -265,4 +269,4 @@ Workbench의 자체 theme/state/storage, routing, inspector와 library의 defini
 
 검증 후보: 소비자는 실험 자산과 stable 자산을 구분; 동일 recipe가 서로 다른 mechanism에서 실제로 동작; 변경된 preview theme이 다른 preview와 chrome에 누출되지 않음; 기존 연구 콘텐츠 보존; library 배포 의존성에 Headless UI 미포함.
 
-Lv0/Lv1 IA, Home 및 영역별 Root Page, 주요 콘텐츠 Surface 원칙, Theme Scope, 기존 Shell 계승, 정적 배포, HashRouter 및 브라우저 로컬 저장/Export 원칙을 합의했다. §4.3–4.24의 후속 합의가 앞선 가안과 충돌할 경우 후속 합의를 우선한다. 세부 IA, 작업 상태 보존 및 전달, 상세 Flow/Surface, Governance 및 Migration은 아직 검토 대상이며 구현 완료 상태가 아니다.
+Lv0/Lv1 IA, Home 및 영역별 Root Page, 주요 콘텐츠 Surface 원칙, Theme Scope, 기존 Shell 계승, 정적 배포, HashRouter 및 브라우저 로컬 저장/Export 원칙을 합의했다. §4.3–4.25의 후속 합의가 앞선 가안과 충돌할 경우 후속 합의를 우선한다. 세부 IA, 작업 상태 보존 및 전달, 상세 Flow/Surface, Governance 및 Migration은 아직 검토 대상이며 구현 완료 상태가 아니다.
