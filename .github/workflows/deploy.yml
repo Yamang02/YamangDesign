@@ -14,15 +14,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - name: Build
-        run: npm run build
+        run: pnpm --filter @yamang/workbench build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./apps/workbench/dist
 
   deploy:
     needs: build
