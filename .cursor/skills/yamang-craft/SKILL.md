@@ -1,12 +1,12 @@
 ---
 name: yamang-craft
-description: Use when adding a new CSS or rendering technique section to CraftLab under src/app/pages/labs/CraftLab — new craft folder, CraftSection wiring, and nav/App consistency.
+description: Use when adding a new CSS or rendering technique section to CraftLab under apps/workbench/src/app/pages/labs/CraftLab — new craft folder, CraftSection wiring, and nav/App consistency.
 source: YamangDesign E29
 ---
 
 # Yamang Craft Lab Workflow
 
-Applies when the repo contains **`src/app/pages/labs/CraftLab/`**. Aligns structurally with **`yamang-art-page-workflow`** (chapter-style narrative) but for **technique catalog** rather than artwork pages.
+Applies when the repo contains **`apps/workbench/src/app/pages/labs/CraftLab/`**. Aligns structurally with **`yamang-art-page-workflow`** (chapter-style narrative) but for **technique catalog** rather than artwork pages.
 
 ## Two parts (CraftLab)
 
@@ -18,7 +18,7 @@ Applies when the repo contains **`src/app/pages/labs/CraftLab/`**. Aligns struct
 ## Directory layout (mandatory)
 
 ```
-src/app/pages/labs/CraftLab/
+apps/workbench/src/app/pages/labs/CraftLab/
   CraftLab.tsx              # LabLayout + TOC; mounts each craft
   CraftSection.tsx          # Shared wrapper: description + <pre><code>
   crafts/
@@ -55,7 +55,7 @@ src/app/pages/labs/CraftLab/
 - [ ] Uses `CraftSection`; description + `code` present
 - [ ] `CraftLab.tsx` imports craft and extends `tocItems`
 - [ ] No direct imports from art pages (e.g. Golconda) unless explicitly shared utility
-- [ ] `npm run lint` and `npx tsc --noEmit` clean
+- [ ] `pnpm lint`, `pnpm test`, and `pnpm typecheck` clean
 
 ## Reference implementations
 

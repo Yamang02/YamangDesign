@@ -68,10 +68,9 @@ Prefer **MSW** for HTTP mocking in integration tests.
 ## Verification
 
 ```bash
-npx tsc --noEmit
-npm test
-# or pnpm / project script
-npm run lint
+pnpm typecheck
+pnpm test
+pnpm lint
 ```
 
 Use whatever the repo documents (`vitest`, `jest`, etc.).

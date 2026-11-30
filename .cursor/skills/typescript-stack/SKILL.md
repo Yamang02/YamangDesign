@@ -57,16 +57,16 @@ Distilled from **`typescript-stack-basis`**. For **React UI**, use **`react-stac
 Run **all** that apply and cite output:
 
 ```bash
-# types
-npx tsc --noEmit
-# or: pnpm exec tsc --noEmit
+# Workspace scripts
+pnpm typecheck
+pnpm test
 
-# unit/integration (script from package.json)
-npm test
-# or: pnpm test
+# Optional focused Workbench checks
+pnpm --filter @yamang/workbench typecheck
+pnpm --filter @yamang/workbench test
 ```
 
-If the repo uses **Bun** / **pnpm** only, substitute the project’s documented commands.
+Use the package manager and verification scripts documented by the workspace.
 
 ## Done when
 

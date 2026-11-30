@@ -56,7 +56,7 @@ When workers return:
 |-----|------|
 | “Fix all tests” | “Fix failures in `path/to/file.test.ts` only” |
 | “Fix the race” (no location) | Paste errors + test names + file |
-| No constraints | “Do not refactor outside `src/foo/`” |
+| No constraints | “Do not refactor outside `apps/workbench/src/foo/`” |
 | “Fix it” | “Return: root cause + files changed + command run” |
 
 ## Done when

@@ -9,16 +9,21 @@ Project-specific conventions for the YamangDesign design system. These rules ext
 
 **저장소 전역 코딩·레이어·CC-05 요약:** [docs/process/CODING_CONVENTIONS.md](../../../docs/process/CODING_CONVENTIONS.md) (E26/E27, ESLint와 함께 유지).
 
-## Commands
+## Workspace paths and commands
+
+- Workbench 소스는 `apps/workbench/src/`, 앱 설정은 `apps/workbench/`, 앱 스크립트는 `apps/workbench/scripts/` 아래에 둔다.
+- Root 역의존 검사기는 `scripts/check-library-boundaries.mjs`에 있다.
+- 완료 전 workspace 게이트: `pnpm lint`, `pnpm test`, `pnpm typecheck`. `pnpm build`는 Workbench 빌드를 실행한다.
+- Workbench 개발 서버와 단독 스크립트는 `pnpm --filter @yamang/workbench run <script>`로 실행한다.
 
 ```bash
-npm run dev              # Vite dev server (http://localhost:5173)
-npm run build            # tsc -b && vite build
-npm run lint             # ESLint + Stylelint + 색/크기 리터럴 스크립트 (`scripts/check-runtime-literals.js`)
-npm run test             # Vitest run
-npm run test:watch       # Vitest watch
-npm run check:literals   # 위 리터럴 검사만 단독 실행 (lint에 포함됨)
-npm run lint:css         # Stylelint만
+pnpm --filter @yamang/workbench run dev              # Vite dev server (http://localhost:5173)
+pnpm build                                            # tsc -b && vite build
+pnpm lint                                             # ESLint + Stylelint + 색/크기 리터럴 검사
+pnpm test                                             # workspace Vitest run
+pnpm --filter @yamang/workbench run test:watch       # Workbench Vitest watch
+pnpm --filter @yamang/workbench run check:literals   # 리터럴 검사만 단독 실행 (lint에 포함됨)
+pnpm --filter @yamang/workbench run lint:css         # Stylelint만
 ```
 
 **리터럴 검사:** CSS는 Stylelint(현재 규칙 세트는 최소); TS/TSX·테마 트리는 **스크립트**가 담당(문자열 리터럴 내부·`art` 경로 등은 정책대로 제외). ESLint 단독으로 동일 동작을 내기 어려워 **lint 한 줄**에 묶어 단일 진입점만 유지한다.
@@ -28,7 +33,7 @@ npm run lint:css         # Stylelint만
 | Rule | Detail |
 |------|--------|
 | Variable prefix | `var(--ds-*)` (테마/팔레트 영향), `var(--ui-*)` (사이트 shell 고정) |
-| Hardcoding policy | 컴포넌트·페이지에서 hex/rgb/named color 직접 사용 금지. 토큰/프리셋 **정의** 파일(`*presets*.ts`, `*mappings*.ts`, `uiTokens`)만 예외. **Art Reference Gallery**(`src/app/pages/art/**`)는 아래 **Art Reference Gallery** 절 |
+| Hardcoding policy | 컴포넌트·페이지에서 hex/rgb/named color 직접 사용 금지. 토큰/프리셋 **정의** 파일(`*presets*.ts`, `*mappings*.ts`, `uiTokens`)만 예외. **Art Reference Gallery**(`apps/workbench/src/app/pages/art/**`)는 아래 **Art Reference Gallery** 절 |
 | Hex format | **대문자** 통일 (`#FFFFFF`, `#6366F1`). 소문자 금지 |
 | Styling approach | CSS Modules (`.module.css`) + CSS Variables. CSS-in-JS/Tailwind 사용하지 않음 |
 | Transition | 하드코딩 금지. `var(--ds-transition-*)` recipe 사용 |
@@ -61,7 +66,7 @@ npm run lint:css         # Stylelint만
 - 시스템 스케일 외 고유 값 (`max-width: 800px`)
 - 다른 컴포넌트와 맞출 필요 없음
 
-## Art Reference Gallery (`src/app/pages/art/**`)
+## Art Reference Gallery (`apps/workbench/src/app/pages/art/**`)
 
 **실험 구역:** 명화·스타일 재현을 위한 페이지로, **semantic 컬러 토큰 전면 적용 대상이 아님**. 배경·액센트·질감은 HEX/rgba 등으로 자유롭게 둘 수 있다.
 
@@ -71,7 +76,7 @@ npm run lint:css         # Stylelint만
 
 **접근성:** 장식적 배경은 완화 가능. 본문·버튼·링크·포커스는 대비·키보드 최소 기준을 유지한다.
 
-**`npm run check:literals`:** `src/app/pages/art/` 트리는 스크립트에서 **스캔 제외**(위 정책과 정합). 그 외 `src/app/`·`src/domain/themes`는 기존대로 검사한다.
+**리터럴 검사:** `apps/workbench/scripts/check-runtime-literals.js`는 `apps/workbench/src/app/pages/art/` 트리를 **스캔 제외**(위 정책과 정합)한다. 그 외 `apps/workbench/src/app/`·`apps/workbench/src/domain/themes/`는 기존대로 검사한다.
 
 ## Component Structure
 
@@ -87,9 +92,11 @@ ComponentName/
 
 | Alias | Path | Purpose |
 |-------|------|---------|
-| `@domain/*` | `./src/domain/*` | 순수 비즈니스 로직 (React 없음) |
-| `@app/*` | `./src/app/*` | React 컴포넌트, 페이지, hooks |
-| `@shared/*` | `./src/shared/*` | 도메인 무관 유틸, 전역 스타일 |
+| `@domain/*` | `apps/workbench/src/domain/*` | 순수 비즈니스 로직 (React 없음) |
+| `@app/*` | `apps/workbench/src/app/*` | React 컴포넌트, 페이지, hooks |
+| `@shared/*` | `apps/workbench/src/shared/*` | 도메인 무관 유틸, 전역 스타일 |
+
+이 별칭은 Workbench 앱 안에서만 사용한다. `packages/design`에서는 React·Headless UI 의존, `apps/**` 및 `@app/*`·`@domain/*`·`@shared/*`·`@yamang/workbench` import를 금지한다. Library source 경계는 root `scripts/check-library-boundaries.mjs`가 검사한다. 공개 exports/subpath는 공개 API이므로 승인된 계약 변경으로만 추가한다(최초 계약: E33 P04 contract-freeze).
 
 ## Dependency Direction
 
@@ -105,13 +112,13 @@ app/ → shared/
 
 | 조건 | 위치 |
 |------|------|
-| React import / hook 사용 | `src/app/` |
-| localStorage / fetch / 파일 I/O | `src/app/infra/` |
-| palette / theme / token (React 없음) | `src/domain/` |
-| 도메인 지식 없는 순수 함수 | `src/shared/utils/` |
-| 전역 CSS | `src/shared/styles/` |
-| 페이지별 정적 텍스트/JSON | `src/app/content/` |
-| 앱 동작 설정 (라우트, 기본값) | `src/app/config/` |
+| React import / hook 사용 | `apps/workbench/src/app/` |
+| localStorage / fetch / 파일 I/O | `apps/workbench/src/app/infra/` |
+| palette / theme / token (React 없음) | `apps/workbench/src/domain/` |
+| 도메인 지식 없는 순수 함수 | `apps/workbench/src/shared/utils/` |
+| 전역 CSS | `apps/workbench/src/shared/styles/` |
+| 페이지별 정적 텍스트/JSON | `apps/workbench/src/app/content/` |
+| 앱 동작 설정 (라우트, 기본값) | `apps/workbench/src/app/config/` |
 
 ## Naming — 예약어 회피
 

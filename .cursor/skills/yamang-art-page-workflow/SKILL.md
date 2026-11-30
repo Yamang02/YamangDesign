@@ -5,7 +5,7 @@ description: Use when adding or restructuring a YamangDesign Art Reference Galle
 
 # Yamang Art Page Workflow
 
-Applies when the project has the **YamangDesign** art gallery layout (paths below). If this repo is a boilerplate **without** `src/app/pages/art/`, confirm with the user before applying.
+Applies when the project has the **YamangDesign** art gallery layout under `apps/workbench/src/app/pages/art/`. If this repo is a boilerplate without that path, confirm with the user before applying.
 
 ## Pipeline
 
@@ -16,7 +16,7 @@ Applies when the project has the **YamangDesign** art gallery layout (paths belo
 ## Directory layout (mandatory)
 
 ```
-src/app/pages/art/
+apps/workbench/src/app/pages/art/
   _shared/
     ArtShell.tsx
     ArtShell.module.css
@@ -29,9 +29,9 @@ src/app/pages/art/
 
 ## Routing (each new artwork)
 
-- `src/app/config/nav-categories.ts` — add under `art`
-- `src/App.tsx` — extend `PageName` and `renderPage()` switch
-- `src/app/pages/index.ts` — export
+- `apps/workbench/src/app/config/nav-categories.ts` — add under `art`
+- `apps/workbench/src/App.tsx` — extend `PageName` and `renderPage()` switch
+- `apps/workbench/src/app/pages/index.ts` — export
 
 ## Design system
 
@@ -69,7 +69,7 @@ Do **not** show collection/museum name in this label.
 
 ## Design analysis
 
-If `src/templates/art-page-prompt.md` exists, use it for movement → tokens → component mapping.
+If `apps/workbench/src/templates/art-page-prompt.md` exists, use it for movement → tokens → component mapping.
 
 ## Checklist (new artwork)
 
