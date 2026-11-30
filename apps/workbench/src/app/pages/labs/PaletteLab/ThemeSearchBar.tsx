@@ -25,8 +25,14 @@ export function ThemeSearchBar({
   placeholder = '테마 검색...',
   id = 'theme-search',
 }: Readonly<ThemeSearchBarProps>) {
+  const [previousValue, setPreviousValue] = useState(value);
   const [localValue, setLocalValue] = useState(value);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  if (previousValue !== value) {
+    setPreviousValue(value);
+    setLocalValue(value);
+  }
 
   const flushDebounce = useCallback(() => {
     if (timeoutRef.current) {
@@ -34,10 +40,6 @@ export function ThemeSearchBar({
       timeoutRef.current = null;
     }
   }, []);
-
-  useEffect(() => {
-    setLocalValue(value);
-  }, [value]);
 
   useEffect(() => {
     return () => flushDebounce();

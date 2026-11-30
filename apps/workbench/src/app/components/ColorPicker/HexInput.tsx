@@ -1,13 +1,12 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import type { HexInputProps } from './HexInput.types';
 import styles from './HexInput.module.css';
 import { normalizeHex } from '@shared/utils/color';
-
-const HEX_REGEX = /^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/;
-
-function isValidHex(value: string): boolean {
-  return HEX_REGEX.test(value);
-}
+import {
+  getHexInputValueAfterBlur,
+  isValidHexInput,
+  parseHexInput,
+} from '@shared/utils/hex-input';
 
 export function HexInput({
   value,
@@ -16,27 +15,26 @@ export function HexInput({
   showColorPreview = true,
   disabled = false,
 }: Readonly<HexInputProps>) {
+  const [previousValue, setPreviousValue] = useState(value);
   const [inputValue, setInputValue] = useState(value);
 
-  useEffect(() => {
+  if (previousValue !== value) {
+    setPreviousValue(value);
     setInputValue(value);
-  }, [value]);
+  }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let newValue = e.target.value;
-    if (newValue && !newValue.startsWith('#')) {
-      newValue = '#' + newValue;
-    }
-    setInputValue(newValue);
-    if (isValidHex(newValue)) {
-      onChange(normalizeHex(newValue));
+    const { inputValue: nextInputValue, committedValue } = parseHexInput(
+      e.target.value,
+    );
+    setInputValue(nextInputValue);
+    if (committedValue) {
+      onChange(committedValue);
     }
   };
 
   const handleBlur = () => {
-    if (!isValidHex(inputValue)) {
-      setInputValue(value);
-    }
+    setInputValue(getHexInputValueAfterBlur(inputValue, value));
   };
 
   const handleColorPickerChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -45,7 +43,7 @@ export function HexInput({
     onChange(newValue);
   };
 
-  const isError = Boolean(inputValue && !isValidHex(inputValue));
+  const isError = Boolean(inputValue && !isValidHexInput(inputValue));
 
   return (
     <div className={styles.wrapper}>
@@ -55,12 +53,12 @@ export function HexInput({
           <div
             className={styles.colorPreview}
             style={{
-              backgroundColor: isValidHex(inputValue) ? inputValue : value,
+              backgroundColor: isValidHexInput(inputValue) ? inputValue : value,
             }}
           >
             <input
               type="color"
-              value={isValidHex(inputValue) ? normalizeHex(inputValue) : value}
+              value={isValidHexInput(inputValue) ? normalizeHex(inputValue) : value}
               onChange={handleColorPickerChange}
               className={styles.nativeColorInput}
               disabled={disabled}
