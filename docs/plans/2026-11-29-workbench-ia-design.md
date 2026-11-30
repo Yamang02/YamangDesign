@@ -167,6 +167,10 @@ Application Shell은 간결한 고정 Light Theme으로 제공하며 디자인 �
 
 Workbench를 포함한 사이트는 React + TypeScript + Vite 기반 정적 웹 애플리케이션으로 유지하고 GitHub Pages에 배포한다. 현재 범위에서는 Backend 및 서버 Database를 도입하지 않는다. React Router의 HashRouter를 사용하여 기존 React State/Switch 기반 페이지 전환을 URL 기반 Routing으로 전환한다. 합의된 IA에 따라 개별 자산의 직접 접근, 링크 공유, 브라우저 뒤로/앞으로 이동 및 새로고침을 지원한다. 예시: `/#/library/patterns/button`, `/#/workbench/playground`. 구체적인 route identifier, query parameter, 잘못된 경로 처리 및 상태 복원 정책은 후속 Flow/Architecture 설계에서 확정한다. 사용자 작업 상태의 영속화 방식(localStorage 또는 IndexedDB 등)은 미확정이다. 인증, 기기 간 동기화 및 비공개 콘텐츠 접근 제어를 위한 서버 기능은 현재 범위에 포함하지 않는다.
 
+### 4.17. Workbench 작업 상태 및 로컬 저장 (합의, 2026-11-30)
+
+Theme Studio와 Playground의 사용자 작업 결과는 브라우저 로컬 스토리지에 저장하고 파일 Export를 제공한다. 서버 저장, 계정 기반 동기화는 요구하지 않는다. 로컬 저장과 외부 파일 Export는 독립적인 기능으로 구분한다. Theme과 Composition은 독립적인 작업 대상으로 취급하며 동일 Composition에 여러 Theme을 적용할 수 있도록 한다. 구체적인 브라우저 저장 기술(localStorage/IndexedDB), 저장 Schema, Draft 자동 보존 및 명시적 저장의 세부 동작, Import 계약, Export 형식별 상세 계약은 후속 설계에서 확정한다. 브라우저 데이터 삭제 등에 따른 로컬 데이터 유실 가능성을 고려한다.
+
 ## 5. 기존 콘텐츠 대응 가안
 
 | 기존 | Target 후보 | 비고 |
@@ -225,4 +229,4 @@ Workbench의 자체 theme/state/storage, routing, inspector와 library의 defini
 
 검증 후보: 소비자는 실험 자산과 stable 자산을 구분; 동일 recipe가 서로 다른 mechanism에서 실제로 동작; 변경된 preview theme이 다른 preview와 chrome에 누출되지 않음; 기존 연구 콘텐츠 보존; library 배포 의존성에 Headless UI 미포함.
 
-Lv0/Lv1 IA, Home 및 영역별 Root Page, 주요 콘텐츠 Surface 원칙, Theme Scope, 기존 Shell 계승, 정적 배포 및 HashRouter를 합의했다. §4.3–4.16의 후속 합의가 앞선 가안과 충돌할 경우 후속 합의를 우선한다. 세부 IA, 작업 상태 보존 및 전달, 상세 Flow/Surface, Governance 및 Migration은 아직 검토 대상이며 구현 완료 상태가 아니다.
+Lv0/Lv1 IA, Home 및 영역별 Root Page, 주요 콘텐츠 Surface 원칙, Theme Scope, 기존 Shell 계승, 정적 배포, HashRouter 및 브라우저 로컬 저장/Export 원칙을 합의했다. §4.3–4.17의 후속 합의가 앞선 가안과 충돌할 경우 후속 합의를 우선한다. 세부 IA, 작업 상태 보존 및 전달, 상세 Flow/Surface, Governance 및 Migration은 아직 검토 대상이며 구현 완료 상태가 아니다.
