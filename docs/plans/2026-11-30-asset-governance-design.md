@@ -47,6 +47,12 @@ Integration은 자산의 Lifecycle과 독립적으로 관리한다. 별도의 In
 
 대표 Specimen 및 Primary Mechanism 정책을 유지한다. 개별 기록의 Schema와 검증 자동화는 Vertical Slice에서 필요한 범위부터 구체화한다.
 
-## 4. 후속 논의 (미확정)
+## 4. 자산 정보의 SSOT 및 재사용 (합의, 2026-11-30)
 
-등록 기준 및 Metadata, 공개/Package 편입 조건, 변경 및 호환성, Deprecation 및 제거, 문서와 구현 계약 일관성, 접근성 및 기술 검증의 구체적 운영 정책을 논의한다. Schema 및 자동화 상세는 필요한 경우 Vertical Slice로 이관한다.
+자산의 식별, 명칭, 분류, 목적, 사용 맥락, Lifecycle, 공개 및 배포 관련 정보는 각각 단일 정본에서 관리하며 Library Catalog, Workbench Explorer, Manifest 등 필요한 소비 영역에서 재사용한다. 기존 Pattern Specification의 Identity / Purpose / Context 및 명세 책임 구분을 유지한다. 동일 정보를 여러 소비 영역에서 수동으로 중복 관리하지 않는다.
+
+중앙 Registry 또는 개별 자산 정의를 통한 분산 관리 중 어느 방식도 현 단계에서 강제하지 않는다. 구체적인 등록 방식, 필수 Metadata 필드, 식별자 규칙, Schema 및 Manifest 생성 방식은 Vertical Slice에서 결정한다.
+
+## 5. 후속 논의 (미확정)
+
+자산 등록의 구체적 기준(필요 시 Vertical Slice), 공개/Package 편입 조건, 변경 및 호환성, Deprecation 및 제거, 문서와 구현 계약 일관성, 접근성 및 기술 검증의 구체적 운영 정책을 논의한다. Schema 및 자동화 상세는 필요한 경우 Vertical Slice로 이관한다.
