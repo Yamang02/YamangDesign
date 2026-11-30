@@ -214,7 +214,7 @@ Native HTML + React Aria Components(RAC)를 Workbench의 기본 구현 체계로
 | CSS Scope | 명시적 적용 범위 및 중첩 Theme 지원 |
 | Export Contract | 동일 해석 결과에 기반한 CSS, JSON, TypeScript 소비 계약 |
 
-특정 Headless UI 또는 React 의존성을 요구하지 않는다. 개별 Selector, Namespace 및 Cascade Layer의 상세 구현은 Vertical Slice에서 확정한다. scope 격리, Portal, SSR, print, 정적/동적 parity의 실행 검증도 구현 계획에 포함한다. 기존 §3.1 및 §4~5의 소유권과 소비 정책을 유지한다.
+특정 Headless UI 또는 React 의존성을 요구하지 않는다. 개별 Selector, Namespace 및 Cascade Layer의 상세 구현은 Vertical Slice에서 확정한다. scope 격리, Portal, 초기 CSS의 서버 환경 생성 및 적용, print, 정적/동적 parity 등 Package 소유 계약은 독립 환경과 Workbench Specimen에서 검증한다. 특정 소비 제품의 Framework별 SSR/RSC/Hydration 통합 검증은 해당 제품 책임이다. E33 P11/P27은 제품 독립적인 공개 소비 계약 검증이며 특정 Framework fixture를 요구하지 않는다. 기존 §3.1 및 §4~5의 소유권과 소비 정책을 유지한다.
 
 ## 9. 세부 설계 및 검증 순서
 

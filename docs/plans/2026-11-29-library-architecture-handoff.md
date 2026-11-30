@@ -125,7 +125,7 @@ Governance 상위 정책 합의를 완료했다.
 
 ### 완료: Migration Strategy 실행 인계
 
-[Migration Strategy](./2026-11-30-migration-strategy-design.md) §1의 점진적 전환 전략을 합의했다. §2에 As-Is 구조 및 주요 경계의 정적 조사 결과를 기록했다. 자산별 처리 및 실제 이관 판단은 E33 P12, Target IA 및 연구 자산 보존은 E33 P12~P25로 이관한다. 최초 Consumer는 Portfolio Public이며 Project List/Detail의 소비 검증 범위는 E33 P04~P11에 반영했다. 이미 합의한 Definition / Resolver / Theme, Presentation / CSS / Export, Package / Distribution, Workbench IA / Flow / Surface의 상위 정책을 반복 논의하지 않는다.
+[Migration Strategy](./2026-11-30-migration-strategy-design.md) §1의 점진적 전환 전략을 합의했다. §2에 As-Is 구조 및 주요 경계의 정적 조사 결과를 기록했다. 자산별 처리 및 실제 이관 판단은 E33 P12, Target IA 및 연구 자산 보존은 E33 P12~P25로 이관한다. Portfolio Public의 Project List/Detail은 초기 자산 선정 근거로 유지한다. E33 P04~P11은 제품 독립적인 Package 공개 소비 계약을 검증하고 P27에서 최종 산출물로 재검증한다. 특정 제품 및 Framework 통합은 소비 제품 책임이며 E33 실행 의존성이 아니다. 이미 합의한 Definition / Resolver / Theme, Presentation / CSS / Export, Package / Distribution, Workbench IA / Flow / Surface의 상위 정책을 반복 논의하지 않는다.
 
 실행 인계의 정본은 [E33 Library Architecture Migration](../epic/E33.2026-11-30_library-architecture-migration/Readme.md) 및 해당 Phase이다. 로컬 Epic Review 이후 PM이 실제 경로와 작업 계약을 확정한다. 상위 정책은 개별 설계 정본을 계속 따른다. 별도 승인 없이 코드를 변경하지 않는다.
 
