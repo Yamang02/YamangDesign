@@ -1,12 +1,12 @@
 /**
  * base 경로에 맞춰 manifest.json 생성 (GitHub Pages 배포용)
- * VITE_BASE_PATH가 없으면 /YamangDesign/ 사용
+ * VITE_BASE_PATH가 없으면 custom domain 기준 경로 / 사용
  */
 import { writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
-const base = process.env.VITE_BASE_PATH || '/YamangDesign/';
+const base = process.env.VITE_BASE_PATH || '/';
 const publicDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'favicons');
 
 const manifest = {
