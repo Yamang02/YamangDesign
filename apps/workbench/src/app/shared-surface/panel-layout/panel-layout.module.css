@@ -1,0 +1,167 @@
+.workspace {
+  display: flex;
+  min-width: 320px;
+  flex-direction: column;
+  block-size: 100%;
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-bg-surface);
+}
+
+.panelToolbar {
+  display: flex;
+  min-block-size: 40px;
+  align-items: center;
+  gap: var(--ds-spacing-2);
+  padding: var(--ds-spacing-2) var(--ds-spacing-3);
+  border-block-end: 1px solid var(--ds-color-border-default);
+}
+
+.panelToolbar button,
+.sheetHeader button {
+  min-block-size: 32px;
+  padding-inline: var(--ds-spacing-3);
+  border: 1px solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-bg-surface);
+  cursor: pointer;
+}
+
+.panelToolbar button[aria-pressed="true"] {
+  border-color: var(--ds-color-action-primary-default);
+  color: var(--ds-color-action-primary-default);
+}
+
+.panelRow {
+  display: flex;
+  min-block-size: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  min-inline-size: 0;
+  flex: 0 0 auto;
+  overflow: visible;
+  border-inline-end: 1px solid var(--ds-color-border-default);
+  background: var(--ds-color-bg-surface);
+}
+
+.panel[data-panel="controls"],
+.panel[data-panel="inspector"] {
+  border-inline-end: 0;
+  border-inline-start: 1px solid var(--ds-color-border-default);
+}
+
+.panelContent {
+  min-inline-size: 0;
+  flex: 1;
+  overflow: auto;
+}
+
+.mainSurface {
+  min-inline-size: min(640px, 100%);
+  flex: 1 1 0;
+  overflow: auto;
+}
+
+.workspace[data-tier="narrow"] .mainSurface {
+  min-inline-size: min(320px, 100%);
+}
+
+.resizeHandleLeft,
+.resizeHandleRight {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inline-size: 8px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.resizeHandleLeft {
+  inset-inline-end: -4px;
+}
+
+.resizeHandleRight {
+  inset-inline-start: -4px;
+}
+
+.resizeHandleLeft:focus-visible,
+.resizeHandleRight:focus-visible {
+  outline: 2px solid var(--ds-color-action-primary-default);
+  outline-offset: 1px;
+}
+
+.sheetOverlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  justify-content: flex-start;
+  background: color-mix(in srgb, var(--ds-color-text-primary) 55%, transparent);
+}
+
+.sheetOverlay[data-entering] {
+  animation: overlay-in var(--ds-duration-fast) var(--ds-ease-easeOut);
+}
+
+.sheetOverlay[data-exiting] {
+  animation: overlay-out var(--ds-duration-fast) var(--ds-ease-easeOut);
+}
+
+.sheetModal {
+  inline-size: min(400px, 92vw);
+  block-size: 100%;
+  background: var(--ds-color-bg-surface);
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.sheetModal[data-panel-presentation="sheet"] {
+  inline-size: 100%;
+  block-size: min(80vh, 720px);
+  align-self: flex-end;
+  border-start-start-radius: var(--ds-radius-lg);
+  border-start-end-radius: var(--ds-radius-lg);
+}
+
+.sheetDialog {
+  display: flex;
+  block-size: 100%;
+  flex-direction: column;
+  overflow: auto;
+  outline: none;
+}
+
+.sheetHeader {
+  display: flex;
+  min-block-size: 52px;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--ds-spacing-4);
+  border-block-end: 1px solid var(--ds-color-border-default);
+}
+
+.sheetHeader h2 {
+  margin: 0;
+  font-size: var(--ds-text-md);
+}
+
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes overlay-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheetOverlay[data-entering],
+  .sheetOverlay[data-exiting] {
+    animation: none;
+  }
+}
