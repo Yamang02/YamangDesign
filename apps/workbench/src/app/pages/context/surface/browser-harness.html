@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contexts browser verification</title>
+  </head>
+  <body>
+    <output id="context-browser-result" data-status="pending">pending</output>
+    <div id="root"></div>
+    <script>
+      window.addEventListener('error', (event) => {
+        const output = document.getElementById('context-browser-result');
+        if (output && output.dataset.status === 'pending') {
+          output.dataset.status = 'failed';
+          output.textContent = event.message || 'Browser module error';
+        }
+      });
+      window.addEventListener('unhandledrejection', (event) => {
+        const output = document.getElementById('context-browser-result');
+        if (output && output.dataset.status === 'pending') {
+          output.dataset.status = 'failed';
+          output.textContent = String(event.reason);
+        }
+      });
+    </script>
+    <script type="module" src="./browser-harness.tsx"></script>
+  </body>
+</html>

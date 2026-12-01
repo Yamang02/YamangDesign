@@ -2,7 +2,11 @@ import { useLayoutPreviewControls } from '@app/context/LayoutPreviewControlsCont
 import { FloatingLayoutControlPanel } from './FloatingLayoutControlPanel';
 import styles from './LayoutArticle.module.css';
 
-export function LayoutArticle() {
+interface LayoutArticleProps {
+  readonly showControls?: boolean;
+}
+
+export function LayoutArticle({ showControls = true }: Readonly<LayoutArticleProps> = {}) {
   const { themeVars, fontFamilyValue } = useLayoutPreviewControls();
 
   return (
@@ -24,7 +28,7 @@ export function LayoutArticle() {
           <li>리스트 항목 3</li>
         </ul>
       </article>
-      <FloatingLayoutControlPanel />
+      {showControls && <FloatingLayoutControlPanel />}
     </div>
   );
 }

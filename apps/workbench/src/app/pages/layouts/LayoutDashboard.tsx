@@ -3,7 +3,11 @@ import { useLayoutPreviewControls } from '@app/context/LayoutPreviewControlsCont
 import { FloatingLayoutControlPanel } from './FloatingLayoutControlPanel';
 import styles from './LayoutDashboard.module.css';
 
-export function LayoutDashboard() {
+interface LayoutDashboardProps {
+  readonly showControls?: boolean;
+}
+
+export function LayoutDashboard({ showControls = true }: Readonly<LayoutDashboardProps> = {}) {
   const { themeVars, fontFamilyValue } = useLayoutPreviewControls();
 
   return (
@@ -52,7 +56,7 @@ export function LayoutDashboard() {
           </Card.Body>
         </Card>
       </div>
-      <FloatingLayoutControlPanel />
+      {showControls && <FloatingLayoutControlPanel />}
     </div>
   );
 }
