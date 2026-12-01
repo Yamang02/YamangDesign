@@ -3,7 +3,76 @@
   "private": true,
   "type": "module",
   "version": "0.0.0",
+  "files": ["dist/package/**", "dist/experimental/**"],
+  "sideEffects": [
+    "./dist/package/styles/**/*.css",
+    "./dist/experimental/styles/**/*.css"
+  ],
+  "exports": {
+    "./contract": {
+      "types": "./dist/package/contract/index.d.ts",
+      "import": "./dist/package/contract/index.js"
+    },
+    "./foundation": {
+      "types": "./dist/package/foundation/index.d.ts",
+      "import": "./dist/package/foundation/index.js"
+    },
+    "./recipes": {
+      "types": "./dist/package/recipes/index.d.ts",
+      "import": "./dist/package/recipes/index.js"
+    },
+    "./composition": {
+      "types": "./dist/package/composition/index.d.ts",
+      "import": "./dist/package/composition/index.js"
+    },
+    "./content": {
+      "types": "./dist/package/content/index.d.ts",
+      "import": "./dist/package/content/index.js"
+    },
+    "./styles/tokens.css": "./dist/package/styles/tokens.css",
+    "./styles/recipes.css": "./dist/package/styles/recipes.css",
+    "./styles/compositions.css": "./dist/package/styles/compositions.css",
+    "./styles/content.css": "./dist/package/styles/content.css",
+    "./styles/presets/*.css": "./dist/package/styles/presets/*.css",
+    "./json/manifest.json": "./dist/package/json/manifest.json",
+    "./json/tokens.json": "./dist/package/json/tokens.json",
+    "./json/recipes.json": "./dist/package/json/recipes.json",
+    "./json/compositions.json": "./dist/package/json/compositions.json",
+    "./json/content.json": "./dist/package/json/content.json",
+    "./experimental/contract": {
+      "types": "./dist/experimental/contract/index.d.ts",
+      "import": "./dist/experimental/contract/index.js"
+    },
+    "./experimental/foundation": {
+      "types": "./dist/experimental/foundation/index.d.ts",
+      "import": "./dist/experimental/foundation/index.js"
+    },
+    "./experimental/recipes": {
+      "types": "./dist/experimental/recipes/index.d.ts",
+      "import": "./dist/experimental/recipes/index.js"
+    },
+    "./experimental/composition": {
+      "types": "./dist/experimental/composition/index.d.ts",
+      "import": "./dist/experimental/composition/index.js"
+    },
+    "./experimental/content": {
+      "types": "./dist/experimental/content/index.d.ts",
+      "import": "./dist/experimental/content/index.js"
+    },
+    "./experimental/styles/tokens.css": "./dist/experimental/styles/tokens.css",
+    "./experimental/styles/recipes.css": "./dist/experimental/styles/recipes.css",
+    "./experimental/styles/compositions.css": "./dist/experimental/styles/compositions.css",
+    "./experimental/styles/content.css": "./dist/experimental/styles/content.css",
+    "./experimental/styles/presets/*.css": "./dist/experimental/styles/presets/*.css",
+    "./experimental/json/manifest.json": "./dist/experimental/json/manifest.json",
+    "./experimental/json/tokens.json": "./dist/experimental/json/tokens.json",
+    "./experimental/json/recipes.json": "./dist/experimental/json/recipes.json",
+    "./experimental/json/compositions.json": "./dist/experimental/json/compositions.json",
+    "./experimental/json/content.json": "./dist/experimental/json/content.json"
+  },
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify:pack": "node scripts/verify-pack.mjs",
     "lint": "node ../../scripts/check-library-boundaries.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"

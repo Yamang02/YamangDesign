@@ -10,6 +10,10 @@
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
     "build": "pnpm --filter @yamang/workbench build",
+    "build:library": "pnpm --filter @yamang/design build",
     "preview": "pnpm --filter @yamang/workbench preview"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0"
   }
 }
