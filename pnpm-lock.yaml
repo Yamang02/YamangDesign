@@ -71,6 +71,9 @@ importers:
 
   packages/design:
     devDependencies:
+      '@types/node':
+        specifier: ^24.19.4
+        version: 24.19.4
       typescript:
         specifier: ~5.9.3
         version: 5.9.3

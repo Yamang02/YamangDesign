@@ -314,17 +314,7 @@ it('generates a complete scoped token layer and rejects malformed CSS inputs', (
 });
 
 it('keeps foundation runtime modules free of browser and framework globals', async () => {
-  const nodeFs = await import(
-    // @ts-expect-error Node built-in; the test runner executes this in Node without package-level Node typings.
-    'node:fs/promises'
-  ) as {
-    readFile(path: URL, encoding: 'utf8'): Promise<string>;
-    readdir(path: URL, options: { withFileTypes: true }): Promise<{
-      name: string;
-      isDirectory(): boolean;
-      isFile(): boolean;
-    }[]>;
-  };
+  const nodeFs = await import('node:fs/promises');
   const readSources = async (directory: URL): Promise<string[]> => {
     const entries = await nodeFs.readdir(directory, { withFileTypes: true });
     const nestedSources = await Promise.all(entries.map(async (entry) => {
