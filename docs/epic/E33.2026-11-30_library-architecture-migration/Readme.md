@@ -19,6 +19,7 @@
 - P11은 Workbench와 소비 제품에서 독립된 최소 HTML/CSS 및 Node/TypeScript 소비 환경에서 로컬 tarball의 공개 계약을 검증한다. 특정 제품의 구현 또는 Framework fixture를 요구하지 않는다. P27은 최종 tarball에 같은 검증을 재실행한다.
 - 상위 설계 정책은 개별 설계 정본을 참조하고 여기서 재정의하지 않는다. 미확정 기술 계약 및 상세 UI는 선행 Phase에서 구체화하고 승인받는다.
 - 실제 npm 공개, Portfolio 운영 반영, master 병합은 별도 승인 전 금지한다.
+- 2026-12-01 사용자 결정: lifecycle과 배포 채널을 분리한다. Candidate 자산은 같은 Package의 `experimental/*` 경로로 소비할 수 있고 SemVer 보장 밖이다. Stable 승격은 사용 경험을 바탕으로 사용자가 별도로 결정한다.
 
 ## Phase 목록
 - [P01: workspace-baseline](./P01.workspace-baseline.md) — 선행: 없음
@@ -96,7 +97,7 @@ P11 이후 P12와 P17을 병행할 수 있다. Library 및 Contexts/Research의 
 - [x] P06 완료
 - [x] P07 완료
 - [x] P08 완료
-- [ ] P09 완료
+- [x] P09 완료
 - [ ] P10 완료
 - [ ] P11 완료
 - [ ] P12 완료
