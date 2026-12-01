@@ -53,28 +53,33 @@ Integration은 자산의 Lifecycle과 독립적으로 관리한다. 별도의 In
 
 중앙 Registry 또는 개별 자산 정의를 통한 분산 관리 중 어느 방식도 현 단계에서 강제하지 않는다. 구체적인 등록 방식, 필수 Metadata 필드, 식별자 규칙, Schema 및 Manifest 생성 방식은 Vertical Slice에서 결정한다.
 
-## 5. 공개 및 Package 편입 조건 (합의, 2026-11-30)
+## 5. 공개 및 Package 편입 조건 (합의, 2026-11-30; 2026-12-01 사용자 결정)
 
-| Lifecycle | 사이트 공개 | 정식 Package 배포 |
-| --- | --- | --- |
-| Experimental | 가능 | 불가 |
-| Candidate | 가능 | 불가 |
-| Stable | 가능 | 선택적 허용 |
+2026-12-01 사용자 결정: lifecycle과 배포 채널을 분리한다. Experimental subpath는 같은 Package 안의 소비 경로이며 별도 Package나 Preview Release가 아니다.
 
-Stable 자산만 정식 Package 배포 대상으로 허용하며 Stable 승격이 자동 배포를 의미하지 않는다. Experimental 및 Candidate는 Workbench 및 Research에서 연구·검증 목적으로 활용한다. 공개 여부는 별도로 판단하며 기존 공개 제한 정책을 유지한다. 별도의 Experimental Package 및 Preview Release는 실제 필요성이 생기기 전까지 도입하지 않는다.
+| Lifecycle | 사이트 공개 | 정식 Package 경로 | Experimental subpath |
+| --- | --- | --- | --- |
+| Experimental | 가능 | 불가 | 불가 |
+| Candidate | 가능 | 불가 | 가능 |
+| Stable | 가능 | 선택적 허용 | 가능 |
+
+정식 경로에는 `stable && packageIncluded` 자산만 포함한다. Experimental subpath에는 Candidate 및 Stable 자산을 포함하며 `packageIncluded`는 정식 경로 편입 여부를 결정한다. Experimental lifecycle 자산은 Package에서 제외한다. Stable 승격이 자동으로 정식 경로에 편입됨을 의미하지 않는다. Experimental subpath는 SemVer 호환을 보장하지 않으며 Patch 또는 Minor Release에서 자산을 변경하거나 제거할 수 있다. 실 publish 및 `private: true` 해제는 별도 승인을 필요로 한다. 기존 사이트 공개 제한 정책은 그대로 유지한다.
 
 ### 5.1. 배포 참조 완결성 (리뷰 F-01 반영, 합의, 2026-11-30)
 
-공개 소비 계약에 필요한 직접 및 간접 참조는 배포 결과 안에서 충족되어야 한다. 소비 시점에 필요한 다른 디자인 자산의 공개 계약은 해당 자산도 Stable이며 Package에서 소비 가능하도록 명시적으로 편입한 경우에만 참조할 수 있다. 참조 관계만으로 자산을 자동 공개하거나 Package에 편입하지 않는다.
+공개 소비 계약에 필요한 직접 및 간접 참조는 해당 배포 채널의 결과 안에서 충족되어야 한다. 참조 관계만으로 자산을 자동 공개하거나 Package에 편입하지 않는다.
+
+2026-12-01 사용자 결정: 정식 경로 자산은 소비 시점에 Experimental 경로 자산을 참조할 수 없다. Experimental 자산은 Experimental 경로에서 함께 소비 가능한 Candidate 또는 Stable 자산을 참조할 수 있다. 빌드 시점 참조는 채널과 무관하게 완전히 해석된 산출물을 검증하며 아래 기존 원칙을 따른다.
 
 | 참조 유형 | 처리 원칙 |
 | --- | --- |
-| 소비 시 필요한 공개 자산 참조 | 참조 대상의 Stable 및 Package 편입 자격 확인, 배포 결과에서 참조 해석 가능 보장 |
+| 정식 경로에서 소비 시 필요한 공개 자산 참조 | 참조 대상도 정식 경로에 포함되어야 함. Experimental 경로만 제공되는 대상 참조는 차단 |
+| Experimental 경로에서 소비 시 필요한 공개 자산 참조 | 참조 대상이 동일 Package의 Experimental 결과에서 소비 가능해야 함; Stable 대상 참조 허용 |
 | 빌드 시 내부 참조 | 참조를 완전히 해석한 산출물의 공개 소비 계약을 검증; 내부 입력 자산의 독립 Stable 승격 또는 공개는 강제하지 않음 |
 | 외부 자원 참조 | 필요한 외부 자원 및 지원 조건을 명시 |
 | 충족되지 않은 필수 참조 | 해당 소비 계약의 배포 차단 |
 
-예를 들어 Stable Theme의 Definition이 소비 시 Candidate Palette를 필요로 한다면 해당 Definition은 배포할 수 없다. Palette가 빌드 시 완전히 해석되고 결과의 공개 계약이 검증되었다면 Resolved CSS는 배포할 수 있다. 동일 원칙을 TS 및 JSON의 해석된 산출물에도 적용한다. 소비 형태별 지원 범위를 명시하며 제공하는 동일 해석 결과의 일관성을 유지한다. 기존 비공개 자산의 공개 제한 정책은 그대로 적용한다.
+예를 들어 정식 Theme이 소비 시 Candidate Palette를 필요로 한다면 정식 경로에서 배포할 수 없다. 같은 참조는 Experimental Theme에서 Experimental 결과에 함께 포함된 Candidate Palette를 소비할 때 허용된다. Palette가 빌드 시 완전히 해석되고 결과의 공개 계약이 검증되었다면 정식 Resolved CSS는 배포할 수 있다. 동일 원칙을 TS 및 JSON의 해석된 산출물에도 적용한다. 소비 형태별 지원 범위를 명시하며 제공하는 동일 해석 결과의 일관성을 유지한다. 기존 비공개 자산의 공개 제한 정책은 그대로 적용한다.
 
 ## 6. 변경 및 호환성 정책 (합의, 2026-11-30)
 

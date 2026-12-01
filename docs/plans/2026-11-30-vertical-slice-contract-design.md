@@ -121,9 +121,13 @@ CSS 생성기는 raw Definition이 아니라 유효한 `ResolvedTheme`를 입력
 
 이름의 기계 판독 정본은 `packages/design/src/contract/slice-token-names.ts`의 `sliceTokenNames`와 `SliceTokenName`이다. `ResolvedTheme.cssVariables`는 해당 union의 모든 이름을 필수 key로 갖는다. §7/§8의 P06/P07 CSS는 이 목록에 없는 `--ds-*`를 참조하지 않는다. 목록 확장은 PM 승인 후 공통 계약 변경으로만 한다. CSS custom property 값과 semantic mapping 값은 이 이름 목록만으로 정하지 않으며 resolver golden fixture와 P05가 관리한다.
 
-## 5. 잠정 Subpath 및 Side Effect 정책
+## 5. Subpath 및 Side Effect 정책
 
-Package 명칭(`@yamang/design`은 잠정), 실제 exports map, build tool은 이 문서에서 결정하지 않는다. 다음은 단일 Package + 명시적 Subpath 방향을 검증하기 위한 잠정 목록이며 P09에서 실 배포 산출물과 참조 완결성을 맞춰 확정한다(Distribution Architecture §7, §8.1).
+2026-12-01 사용자 결정: lifecycle과 배포 채널을 분리한다. Stable 자산은 정식 경로에서 소비하고, Candidate 및 Stable 자산은 같은 Package의 `experimental` 경로에서도 소비할 수 있다. Experimental lifecycle 자산은 Package에서 제외한다. 실 publish와 `private: true` 해제는 별도 승인 대상이다.
+
+정식 경로에는 `lifecycle: stable && packageIncluded: true`인 자산만 포함한다. `experimental` 경로에는 Candidate와 Stable 자산을 포함한다. Experimental 경로는 SemVer 호환을 보장하지 않으며 Patch/Minor에서도 자산을 변경하거나 제거할 수 있다. Contract 타입, Resolver 및 CSS 생성 함수는 자산이 아니므로 양쪽 경로에서 사용할 수 있다.
+
+Package 명칭(`@yamang/design`), build tool 및 단일 Package + 명시적 Subpath 방향은 Distribution Architecture §7, §8.1을 따른다. P09는 아래 정식·experimental 경로를 실제 산출물과 참조 완결성으로 검증한다.
 
 | 잠정 subpath | 책임 | 형식 |
 | --- | --- | --- |
@@ -135,10 +139,18 @@ Package 명칭(`@yamang/design`은 잠정), 실제 exports map, build tool은 �
 | `@yamang/design/styles/tokens.css` | Foundation token 변수 및 공통 스타일 | CSS |
 | `@yamang/design/styles/recipes.css` | Recipe selector | CSS |
 | `@yamang/design/styles/compositions.css` | Composition selector와 responsive 규칙 | CSS |
+| `@yamang/design/styles/content.css` | Content selector; `ds.content` 독립 layer (2026-12-01 PM 결정: 승인된 layer 결정의 세부) | CSS |
 | `@yamang/design/styles/presets/{id}.css` | 빌드 시 완전히 해석한 Theme/Preset CSS | CSS |
 | `@yamang/design/json/manifest.json`, `/tokens.json`, `/recipes.json`, `/compositions.json`, `/content.json` | registry 또는 해당 수준의 해석/metadata 소비 | JSON |
+| `@yamang/design/experimental/contract` | 정식 Contract 타입과 동일한 계약 진입점 | TypeScript + declaration |
+| `@yamang/design/experimental/foundation` | Candidate/Stable Foundation 정의와 순수 Resolver 진입점 | ESM + declaration |
+| `@yamang/design/experimental/recipes` | Candidate/Stable Recipe metadata 및 typed lookup | ESM + declaration |
+| `@yamang/design/experimental/composition` | Candidate/Stable Composition 정의와 metadata | ESM + declaration |
+| `@yamang/design/experimental/content` | Candidate/Stable Content metadata | ESM + declaration |
+| `@yamang/design/experimental/styles/tokens.css`, `/recipes.css`, `/compositions.css`, `/content.css`, `/presets/{id}.css` | 정식 CSS와 같은 layer·scope·token 계약을 적용한 Candidate/Stable 스타일 | CSS |
+| `@yamang/design/experimental/json/manifest.json`, `/tokens.json`, `/recipes.json`, `/compositions.json`, `/content.json` | Experimental 채널 manifest 및 Candidate/Stable 자산 | JSON |
 
-모든 ESM 경로는 ESM 및 TypeScript declaration을 제공한다. CSS는 별도 명시 import만 제공하고 TypeScript 진입점에서 암묵 import하지 않는다. `package.json`의 side-effect 선언은 실제 CSS subpath에 한정하여 P09가 build 산출물과 함께 검증한다. TypeScript Resolver는 pure이며 DOM/React 없이 Node에서 실행 가능해야 한다. JavaScript 없는 HTML에서도 CSS import로 완성된 Preset을 사용할 수 있어야 한다(P11 검증). preset 조합 전수 CSS 배포는 요구하지 않는다. 각 공개 소비 형태의 참조가 완결되어야 하고 자산 참조만으로 자산을 자동 공개하거나 배포에 포함하지 않는다.
+모든 ESM 경로는 ESM 및 TypeScript declaration을 제공한다. CSS는 별도 명시 import만 제공하고 TypeScript 진입점에서 암묵 import하지 않는다. `package.json`의 side-effect 선언은 실제 CSS subpath에 한정한다. 두 채널은 동일한 `ds.*` cascade layer 이름, selector, scope 및 §4.1 Token을 사용한다. TypeScript Resolver는 pure이며 DOM/React 없이 Node에서 실행 가능해야 한다. JavaScript 없는 HTML에서도 CSS import로 완성된 Preset을 사용할 수 있어야 한다(P11 검증). preset 조합 전수 CSS 배포는 요구하지 않는다. 각 공개 소비 형태의 참조가 완결되어야 하고 자산 참조만으로 자산을 자동 공개하거나 배포에 포함하지 않는다.
 
 P04 skeleton은 package barrel, `package.json`의 `exports`, 실제 subpath file을 만들지 않는다. 공통 entry와 exports map은 PM/P09 단독 소유다. 현재 `@yamang/workbench`는 `@yamang/design` 의존성을 선언하지 않는다. Workbench의 Package 연결과 public import 검증은 P10 소유이며 P08에서 Package를 import하지 않는다.
 
@@ -156,7 +168,7 @@ Asset Governance §1–§5.1, §8의 lifecycle, SSOT 및 참조 완결성을 위
 | `references` | `targetId`, 참조 시점(`build` 또는 `consumer`), 소비 형식(`css`, `typescript`, `json`)을 기록. 직접/간접 필수 참조를 배포 결과에서 해석 가능하게 함 |
 | `identity` | Pattern Specification의 Identity/Purpose/Context를 중복 없이 가리키거나 소유 정의에서 파생 |
 
-Stable은 필수 검증과 소비 계약이 확정된 상태다. `experimental`/`candidate`는 Package에 포함하지 않는다. `packageIncluded`가 참조를 따라 자동 계산되어서는 안 된다. Registry 중앙 파일인지 개별 Definition에 분산할지는 미확정이며 §10의 권장안을 따른다. 자산별 ID 규칙과 schema, manifest 생성 절차는 Vertical Slice에서 구체화한다.
+Stable은 필수 검증과 소비 계약이 확정된 상태다. 2026-12-01 사용자 결정에 따라 `experimental` lifecycle은 Package에서 제외하고, Candidate는 §5의 experimental subpath에 포함할 수 있다. 정식 경로 편입 여부인 `packageIncluded`가 참조를 따라 자동 계산되어서는 안 된다. Registry 중앙 파일인지 개별 Definition에 분산할지는 미확정이며 §10의 권장안을 따른다. 자산별 ID 규칙과 schema, manifest 생성 절차는 Vertical Slice에서 구체화한다.
 
 ## 7. 공유 Fixture 계약
 
@@ -228,6 +240,7 @@ Stable은 필수 검증과 소비 계약이 확정된 상태다. `experimental`/
 | 8 | Registry 배치와 asset id | 자산 Definition이 registry 정보를 소유하고 catalog/manifest 파생; 안정 ID는 `{level}.{kebab-name}` | 중앙 단일 registry가 모든 metadata 소유 | Asset Governance는 중앙/분산 중 하나를 강제하지 않음. 중복 SSOT와 parallel write-set 충돌을 줄임 |
 | 9 | Subpath, P09/P10 소유권 | §5의 purpose-based TS/CSS/JSON 초안을 P09가 exports로 검증하고 P10이 Workbench import 연결 | `core/styles`만 먼저 공개하거나 P08에서 직접 연결 | P08 독립성, P09 exports 소유권, P10 실제 소비 검증 요구를 보존 |
 | 10 | Fixture 소유와 P08 검증 분리 | P05가 shared golden result 작성; P08은 신규 verification path의 local fixture로 F-02/F-03 테스트, Package 연결은 P10 | P08이 package fixture/exports를 직접 import | 현재 Workbench package dependency/export가 없고 기존 화면을 P12 inventory까지 보존해야 함 |
+| 11 | Stable / Experimental 배포 채널 (2026-12-01 사용자 결정) | 정식 경로는 `stable && packageIncluded`; `experimental` 경로는 Candidate와 Stable을 포함하고 SemVer 호환을 보장하지 않음. `experimental` lifecycle은 Package에서 제외 | 별도 Experimental Package 또는 Preview Release | lifecycle과 배포 채널을 분리하고 동일 Package에서 안정 경로와 검증 경로를 제공 |
 
 ## 11. P04 완료 기준
 
