@@ -1,0 +1,239 @@
+.page {
+  min-height: 100%;
+  padding: var(--ds-spacing-8) clamp(20px, 5vw, 72px) calc(var(--ds-spacing-8) + var(--ds-spacing-8));
+  background: #F6F4EE;
+  color: #202924;
+}
+
+.intro,
+.categories {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+}
+
+.intro {
+  padding-bottom: var(--ds-spacing-8);
+  border-bottom: 1px solid #D7D8D0;
+}
+
+.eyebrow,
+.categoryIndex,
+.techniqueKicker,
+.techniqueCaption {
+  margin: 0;
+  color: #66736A;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 18px 0 12px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.lede {
+  max-width: 580px;
+  margin: 0;
+  color: #56645B;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.categories {
+  display: grid;
+  gap: var(--ds-spacing-8);
+  padding-top: var(--ds-spacing-7);
+}
+
+.category {
+  min-width: 0;
+}
+
+.categoryHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--ds-spacing-8);
+  margin-bottom: var(--ds-spacing-5);
+}
+
+.categoryTitle {
+  margin: 8px 0 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.categoryDescription {
+  max-width: 360px;
+  margin: 0 0 3px;
+  color: #66736A;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-spacing-4);
+}
+
+.card {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #DADCD4;
+  border-radius: 4px;
+  background: #FBFAF6;
+  color: inherit;
+  text-decoration: none;
+  transition: var(--ds-transition-interactive-full);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: #9AA79A;
+  box-shadow: 0 12px 28px rgb(29 43 35 / 9%);
+}
+
+.card:focus-visible {
+  outline: 3px solid #53765F;
+  outline-offset: 4px;
+}
+
+.visual {
+  position: relative;
+  aspect-ratio: 1.88;
+  overflow: hidden;
+  background: #E7E6DE;
+}
+
+.artImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--ds-transition-transform);
+}
+
+.card:hover .artImage {
+  transform: scale(1.025);
+}
+
+.techniqueVisual {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--ds-spacing-8);
+  color: #F4F2E9;
+}
+
+.borderImageVisual {
+  background: linear-gradient(135deg, #254435, #7D9A79 48%, #D7C58A);
+}
+
+.pretextVisual {
+  background: linear-gradient(135deg, #37324A, #8A799A 56%, #D6BFA8);
+}
+
+.techniqueKicker,
+.techniqueCaption {
+  color: rgb(255 255 255 / 82%);
+  font-size: 9px;
+}
+
+.techniqueDisplay {
+  align-self: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(44px, 9vw, 88px);
+  letter-spacing: -0.07em;
+  line-height: 0.9;
+}
+
+.techniqueCaption {
+  align-self: end;
+}
+
+.cardCategory {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  padding: 6px 9px;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 999px;
+  background: rgb(24 33 28 / 72%);
+  color: #FFFFFF;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.cardCopy {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 112px;
+  padding: var(--ds-spacing-4) var(--ds-spacing-5) var(--ds-spacing-5);
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.cardDescription {
+  max-width: 480px;
+  margin: var(--ds-spacing-2) 0 0;
+  color: #68736B;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.cardArrow {
+  flex: 0 0 auto;
+  color: #53765F;
+  font-size: 20px;
+  line-height: 1;
+}
+
+@media (max-width: 760px) {
+  .intro {
+    padding-bottom: var(--ds-spacing-7);
+  }
+
+  .categories {
+    gap: var(--ds-spacing-7);
+    padding-top: var(--ds-spacing-6);
+  }
+
+  .categoryHeading {
+    align-items: start;
+    flex-direction: column;
+    gap: var(--ds-spacing-2);
+    margin-bottom: var(--ds-spacing-4);
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-spacing-3-5);
+  }
+
+  .visual {
+    aspect-ratio: 1.7;
+  }
+}

@@ -1,0 +1,45 @@
+.artSurface {
+  min-width: 0;
+}
+
+.craftSurface {
+  width: min(100% - 40px, 1080px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: var(--ds-spacing-7) 0 calc(var(--ds-spacing-8) + var(--ds-spacing-8));
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: var(--ds-spacing-6);
+  color: #526857;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.backLink:focus-visible,
+.notFound a:focus-visible {
+  outline: 3px solid #53765F;
+  outline-offset: 4px;
+}
+
+.loading,
+.notFound {
+  padding: var(--ds-spacing-8);
+  color: #43534A;
+}
+
+.notFound a {
+  color: inherit;
+}
+
+@media (max-width: 760px) {
+  .craftSurface {
+    width: min(100% - 32px, 1080px);
+  }
+}
