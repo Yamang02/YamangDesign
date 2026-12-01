@@ -3,7 +3,7 @@ import { defaultPaletteSteps } from './definitions.js';
 
 type ColorScale = Readonly<Record<string, string>>;
 
-// Legacy HSL derivation and step offsets follow apps/workbench/src/domain/palettes/palette.ts.
+// Legacy HSL derivation and step offsets are preserved from the pre-package palette implementation.
 const HEX_COLOR = /^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/;
 const LEGACY_OFFSETS: Readonly<Record<string, number>> = {
   '50': 45,
