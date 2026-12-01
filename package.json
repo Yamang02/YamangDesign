@@ -11,6 +11,7 @@
     "typecheck": "pnpm --filter @yamang/design build && pnpm -r --if-present typecheck",
     "build": "pnpm --filter @yamang/workbench build",
     "build:library": "pnpm --filter @yamang/design build",
+    "verify:consumption": "node consumers/package-consumption/scripts/run.mjs",
     "preview": "pnpm --filter @yamang/workbench preview"
   },
   "devDependencies": {

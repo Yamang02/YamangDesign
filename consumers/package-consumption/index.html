@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yamang Design package consumption fixture</title>
+    <link rel="stylesheet" href="./node_modules/@yamang/design/dist/experimental/styles/tokens.css">
+    <link rel="stylesheet" href="./node_modules/@yamang/design/dist/experimental/styles/content.css">
+    <link rel="stylesheet" href="./node_modules/@yamang/design/dist/experimental/styles/recipes.css">
+    <link rel="stylesheet" href="./node_modules/@yamang/design/dist/experimental/styles/compositions.css">
+    <link rel="stylesheet" href="./node_modules/@yamang/design/dist/experimental/styles/presets/preset.default.css">
+    <link rel="stylesheet" href="./node_modules/@yamang/design/dist/experimental/styles/presets/preset.portfolio-public-default.css">
+    <link rel="stylesheet" href="./generated/nested-theme.css">
+  </head>
+  <body>
+    <p id="outside-scope">Outside the package theme scope</p>
+    <main id="outer-scope" data-ds-theme="theme.default" data-ds-mode="light">
+      <button class="ds-button" data-variant-appearance="filled" data-variant-size="md">Action</button>
+      <article class="ds-card" data-variant-emphasis="default">
+        <h2 class="ds-card__title">Card title</h2>
+        <p class="ds-card__content ds-paragraph">Card content</p>
+      </article>
+      <input class="ds-input" data-variant-size="md" aria-label="Search" value="Design token">
+      <div class="ds-grid" id="responsive-grid">
+        <div class="ds-grid__item">One</div>
+        <div class="ds-grid__item">Two</div>
+        <div class="ds-grid__item">Three</div>
+      </div>
+      <div class="ds-table__scroll" id="table-scroll">
+        <table class="ds-table" id="responsive-table">
+          <caption class="ds-table__caption">Representative data</caption>
+          <thead class="ds-table__head">
+            <tr><th class="ds-table__header-cell" scope="col">Name</th><th class="ds-table__header-cell" scope="col">Value</th></tr>
+          </thead>
+          <tbody class="ds-table__body">
+            <tr><td class="ds-table__cell">Palette</td><td class="ds-table__cell">Resolved token values</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <section id="nested-scope" data-ds-theme="theme.nested" data-ds-mode="light">
+        <p id="nested-probe">Nested package theme scope</p>
+      </section>
+    </main>
+  </body>
+</html>
