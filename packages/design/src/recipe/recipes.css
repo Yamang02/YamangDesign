@@ -142,7 +142,7 @@
   .ds-card[data-variant-emphasis="featured"] {
     background-color: var(--ds-color-bg-surface-brand);
     box-shadow: var(--ds-shadow-md);
-    color: var(--ds-color-text-on-action-primary);
+    color: var(--ds-color-text-primary);
   }
 
   .ds-card__title {

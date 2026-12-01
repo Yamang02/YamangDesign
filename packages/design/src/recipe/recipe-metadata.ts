@@ -113,7 +113,7 @@ export const recipeMetadata = {
     verification: [
       'Contrast pair: foreground --ds-color-text-primary / background --ds-color-bg-surface; 수치 검증은 P05 값 확정 후 P10에서 수행한다.',
       'Contrast pair: foreground --ds-color-text-secondary / background --ds-color-bg-surface; 수치 검증은 P05 값 확정 후 P10에서 수행한다.',
-      'Contrast pair: foreground --ds-color-text-on-action-primary / background --ds-color-bg-surface-brand; 수치 검증은 P05 값 확정 후 P10에서 수행한다.',
+      'Contrast pair: foreground --ds-color-text-primary / background --ds-color-bg-surface-brand; 수치 검증은 P05 값 확정 후 P10에서 수행한다.',
       'Contrast pair: foreground --ds-focus-ring-color / background --ds-color-bg-surface; 수치 검증은 P05 값 확정 후 P10에서 수행한다.',
       'Contrast pair: foreground --ds-focus-ring-color / background --ds-color-bg-surface-brand; 수치 검증은 P05 값 확정 후 P10에서 수행한다.',
       'Keyboard focus uses --ds-focus-ring-* tokens and native :focus-visible.',
