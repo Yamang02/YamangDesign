@@ -20,6 +20,7 @@ export { Atoms, Molecules, Organisms, Components } from './build';
 export { Service, Shell, AdminShell } from './context';
 export { LayoutLanding, LayoutDashboard, LayoutArticle } from './layouts';
 export { Main } from './main';
+export { SpecimenLibrary, VerificationSurface } from '../specimens';
 
 export { MonetWaterLilies } from './art/MonetWaterLilies';
 export { MatisseDanceII } from './art/MatisseDanceII';

@@ -5,10 +5,10 @@
   "packageManager": "pnpm@11.22.0",
   "scripts": {
     "dev": "pnpm --filter @yamang/workbench dev",
-    "lint": "pnpm -r --if-present lint",
+    "lint": "pnpm --filter @yamang/design build && pnpm -r --if-present lint",
     "lint:boundaries": "node scripts/check-library-boundaries.mjs",
-    "test": "pnpm -r --if-present test",
-    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm --filter @yamang/design build && pnpm -r --if-present test",
+    "typecheck": "pnpm --filter @yamang/design build && pnpm -r --if-present typecheck",
     "build": "pnpm --filter @yamang/workbench build",
     "build:library": "pnpm --filter @yamang/design build",
     "preview": "pnpm --filter @yamang/workbench preview"

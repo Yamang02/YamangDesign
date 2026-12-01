@@ -15,4 +15,10 @@ describe('navCategories', () => {
       'layout-article',
     ]);
   });
+
+  it('registers the Slice Library and P08 verification screens', () => {
+    const build = navCategories.find((category) => category.id === 'build');
+    expect(build?.items?.map((item) => item.id)).toContain('specimens');
+    expect(build?.items?.map((item) => item.id)).toContain('verification');
+  });
 });

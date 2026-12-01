@@ -63,6 +63,8 @@ export const navCategories: NavCategory[] = [
       { id: 'atoms', label: 'Atoms', icon: 'atom', iconLibrary: 'nucleo' },
       { id: 'molecules', label: 'Molecules', icon: 'circles-relation', iconLibrary: 'nucleo' },
       { id: 'organisms', label: 'Organisms', icon: 'auto-awesome-mosaic' },
+      { id: 'specimens', label: 'Slice Specimens', icon: 'widgets' },
+      { id: 'verification', label: 'Verification', icon: 'science' },
     ],
   },
   {

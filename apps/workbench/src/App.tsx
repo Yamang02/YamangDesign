@@ -34,6 +34,8 @@ import {
   LayoutLanding,
   LayoutDashboard,
   LayoutArticle,
+  SpecimenLibrary,
+  VerificationSurface,
 } from '@app/pages';
 
 const MonetWaterLilies = lazy(() =>
@@ -87,7 +89,11 @@ export type PageName =
   | 'matisse-dance-ii'
   | 'mondri-composition'
   | 'golconda'
-  | 'starry-night';
+  | 'starry-night'
+  | 'specimens'
+  | 'verification';
+
+export type AppPageName = PageName;
 
 /** P08: design-settings 블롭에서 componentMapping 동기화 후 설정만 반환 */
 function parseDesignSystemBlob(raw: string): StoredSettings | null {
@@ -152,8 +158,8 @@ const defaultPalette = {
   neutral: '#E5E7EB',
 } as const;
 
-function App() {
-  const [page, setPage] = useState<PageName>('main');
+function App({ initialPage = 'main' }: Readonly<{ initialPage?: AppPageName }>) {
+  const [page, setPage] = useState<AppPageName>(initialPage);
   const [designSettingsInitialTab, setDesignSettingsInitialTab] =
     useState<DesignSettingsTabId>('preset');
   const [appliedSettings, setAppliedSettings] = useState<StoredSettings | null>(
@@ -168,7 +174,7 @@ function App() {
   }, []);
 
   const handleSelect = (itemId: string) => {
-    setPage(itemId as PageName);
+    setPage(itemId as AppPageName);
   };
 
   const handleDesignSettingsApply = useCallback((draft: StoredSettings) => {
@@ -239,6 +245,10 @@ function App() {
         return <Golconda />;
       case 'starry-night':
         return <VanGoghStarryNight />;
+      case 'specimens':
+        return <SpecimenLibrary />;
+      case 'verification':
+        return <VerificationSurface />;
       case 'dashboard':
       case 'card-grid':
         return <PlaceholderPage title={page === 'dashboard' ? 'Dashboard' : 'Card Grid'} />;
@@ -272,6 +282,7 @@ function App() {
             data-showcase="service"
             style={{
               flex: 1,
+              minWidth: 0,
               backgroundColor: 'var(--ds-color-bg-base)',
               transition: 'background-color 300ms ease-in-out',
             }}

@@ -1,0 +1,53 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-spacing-6);
+  max-inline-size: var(--app-max-width);
+  margin-inline: auto;
+  padding: var(--ds-spacing-6);
+  color: var(--ds-color-text-primary);
+  min-inline-size: 0;
+}
+
+.header {
+  display: grid;
+  gap: var(--ds-spacing-3);
+}
+
+.header h1,
+.header p {
+  margin: 0;
+}
+
+.header > p:last-child {
+  color: var(--ds-color-text-secondary);
+}
+
+.eyebrow {
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-text-caption-size);
+}
+
+.packageEvidence,
+.p08Section {
+  min-inline-size: 0;
+}
+
+.packageEvidence {
+  display: grid;
+  gap: var(--ds-spacing-3);
+}
+
+.packageEvidence h2 {
+  margin: 0;
+}
+
+.tokenScroller {
+  max-inline-size: 100%;
+  max-block-size: 32rem;
+  overflow: auto;
+}
+
+.p08Section {
+  border-block-start: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border-default);
+}
