@@ -86,6 +86,8 @@ P11 이후 P12와 P17을 병행할 수 있다. Library 및 Contexts/Research의 
 ## 후속
 | 항목 | 종류 | 처분 |
 | --- | --- | --- |
+| 기본 Theme 대비 미달 6쌍: action-primary-default/bg-surface 4.496:1(Button·Link 글자, 기준 4.5), text-muted/bg-subtle 3.46:1과 text-muted/bg-surface 3.94:1(disabled·placeholder), border-default/bg-surface 1.48:1(Input 경계, 기준 3:1) | Stable 승격 차단 | Token 값 조정 또는 disabled 예외 정책을 Stable 결정 시 확정 |
+| root lint/test/typecheck가 각각 Library를 먼저 빌드한다 | 정리 | P27에서 build 순서와 CI를 함께 정리 |
 | 사용자 전역 Skill yamang-art, yamang-art-page-workflow(~/.claude/skills)가 이동 전 src 경로를 참조한다 | 핸드오프 | master 병합 시점에 apps/workbench 경로로 갱신. 병합 전 갱신하면 master 작업이 깨진다 |
 
 ## 상태
@@ -98,7 +100,7 @@ P11 이후 P12와 P17을 병행할 수 있다. Library 및 Contexts/Research의 
 - [x] P07 완료
 - [x] P08 완료
 - [x] P09 완료
-- [ ] P10 완료
+- [x] P10 완료
 - [ ] P11 완료
 - [ ] P12 완료
 - [ ] P13 완료
