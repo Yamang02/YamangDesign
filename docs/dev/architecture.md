@@ -72,3 +72,7 @@ Theme Resolution에 필요한 Pattern/Composition의 Component Token 정의 등�
 ## 9. Theme Preset 적용의 실행 경계 (합의, 2026-12-02)
 
 Preset 적용 정책은 Product Behavior/Constraints §2를 정본으로 한다. Theme은 대상 구성의 교체 및 최종 해석에 필요한 순수 규칙을 제공하고 Authoring은 사용자 문서에 변경을 반영한다. 전체 구성 교체와 부분 구성 교체를 구분하며 명시적 Override를 Preset 구성과 구분하여 보존한다. 별도의 Preset Entity 상속 구조나 범용 deep merge를 전제하지 않는다. 문서 변경의 공개 Application 계약, 실제 자료구조, 복수 부분 Preset의 합성 및 오류 처리 방식은 후속 설계에서 결정한다.
+
+## 10. Draft 편집과 Resolution 유효성 경계 (합의, 2026-12-02)
+
+[Product Behavior](../product/behavior.md) §2.1 및 [Product Constraints](../product/constraints.md) §2.1을 따른다. Authoring의 편집 허용 조건과 Theme Resolver의 유효한 결과 산출 조건을 구분한다. 참조가 일시적으로 무효한 편집 Draft를 표현할 수 있어야 한다. Theme Resolver는 기술적 오류를 진단하고 유효한 Resolved Theme을 반환하지 않는다. Evaluation은 해당 오류를 Preview에 전달하며 Distribution 및 디자인 산출물 Export는 유효하지 않은 해석 결과를 성공 산출물로 사용하지 않는다. 편집 상태와 해석 결과를 동일 정본으로 취급하지 않는다. 실제 Draft 타입, 오류 결과 계약, 저장 정책 및 이전 Preview 유지 방식은 후속 설계에서 결정한다.

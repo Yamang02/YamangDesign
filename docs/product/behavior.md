@@ -29,7 +29,24 @@ Palette와 Scale의 구성은 기존 합의를 유지한다. Palette는 기존 5
 
 예를 들어 Brutalism Style Preset이 Shape 및 Stroke만 정의한다면 Palette와 Typography는 유지한다. Palette Preset은 대상 Palette의 구성만 교체한다. Preset 적용 시 기존 Override가 최종 표현값에 계속 영향을 줄 수 있다.
 
-Theme Resolution의 우선순위는 Foundation Defaults → Preset → Theme → Mode → Override를 유지한다. Preset 적용에 의한 사용자 Theme Document 변경과 순수 Resolution을 구분한다. 구체적 부분 병합 단위, 복수 Preset 간 충돌, 유지된 Override의 참조가 무효해진 경우의 편집 응답은 후속 안건으로 남긴다. 기존 Reset Section 및 Reset Theme 계약과 Override 제거의 상세 관계는 별도 정리한다.
+Theme Resolution의 우선순위는 Foundation Defaults → Preset → Theme → Mode → Override를 유지한다. Preset 적용에 의한 사용자 Theme Document 변경과 순수 Resolution을 구분한다. 구체적 부분 병합 단위, 복수 Preset 간 충돌, 유지된 Override의 참조가 무효해진 경우의 편집 응답은 §2.1을 따른다. 기존 Reset Section 및 Reset Theme 계약과 Override 제거의 상세 관계는 별도 정리한다.
+
+### 2.1. 참조 충돌 및 불완전 Draft (합의, 2026-12-02)
+
+Palette 또는 Preset 변경으로 Semantic Mapping이나 Override의 기존 참조가 무효해진 경우 다음과 같이 처리한다.
+
+| 단계 | 제품의 응답 |
+| --- | --- |
+| Draft 편집 | 변경을 허용하고 유효하지 않은 참조를 사용자에게 표시한다. |
+| Resolution | 기술적 오류가 있으면 해석에 실패하며 유효한 Resolved Theme을 산출하지 않는다. |
+| Preview | 현재 해석 오류를 표시한다. 유효한 현재 표현으로 오인하게 하지 않는다. |
+| 디자인 산출물 Export | 유효한 디자인 산출물의 생성을 차단한다. |
+
+사용자의 기존 Mapping 및 Override를 자동 삭제하거나 유사한 자원으로 임의 교체하지 않는다. 사용자가 명시적으로 참조를 수정하거나 Reset하여 복구할 수 있다.
+
+기존 [Library Distribution](../plans/2026-11-29-library-distribution-design.md) §3.3의 Error / Warning / Recommendation 구분을 유지한다. 불완전한 Draft의 편집 허용은 유효한 해석 결과를 보장한다는 의미가 아니다. 접근성 위험 경고와 기술적 오류를 구분한다.
+
+불완전한 Draft의 로컬 저장 및 복원 가능 여부, 편집용 문서 JSON Import/Export와 디자인 산출물 Export의 상세 구분은 Authoring 분석에서 결정한다. 오류 상태에서 이전 유효 Preview를 유지할지 여부는 Evaluation 분석에서 결정한다.
 
 ## 3. 후속 분석
 
