@@ -218,11 +218,11 @@ IA 정책대로 Theme 문서와 Composition 문서는 독립 저장 단위다. �
 | --- | --- | --- |
 | 로컬 backend | IndexedDB를 async StorageAdapter 뒤에 둔다 | localStorage JSON documents |
 | Theme/Composition | 각각 kind=theme / kind=composition인 versioned JSON document | 하나의 Workspace document 안에 embedded theme |
-| autosave | document draft 변경을 500ms debounce 후 로컬 저장, dirty/saved 상태 노출 | 명시적 Save만 제공 |
+| autosave (후속 합의) | document 변경을 500ms debounce 후 로컬 저장, dirty/saved/error 상태 노출. 명시적 Save는 즉시 저장 실행 | 명시적 Save만 제공 (미채택) |
 | Export/Import | UTF-8 JSON .yamang-theme.json / .yamang-composition.json snapshot; validate 후 import | JSON을 ZIP으로 묶어 여러 참조/asset을 포함 |
 | local 저장과 Export | 독립 기능; Save가 Export file을 만들지 않고 Export가 local save를 대신하지 않음 | 한 동작으로 local과 download를 함께 수행 |
 
-문서 common header는 id, kind, schemaVersion, createdAt, updatedAt, title을 갖는다. ThemeDocument는 P05 Theme Definition과 Theme Studio draft만 저장한다. CompositionDocument는 root Container와 child blocks, 선택적 A/B comparison settings를 저장하되 Theme Definition을 embed하지 않고 themeDocumentId reference만 갖는다. Export는 현재 선택한 document 하나의 JSON을 내려받으며 local adapter 쓰기를 생략하지 않는다.
+문서 common header는 id, kind, schemaVersion, createdAt, updatedAt, title을 갖는다. ThemeDocument는 P05 Theme Definition과 Theme Studio draft만 저장한다. CompositionDocument는 root Container와 child blocks, 선택적 A/B comparison settings를 저장하되 Theme Definition을 embed하지 않고 themeDocumentId reference만 갖는다. Document Export는 현재 선택한 document 하나의 JSON을 내려받는다. 로컬 저장과 독립적으로 실행하며 저장을 선행 조건으로 요구하지 않는다. 후속 합의는 [Product Behavior §5.1](../product/behavior.md)을 따른다.
 
 schemaVersion은 파일/브라우저 저장 구조의 정수 version이다. contractVersion은 계약 의미 변경이 생길 때 optional string으로 추가하는 권장안이다. 구형 문서는 read 전에 순차 DocumentMigration을 실행해 현재 version으로 normalize한다. unknown future schema는 덮어쓰지 말고 읽기 전용/복구 오류로 알린다. import는 parse → shape/schema validate → reference check → ID conflict 선택(copy as new / replace) → explicit write 순으로 처리한다. import 직후 Shell/Preview Scope에 자동 적용하지 않는다.
 
@@ -278,7 +278,7 @@ Edit에는 Canvas 선택 outline, insertion affordance, Explorer Tree와 Control
 
 - Editor draft는 현재 Theme 문서의 편집 상태다. Preview Apply는 선택한 Scope(현재 preview / A 또는 B / 둘 다)에만 적용하고 Shell·Library의 다른 scope에는 전파하지 않는다.
 - 저장은 현재 Theme 문서만 쓴다. Apply는 저장과 다르고 Export는 파일 다운로드다. 각각 dirty/save status를 구분한다.
-- Reset Section은 영역 draft를 base preset 값으로 되돌린다. Reset Theme은 마지막 저장 snapshot으로 복구하고 dirty draft가 있으면 명확히 안내한다.
+- Reset Section은 영역을 기본 구성으로 초기화한다. Reset Theme은 전체 Theme을 기본 구성으로 초기화한다. 마지막 저장 snapshot 복구 정책은 [Product Behavior §5.1](../product/behavior.md)의 후속 합의로 대체되었다. 변경 취소 및 복원은 Undo/Redo 정책을 따른다.
 - Theme Studio Preview는 actual page-like surface를 고정 중심 영역에 보여준다. specimen cards를 기본 전체 화면으로 대신하지 않는다. Preview viewport width는 Shell과 독립으로 조절한다.
 - Theme definition은 Composition document와 별도다. Playground에서 Theme을 고를 때 ID를 참조한다. 존재하지 않는 Theme ID는 fallback theme으로 조용히 치환하지 말고 unresolved reference 상태를 보여준다.
 

@@ -29,7 +29,7 @@ Palette와 Scale의 구성은 기존 합의를 유지한다. Palette는 기존 5
 
 예를 들어 Brutalism Style Preset이 Shape 및 Stroke만 정의한다면 Palette와 Typography는 유지한다. Palette Preset은 대상 Palette의 구성만 교체한다. Preset 적용 시 기존 Override가 최종 표현값에 계속 영향을 줄 수 있다.
 
-Theme Resolution의 우선순위는 Foundation Defaults → Preset → Theme → Mode → Override를 유지한다. Preset 적용에 의한 사용자 Theme Document 변경과 순수 Resolution을 구분한다. 구체적 부분 병합 단위는 후속 설계 대상이다. 참조 무효화 시 편집 응답은 §2.1, 권장 구성과 명시적 선택의 충돌은 §2.2를 따른다. 기존 Reset Section 및 Reset Theme 계약과 Override 제거의 상세 관계는 별도 정리한다.
+Theme Resolution의 우선순위는 Foundation Defaults → Preset → Theme → Mode → Override를 유지한다. Preset 적용에 의한 사용자 Theme Document 변경과 순수 Resolution을 구분한다. 구체적 부분 병합 단위는 후속 설계 대상이다. 참조 무효화 시 편집 응답은 §2.1, 권장 구성과 명시적 선택의 충돌은 §2.2를 따른다. Reset Section 및 Reset Theme의 상위 동작은 §5.1을 따른다. Override 초기화의 구체적인 범위는 후속 설계에서 결정한다.
 
 ### 2.1. 참조 충돌 및 불완전 Draft (합의, 2026-12-02)
 
@@ -136,7 +136,25 @@ Document는 사용자 작업을 보존하고 다시 편집하기 위한 원본�
 
 허용은 해당 기능이 지원되는 경우의 유효성 정책이며 모든 문서 종류의 디자인 산출물 Export 지원을 의미하지 않는다. 표현 참조 오류를 포함하는 작업 문서도 보존할 수 있어야 한다. 유효한 디자인 산출물로 표시하지 않는다. 접근성 필수 검증과 기술적 해석 성공을 구분하는 기존 정책을 유지한다.
 
-구조적으로 손상된 외부 문서의 Import 및 복구는 별도 분석한다. 로컬 저장, 작업 문서 Export 및 디자인 산출물 Export는 의미상 독립적이며 기존 Surface Contract의 Export 시 로컬 쓰기 관련 모호한 문구는 후속 저장 동작 분석에서 정리한다.
+구조적으로 손상된 외부 문서의 Import 및 복구는 별도 분석한다. 로컬 저장, 작업 문서 Export 및 디자인 산출물 Export는 독립적이다. 구체적 저장 동작은 §5.1을 따른다.
+
+### 5.1. Autosave, Save, Reset (합의, 2026-12-02)
+
+ThemeDocument와 CompositionDocument는 현재 작업 원본을 자동 저장하는 Autosave 정책을 채택한다. 별도의 명시적 저장본 및 Draft 이중 저장 모델을 도입하지 않는다.
+
+| 행동 | 제품의 응답 |
+| --- | --- |
+| Autosave | 현재 작업 문서의 변경을 기존 500ms debounce 정책에 따라 로컬 저장한다. |
+| Save | 현재 문서에 대한 대기 중인 저장을 즉시 실행한다. 저장 실패 후에도 명시적으로 다시 저장할 수 있다. |
+| Undo / Redo | 문서 편집 변경을 취소하거나 복원한다. |
+| Reset Section | 선택한 Theme 영역을 기본 구성으로 초기화한다. |
+| Reset Theme | 전체 Theme을 기본 구성으로 초기화한다. |
+
+Reset은 마지막 저장 시점으로 돌아가는 행동이 아니다. Reset Section의 기본 구성은 기존 base preset 기준을 계승한다. Reset Theme의 기본 구성 및 각 Reset에서 제거되는 Override의 정확한 범위는 후속 상세 계약에서 결정한다. Reset은 문서 편집 변경으로 처리하며 Undo/Redo 및 Autosave 정책을 따른다.
+
+Save와 Autosave는 동일한 문서 저장 계약을 사용한다. 현재 문서의 저장 대기 및 저장 실패 상태를 명시적으로 표시한다. 저장 실패 시 작업 내용을 임의로 폐기하거나 정상 저장으로 표시하지 않는다. 작업 문서 Export와 디자인 산출물 Export는 로컬 저장 성공을 대신하지 않으며 로컬 저장을 선행 조건으로 요구하지 않는다. Preview Apply도 저장과 독립적인 행동으로 유지한다.
+
+기존 [Workbench Surface Contract](../plans/2026-12-02-workbench-surface-contract-design.md) §§7.1, 9.2의 저장 정책을 계승하며 Reset Theme의 마지막 저장 snapshot 복구 정책은 본 절로 대체한다.
 
 ## 6. 후속 분석
 

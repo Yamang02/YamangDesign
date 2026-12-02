@@ -92,6 +92,16 @@
 - 기술적으로 유효하지 않은 해석 결과를 정상적인 디자인 산출물로 Export하지 않는다.
 - 위 정책은 기존 Export 기능의 유효성 기준이며 새로운 출력 형식 또는 기능 범위를 확정하지 않는다.
 
+### 5.1. Autosave, Save, Reset (합의, 2026-12-02)
+
+- Autosave와 Save는 동일한 현재 작업 문서의 영속화를 수행한다. 별도의 수동 저장본 및 Draft 이중 영속화 모델을 도입하지 않는다.
+- Save는 Autosave 대기 시간을 기다리지 않고 현재 문서의 저장을 실행한다.
+- 로컬 저장 실패를 정상 저장으로 표시하거나 작업 변경을 조용히 폐기하지 않는다.
+- Reset Section 및 Reset Theme은 지정 범위의 기본 구성 초기화이며 마지막 저장 snapshot 복구가 아니다.
+- Reset은 문서 변경으로 처리한다. 취소 및 복원은 Undo/Redo 정책을 따른다.
+- Preset 적용에 따른 Override 보존 정책은 유지한다. Reset별 구체적인 Override 초기화 범위는 별도 확정한다.
+- 저장, Preview Apply, Document Export 및 Design Export의 실행 의미를 결합하지 않는다. Export를 위해 로컬 저장을 강제하지 않는다.
+
 ## 6. 후속 분석
 
 Authoring의 나머지 동작, Evaluation, Governance의 제약을 순차적으로 이관한다. 기존 승인 제약은 별도 변경 합의 전까지 유효하다.

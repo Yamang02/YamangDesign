@@ -125,3 +125,9 @@ Preset 선택과 직접 조합을 위한 별도 등록 절차, 모든 조합의 
 ## 17. 작업 문서 보존과 디자인 산출물 검증 경계 (합의, 2026-12-02)
 
 [Product Behavior](../product/behavior.md) §5 및 [Product Constraints](../product/constraints.md) §5를 따른다. Persistence와 작업 문서 Portability의 허용 조건은 문서 구조적 유효성을 기준으로 한다. Theme Resolution의 성공을 작업 문서 저장의 필수 조건으로 삼지 않는다. 디자인 산출물 Export는 해당 소비 계약의 유효한 해석 결과를 요구한다. 편집용 JSON과 해석된 소비용 JSON을 동일 계약으로 간주하지 않는다. 구체적인 schema, 출력 지원 범위, Import 검증, 손상 문서 복구, 저장/Export 실행 순서 및 오류 계약은 후속 설계에서 결정한다.
+
+## 18. Autosave 및 Reset의 실행 경계 (합의, 2026-12-02)
+
+[Product Behavior](../product/behavior.md) §5.1 및 [Product Constraints](../product/constraints.md) §5.1을 따른다. Authoring은 현재 작업 문서의 변경을 소유하고 Persistence는 해당 문서의 로컬 저장을 수행한다. Autosave와 명시적 Save는 동일한 저장 계약을 사용하며 Save는 debounce 대기 없이 저장을 요청한다. 기존 500ms debounce를 유지한다. 별도 수동 저장본, 영속 Draft 이중화 및 Version History를 선제 도입하지 않는다.
+
+저장 실행과 상태 갱신은 명시적인 변경 및 Runtime 경계에서 관리한다. 렌더링 생명주기에 결합하지 않는다. 비동기 저장 완료가 더 최신 편집 내용을 덮어쓰거나 최신 상태를 저장 완료로 오인하게 해서는 안 된다. Reset은 Authoring의 문서 변경 계약과 History 및 Autosave 정책을 따른다. Preview Apply 및 두 Export 계약은 로컬 저장과 독립적으로 실행한다. 저장 순서, 실패 복구, 문서 전환 시 대기 중인 저장 처리, 구체적인 Reset 기본 구성 및 Override 범위는 후속 상세 설계에서 결정한다.
