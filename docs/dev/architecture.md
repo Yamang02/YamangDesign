@@ -115,3 +115,9 @@ Preset 선택과 직접 조합을 위한 별도 등록 절차, 모든 조합의 
 [Product Behavior](../product/behavior.md) §3.1 및 [Product Constraints](../product/constraints.md) §3.1을 따른다. Pattern은 공통 State Policy와 Default Priority 및 Recipe별 충돌 재정의를 제공하는 Hybrid 방식을 채택한다. 우선순위는 동일 Anatomy의 동일 표현 속성에 대한 충돌 해석에 한정한다. 필수 표현 보존 및 접근성/기술 제약은 우선순위와 별도로 적용한다. Library는 실제 UI 상태를 소유하거나 변경하지 않는다.
 
 기존 상태 어휘의 의미를 유지한다. 구체적인 기본 순위, 수치형 priority 도입 여부, 동순위 및 복합 조건 처리, 표현 계약의 물리 구조, CSS Cascade와의 연결 및 Specimen 검증 방식은 후속 기술 설계에서 결정한다. 범용 점수 엔진이나 상태 관리 Framework를 선제 도입하지 않는다.
+
+## 16. Composition 구조적 검증과 Mutation 경계 (합의, 2026-12-02)
+
+[Product Behavior](../product/behavior.md) §4 및 [Product Constraints](../product/constraints.md) §4를 따른다. Composition은 계층, Root 및 배치 관계에 관한 구조적 유효성 규칙을 제공한다. Pattern의 Slot 허용 관계는 공개 표현 계약을 통해 활용하며 정의 소유권을 중복하지 않는다. Authoring의 공개 Application 변경 계약은 변경 결과가 구조적 무결성을 충족하는 경우에만 문서에 반영한다. 예상 가능한 구조 위반은 §12의 Result 정책을 따른다.
+
+구조적 검증을 Presentation의 메뉴 또는 Drag-and-Drop 제약만으로 대체하지 않는다. 표현상의 적합성은 Evaluation의 검증 책임과 구분한다. 구체적인 Block 모델, 명령별 원자성, Import 검증 및 복구 계약은 후속 설계에서 결정한다.

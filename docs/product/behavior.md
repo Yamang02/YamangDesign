@@ -106,6 +106,22 @@ Anatomy는 Recipe별 필요한 의미적 표현 영역을 정의한다. Visual S
 
 Library는 상태에 따른 표현 규칙을 제공하며 실제 UI 상태 및 Mechanism Binding은 소비 제품이 관리한다. Workbench는 해당 표현 계약을 Specimen에서 검증한다. 기존 [Pattern Systemization](../plans/2026-11-29-pattern-systemization-design.md) §3의 의미와 Mechanism 독립성을 유지하며 충돌 정책은 본 절의 Hybrid 방식으로 구체화한다.
 
-## 4. 후속 분석
+## 4. Composition — 구조적 무결성 및 표현 자유도 (합의, 2026-12-02)
 
-Composition → Authoring → Evaluation → Governance. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.
+Playground의 Composition은 구조적 무결성을 유지하며 표현상의 불완전성을 허용한다.
+
+| 행동 또는 조건 | 제품의 응답 |
+| --- | --- |
+| Root Container 삭제 | 변경을 거부한다. |
+| 자신의 하위 Block으로 이동하여 순환 관계 발생 | 변경을 거부한다. |
+| 허용되지 않은 Slot으로 Block 배치 | 변경을 거부한다. |
+| Container Layout 변경 | 기존 Block과 하위 구조를 유지하고 Layout 설정을 변경한다. |
+| 비권장 배치, 간격 및 미적 불균형 | 편집을 허용하고 필요한 경우 Evaluation 진단을 제공한다. |
+
+구조적으로 무효한 변경은 반영하지 않으며 실패 사유를 제공한다. 표현상의 문제는 구조적 무결성 위반과 구분하고 Evaluation에서 검증한다. 필수 접근성 및 기술적 표현 제약은 유지하며 미적 선호만으로 편집을 차단하지 않는다.
+
+기존 [Workbench Surface Contract](../plans/2026-12-02-workbench-surface-contract-design.md) §8.1의 Root ContainerBlock, 중첩 Container, UiPatternBlock의 허용 Slot 및 ContentBlock 계약을 계승한다. 세부 편집 명령, 선택 및 History 정책은 Authoring 분석에서 정리한다.
+
+## 5. 후속 분석
+
+Authoring → Evaluation → Governance. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.
