@@ -46,7 +46,7 @@ Palette 또는 Preset 변경으로 Semantic Mapping이나 Override의 기존 참
 
 기존 [Library Distribution](../plans/2026-11-29-library-distribution-design.md) §3.3의 Error / Warning / Recommendation 구분을 유지한다. 불완전한 Draft의 편집 허용은 유효한 해석 결과를 보장한다는 의미가 아니다. 접근성 위험 경고와 기술적 오류를 구분한다.
 
-불완전한 Draft의 로컬 저장 및 편집용 문서 Export 허용 정책은 §5를 따른다. Import 및 복구의 세부 계약은 후속 분석 대상이다. 오류 상태에서 이전 유효 Preview를 유지할지 여부는 Evaluation 분석에서 결정한다.
+불완전한 Draft의 로컬 저장 및 편집용 문서 Export 허용 정책은 §5를 따른다. Import 허용 및 복구 범위는 §5.3을 따른다. 오류 상태에서 이전 유효 Preview를 유지할지 여부는 Evaluation 분석에서 결정한다.
 
 ### 2.2. 복수 Preset의 구성 충돌 (합의, 2026-12-02)
 
@@ -136,7 +136,7 @@ Document는 사용자 작업을 보존하고 다시 편집하기 위한 원본�
 
 허용은 해당 기능이 지원되는 경우의 유효성 정책이며 모든 문서 종류의 디자인 산출물 Export 지원을 의미하지 않는다. 표현 참조 오류를 포함하는 작업 문서도 보존할 수 있어야 한다. 유효한 디자인 산출물로 표시하지 않는다. 접근성 필수 검증과 기술적 해석 성공을 구분하는 기존 정책을 유지한다.
 
-구조적으로 손상된 외부 문서의 Import 및 복구는 별도 분석한다. 로컬 저장, 작업 문서 Export 및 디자인 산출물 Export는 독립적이다. 구체적 저장 동작은 §5.1을 따른다.
+구조적으로 손상된 외부 문서의 Import 및 복구 범위는 §5.3을 따른다. 로컬 저장, 작업 문서 Export 및 디자인 산출물 Export는 독립적이다. 구체적 저장 동작은 §5.1을 따른다.
 
 ### 5.1. Autosave, Save, Reset (합의, 2026-12-02)
 
@@ -176,6 +176,21 @@ History는 현재 열린 ThemeDocument 또는 CompositionDocument의 편집 행�
 Undo/Redo로 반영된 문서 변경도 기존 Autosave 정책을 따른다. 기록 단위는 실제 영속화 호출 횟수와 구분한다. 구조적 무결성과 실패 처리 정책을 유지한다.
 
 기존 [Workbench Surface Contract](../plans/2026-12-02-workbench-surface-contract-design.md) §7.2를 계승한다. 입력 병합의 구체적 시간 및 종료 조건, 키보드 계약, 실제 History 자료구조는 후속 설계에서 결정한다.
+
+### 5.3. Document Import (합의, 2026-12-03)
+
+| Import 대상 | 제품의 응답 |
+| --- | --- |
+| 구조 및 표현 참조 유효 | Import 허용 |
+| 구조 유효, 표현 참조 오류 | Import 허용 및 오류 표시 |
+| 구조적 무결성 위반 또는 파싱 불가 | Import 거부 및 사유 표시 |
+| 지원하는 이전 Schema Version | Migration 후 현재 Schema 및 구조 검증 |
+| 지원하지 않는 미래 Schema Version | Import 거부 및 버전 오류 표시 |
+| 기존 문서와 ID 중복 | 새 문서로 생성 또는 기존 문서 교체를 사용자에게 선택하게 한다. |
+
+Import는 검증 및 필요한 Migration을 거친 작업 문서를 명시적인 문서 변경으로 저장한다. 표현 참조 누락을 임의로 제거하거나 대체하지 않는다. 승인된 Schema Migration과 사용자가 선택한 신규 ID 부여는 해당 목적에 한정한다. 기존 문서의 교체는 명시적 선택이 있을 때만 수행한다. Import 실패 또는 취소 시 기존 문서와 원본 파일을 보존한다. Import 직후 Shell 또는 Preview Scope에 자동 적용하지 않는다.
+
+별도의 손상 문서 복구 기능은 초기 범위에서 제외한다. 지원 Migration 목록, ID 충돌 및 참조 갱신의 상세 계약, 활성 문서 교체 시 History 및 대기 저장 처리 방식은 후속 기술 설계에서 결정한다.
 
 ## 6. 후속 분석
 

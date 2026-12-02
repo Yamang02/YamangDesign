@@ -137,3 +137,9 @@ Preset 선택과 직접 조합을 위한 별도 등록 절차, 모든 조합의 
 [Product Behavior](../product/behavior.md) §5.2 및 [Product Constraints](../product/constraints.md) §5.2를 따른다. History는 Authoring의 확정된 의미 있는 편집 변경을 대상으로 하는 Runtime Capability다. 공개 Application 변경 계약에서 편집 Transaction의 경계를 명시하고 History 기록 및 Undo/Redo를 렌더링 생명주기에 결합하지 않는다. 사용자 행동의 기록 단위와 Persistence 실행 단위를 구분한다. 복수 Block 변경의 원자성을 유지하며 실패한 구조 변경을 정상 History 항목으로 기록하지 않는다.
 
 현재 열린 문서별 in-memory History를 최대 100 Transaction으로 제한하고 문서 전환/종료/새로고침 시 초기화한다. History 영속화 및 multi-document Undo는 범위에서 제외한다. 변경 전후 값의 typed operation 방식은 기존 Surface Contract의 권장안으로 유지하되 실제 자료구조, 병합 조건, Undo/Redo 실행 계약 및 저장 연계 검증은 후속 기술 설계에서 결정한다.
+
+## 20. Document Import 검증 및 변경 경계 (합의, 2026-12-03)
+
+[Product Behavior](../product/behavior.md) §5.3 및 [Product Constraints](../product/constraints.md) §5.3을 따른다. Portability는 외부 작업 파일의 파싱 및 Schema/Migration 처리를 지원한다. 구조적 유효성은 해당 Domain 규칙으로 검증하며 표현 참조 오류는 별도 진단으로 유지한다. Authoring의 공개 Application 변경 계약을 통해 검증된 문서 생성 또는 명시적으로 승인된 교체를 Persistence에 반영한다. 실패 및 취소 시 기존 문서를 변경하지 않는다. 예측 가능한 오류는 §12의 Result 정책을 따른다.
+
+지원 Version 및 Migration 구현, 신규 ID/참조 처리, 활성 문서 교체와 History 및 저장 대기 작업의 정합성, 저장 실패 시 원자성의 세부 계약은 후속 기술 설계 대상이다. 손상 문서 복구 시스템을 초기 범위에 추가하지 않는다.

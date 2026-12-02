@@ -224,7 +224,7 @@ IA 정책대로 Theme 문서와 Composition 문서는 독립 저장 단위다. �
 
 문서 common header는 id, kind, schemaVersion, createdAt, updatedAt, title을 갖는다. ThemeDocument는 P05 Theme Definition과 Theme Studio draft만 저장한다. CompositionDocument는 root Container와 child blocks, 선택적 A/B comparison settings를 저장하되 Theme Definition을 embed하지 않고 themeDocumentId reference만 갖는다. Document Export는 현재 선택한 document 하나의 JSON을 내려받는다. 로컬 저장과 독립적으로 실행하며 저장을 선행 조건으로 요구하지 않는다. 후속 합의는 [Product Behavior §5.1](../product/behavior.md)을 따른다.
 
-schemaVersion은 파일/브라우저 저장 구조의 정수 version이다. contractVersion은 계약 의미 변경이 생길 때 optional string으로 추가하는 권장안이다. 구형 문서는 read 전에 순차 DocumentMigration을 실행해 현재 version으로 normalize한다. unknown future schema는 덮어쓰지 말고 읽기 전용/복구 오류로 알린다. import는 parse → shape/schema validate → reference check → ID conflict 선택(copy as new / replace) → explicit write 순으로 처리한다. import 직후 Shell/Preview Scope에 자동 적용하지 않는다.
+schemaVersion은 파일/브라우저 저장 구조의 정수 version이다. contractVersion은 계약 의미 변경이 생길 때 optional string으로 추가하는 권장안이다. 구형 문서는 read 전에 순차 DocumentMigration을 실행해 현재 version으로 normalize한다. 지원하지 않는 미래 schema는 Import를 거부하고 오류를 알린다. Import는 parse → version 확인 및 필요한 Migration → 현재 schema/구조 검증 → 표현 참조 진단 → ID conflict 선택(copy as new / replace) → explicit write 순으로 처리한다. 표현 참조 오류만으로 Import를 거부하지 않는다. 별도의 손상 문서 복구 기능은 초기 범위에서 제외한다. Import 직후 Shell/Preview Scope에 자동 적용하지 않는다. 후속 합의 정본은 [Product Behavior §5.3](../product/behavior.md) 및 [Product Constraints §5.3](../product/constraints.md)를 따른다.
 
 IndexedDB 권장 근거는 Composition graph, 여러 문서, 브라우저 quota 및 asynchronous adapter 확장이다. 문서 크기와 오프라인 요구가 작으면 localStorage가 운영 단순성이 높다. 저장이 불가능할 때 memory-only 동작으로 조용히 떨어지지 말고 dirty state와 save error를 노출한다. 서버 저장/계정 동기화는 없다.
 
