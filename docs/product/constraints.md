@@ -1,0 +1,21 @@
+# Product Constraints
+
+- 상태: Domain별 제약 분석 및 순차 합의 진행 중 (2026-12-02).
+- 의미와 소유권: [Product Domain](./domain.md).
+- 행동과 응답: [Product Behavior](./behavior.md).
+
+## 1. Foundation (합의, 2026-12-02)
+
+- Foundation의 생성 기능은 자원 데이터를 산출하며 Library 원본, 사용자 문서, Preview 적용 상태를 직접 변경하지 않는다.
+- Library에서의 탐색 및 표현 조건 조작은 원본 자산을 수정하지 않는다.
+- 생성된 자원을 사용자 Theme에 반영하는 변경은 Authoring의 책임이다.
+- 현재 범위에 별도의 사용자 Foundation Document, Palette 관리 시스템을 추가하지 않는다.
+- 기본 Palette의 명칭과 개수, 기본 Scale의 단계 명칭과 개수를 모든 사용자 구성에 강제하지 않는다.
+- Palette, System Color Palette, Semantic Mapping의 독립성을 유지한다. 브랜드 Palette에서 System Color를 파생하도록 강제하지 않는다.
+- 구체적인 생성 색공간, 알고리즘, gamut 처리, 값 및 세부 Token Inventory는 기존 합의대로 후속 설계 및 비교 검증 대상이다. 필수 접근성 및 기술적 제약을 유지한다.
+
+세부 근거: [Token Inventory & Foundation Taxonomy](../plans/2026-11-30-token-inventory-design.md), [Shared Language](../plans/2026-11-29-shared-language-design.md).
+
+## 2. 후속 분석
+
+Theme, Pattern, Composition, Authoring, Evaluation, Governance의 제약을 순차적으로 이관한다. 기존 승인 제약은 별도 변경 합의 전까지 유효하다.

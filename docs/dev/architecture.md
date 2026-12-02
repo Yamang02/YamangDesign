@@ -64,3 +64,7 @@ Theme, Pattern, Composition의 수평 관계는 필요한 공개 디자인 계�
 Theme Resolution에 필요한 Pattern/Composition의 Component Token 정의 등은 상위 조합 지점에서 각 소유자의 공개 계약을 통해 수집하고 명시적으로 입력한다. Theme은 입력된 정의의 최종 값을 해석하며 정의를 중복 소유하지 않는다. Library 내부 조합은 Workbench Runtime이나 브라우저에 의존하지 않는다. Pattern 또는 Composition이 Semantic Token을 사용하는 것은 Theme 구현의 직접 import를 요구하지 않는다.
 
 순환 구현 의존을 허용하지 않는다. 공개 계약의 물리 위치, 공용 타입의 최소 범위, 조합 지점의 실제 API 및 import graph 검사 방식은 후속 설계에서 결정한다. 이 관계를 구현하기 위한 범용 Domain Framework, Bus, DI Container 또는 모든 Domain에 일괄 적용하는 Port/Adapter를 도입하지 않는다.
+
+## 8. Foundation 생성의 실행 경계 (합의, 2026-12-02)
+
+[Product Behavior §1](../product/behavior.md) 및 [Product Constraints §1](../product/constraints.md)을 따른다. Foundation 생성 규칙은 상태 변경을 수반하지 않는 순수한 계산으로 제공한다. 입력과 출력은 React, DOM, 저장소, 사용자 문서 및 Preview 상태에 의존하지 않는다. Library 탐색의 일시적 조건 변경과 사용자 Theme Document의 변경을 구분하며 후자는 Authoring의 공개 Application 변경 계약을 사용한다. 순수 생성 기능을 독립적인 Mutation Use Case로 승격하지 않는다. 구체적인 함수 계약, 색상 생성 알고리즘 및 검증 구현은 후속 설계에서 결정한다.
