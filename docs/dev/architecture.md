@@ -109,3 +109,9 @@ React Error Boundary의 적용 범위는 렌더링 계열 오류이며 이벤트
 [Product Behavior](../product/behavior.md) §3 및 [Product Constraints](../product/constraints.md) §3을 따른다. Pattern은 Recipe별 Variant Axis, 권장 Preset 및 필요한 기술적/접근성 제약을 소유한다. 유효성 판단은 해당 표현 계약의 규칙에 따르며 예상 가능한 무효 조합은 §12의 Result 정책으로 표현한다. 권장값과 필수 제약의 의미를 구분한다. 실제 브라우저 표현에서 확인해야 하는 접근성 검증은 Evaluation 및 소비 제품의 검증 책임과 구분하여 연계한다.
 
 Preset 선택과 직접 조합을 위한 별도 등록 절차, 모든 조합의 사전 생성, 범용 Variant 상속 모델을 강제하지 않는다. 사용자 문서 변경은 Authoring의 공개 변경 계약을 따른다. Recipe별 축/값, 해석 API 및 CSS/Mechanism 연결 계약은 후속 설계에서 결정한다.
+
+## 15. Anatomy 및 Visual State 표현 충돌 정책 (합의, 2026-12-02)
+
+[Product Behavior](../product/behavior.md) §3.1 및 [Product Constraints](../product/constraints.md) §3.1을 따른다. Pattern은 공통 State Policy와 Default Priority 및 Recipe별 충돌 재정의를 제공하는 Hybrid 방식을 채택한다. 우선순위는 동일 Anatomy의 동일 표현 속성에 대한 충돌 해석에 한정한다. 필수 표현 보존 및 접근성/기술 제약은 우선순위와 별도로 적용한다. Library는 실제 UI 상태를 소유하거나 변경하지 않는다.
+
+기존 상태 어휘의 의미를 유지한다. 구체적인 기본 순위, 수치형 priority 도입 여부, 동순위 및 복합 조건 처리, 표현 계약의 물리 구조, CSS Cascade와의 연결 및 Specimen 검증 방식은 후속 기술 설계에서 결정한다. 범용 점수 엔진이나 상태 관리 Framework를 선제 도입하지 않는다.

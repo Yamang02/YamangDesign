@@ -93,7 +93,7 @@ Visual State는 실제 UI 상태에 대응하는 표현 조건이다. 공통 의
 | Progress | Pending, Loading |
 | Navigation | Current |
 
-복수 상태의 동시 적용을 허용한다. Selected와 Focus Visible 등 서로 다른 의미를 유지한다. 전역적인 상태 우선순위를 강제하지 않으며 충돌하는 표현 속성에 한해서 Recipe가 처리 규칙을 정의한다. 실제 상태와 Anatomy를 표현 계약에 연결하는 Mechanism Binding은 소비 제품의 책임이다. 모든 Recipe에 동일한 Anatomy나 State를 강제하지 않으며 특정 Headless UI의 상태 모델을 공용 계약으로 채택하지 않는다.
+복수 상태의 동시 적용을 허용한다. Selected와 Focus Visible 등 서로 다른 의미를 유지한다. 상태 전체의 전역 우선순위를 강제하지 않는다. 충돌하는 표현 속성의 기본 우선순위 및 Recipe별 재정의 정책은 후속 합의인 [Product Behavior §3.1](../product/behavior.md)과 [Product Constraints §3.1](../product/constraints.md)을 따른다. 실제 상태와 Anatomy를 표현 계약에 연결하는 Mechanism Binding은 소비 제품의 책임이다. 모든 Recipe에 동일한 Anatomy나 State를 강제하지 않으며 특정 Headless UI의 상태 모델을 공용 계약으로 채택하지 않는다.
 
 표의 상태 명칭 및 분류는 예시이다. 실제 state vocabulary, 적용 범위, 충돌 처리 및 CSS selector 계약은 후속 기술 설계에서 검증한다.
 

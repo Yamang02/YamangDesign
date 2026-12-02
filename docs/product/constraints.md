@@ -63,6 +63,16 @@
 - 모든 Variant 조합의 사전 생성이나 별도 Specimen 구현을 요구하지 않는다.
 - Variant와 실제 UI 상태에 대응하는 Visual State를 구분한다.
 
+### 3.1. Anatomy 및 Visual State (합의, 2026-12-02)
+
+- Recipe별 필요한 Anatomy와 Visual State를 정의하며 특정 DOM 구조, Component 계층, Headless UI 상태 모델을 강제하지 않는다.
+- 양립 가능한 상태의 동시 적용을 허용한다. 충돌하지 않는 표현 속성은 우선순위를 이유로 제거하지 않는다.
+- 공통 State Policy, 동일 표현 속성 충돌에 대한 Default Priority 및 Recipe별 재정의를 구분한다.
+- Recipe별 우선순위 재정의가 필수 접근성 및 기술 제약이나 필요한 상태 식별 표현을 무효화해서는 안 된다.
+- 모든 상태에 고정 점수를 부여하거나 전역적인 상태 전체의 승패를 결정하는 규칙을 강제하지 않는다.
+- Library는 표현 계약을 제공한다. 실제 상태의 소유권 및 상호작용 구현은 소비 제품에 귀속한다.
+- 구체적인 기본 순위 및 수치형 점수 체계는 아직 확정하지 않는다.
+
 ## 4. 후속 분석
 
-Pattern의 나머지 동작, Composition, Authoring, Evaluation, Governance의 제약을 순차적으로 이관한다. 기존 승인 제약은 별도 변경 합의 전까지 유효하다.
+Composition, Authoring, Evaluation, Governance의 제약을 순차적으로 이관한다. 기존 승인 제약은 별도 변경 합의 전까지 유효하다.

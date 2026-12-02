@@ -85,6 +85,27 @@ Variant Preset은 권장 조합이며 허용 조합의 목록이 아니다. 구�
 
 [Pattern Systemization](../plans/2026-11-29-pattern-systemization-design.md) §2 및 [Shared Language](../plans/2026-11-29-shared-language-design.md)의 기존 합의를 계승한다.
 
+### 3.1. Anatomy 및 Visual State 조합 (합의, 2026-12-02)
+
+Anatomy는 Recipe별 필요한 의미적 표현 영역을 정의한다. Visual State는 공통 상태 어휘에서 Recipe별 필요한 상태를 선택한다. 서로 양립 가능한 복수 상태를 동시에 표현한다.
+
+| 상태의 표현 책임 | 공통 UX 원칙 |
+| --- | --- |
+| Availability (Disabled, Readonly) | 허용되지 않는 상호작용의 피드백을 억제한다. |
+| Focus Visible | 필요한 포커스 식별 표현을 보존한다. |
+| Validation (Invalid) | 오류 식별 표현을 유지한다. |
+| Progress (Loading, Pending) | 처리 중임을 전달한다. |
+| Selection / Disclosure / Navigation | Selected, Checked, Open, Current 등의 실제 상태 의미를 유지한다. |
+| Interaction (Pressed, Hovered) | 허용된 상호작용의 일시적인 피드백을 제공한다. |
+
+위 표는 표현 책임과 UX 원칙이며 상태의 전역 순위나 기존 상태 분류의 교체를 뜻하지 않는다.
+
+동일 Anatomy의 동일 표현 속성에서 실제 충돌이 발생할 때 공통 기본 우선순위(Default Priority)를 적용한다. 개별 Recipe는 필요한 경우 Recipe Priority로 재정의할 수 있다. State Policy의 필수 접근성 및 기술 제약은 우선순위 재정의로 무효화할 수 없다. 충돌하지 않는 표현 속성과 양립 가능한 상태 의미는 함께 유지한다.
+
+예를 들어 Selected의 배경색과 Focus Visible의 Focus Ring은 함께 표현할 수 있다. Disabled에 따른 Hover 피드백 억제는 Selected 자체의 의미를 제거하지 않는다. 구체적인 상태 어휘, 기본 우선순위 값, 수치형 점수의 필요성, 복합 상태 및 CSS 연결 계약은 후속 기술 설계에서 결정한다.
+
+Library는 상태에 따른 표현 규칙을 제공하며 실제 UI 상태 및 Mechanism Binding은 소비 제품이 관리한다. Workbench는 해당 표현 계약을 Specimen에서 검증한다. 기존 [Pattern Systemization](../plans/2026-11-29-pattern-systemization-design.md) §3의 의미와 Mechanism 독립성을 유지하며 충돌 정책은 본 절의 Hybrid 방식으로 구체화한다.
+
 ## 4. 후속 분석
 
-Pattern의 나머지 동작 → Composition → Authoring → Evaluation → Governance. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.
+Composition → Authoring → Evaluation → Governance. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.
