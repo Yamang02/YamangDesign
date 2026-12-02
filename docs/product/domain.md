@@ -95,8 +95,32 @@ Evaluation은 Library 상세, Theme Studio, Playground 등 필요한 Surface에�
 
 상세 동작은 [Workbench Surface Contract](../plans/2026-12-02-workbench-surface-contract-design.md) §6, [Workbench IA](../plans/2026-11-29-workbench-ia-design.md), [Library Distribution](../plans/2026-11-29-library-distribution-design.md) §3.3 및 Asset Governance를 따른다. 구체적인 API, 렌더링 구성 및 Infrastructure 경계는 후속 설계에서 결정한다.
 
-## 7. 후속 분석 후보 (미확정)
-- Catalog, Portability, Distribution: 독립 Domain인지 Application Capability인지 검토한다.
-- Contexts 및 Research: 콘텐츠 제공 책임과 독립 모델 필요 여부를 검토한다.
+## 7. 기타 Capability 및 콘텐츠 영역 (합의, 2026-12-02)
 
-후속 후보는 신규 기능 또는 구현 요구사항의 확정을 의미하지 않는다.
+| Capability | 책임 | 정본 또는 정책 소유자 |
+| --- | --- | --- |
+| Catalog | 자산 조회, 분류, 검색 및 탐색을 위한 읽기 모델 제공 | 각 디자인 Domain 및 Asset Governance |
+| Portability | 사용자 작업물의 Import/Export 실행 | Authoring 및 참조 대상 디자인 Domain |
+| Distribution | 배포 자산 선정, 공개 계약 검증, 산출물 생성 및 Release | 각 디자인 Domain 및 Asset Governance |
+
+위 Capability는 독립 Domain으로 승격하지 않는다. Catalog는 자산 metadata와 정의의 독립 정본을 만들지 않는다. Portability는 사용자 작업물의 파일 교환을 담당하며 브라우저 Persistence 및 Library Package 배포와 구분한다. Import의 문서 유효성, 참조 검사 및 변경 정책은 Authoring과 해당 디자인 Domain에 귀속한다.
+
+Distribution은 Workbench Runtime의 사용자 편집 기능과 분리되는 Build/Release Capability다. 기존 단일 배포 Package와 CSS/TS/JSON 공개 소비 계약, Stable 및 Experimental 채널, 참조 완결성, SemVer 정책을 유지한다. 실제 Publish는 별도 승인을 요구한다.
+
+Contexts와 Research는 정적으로 관리되는 콘텐츠 제공 영역으로 분류한다. 이는 작성된 코드와 콘텐츠가 Repository에서 관리된다는 의미이며 정적인 화면만 허용한다는 의미가 아니다. Contexts는 대표 사용 사례와 선택적 Controls/비교 표현을 제공한다. Research는 Craft 및 Art와 독립 Lab의 자유로운 렌더링·Interaction을 허용한다. 별도의 콘텐츠 편집기, CMS, 관리 Domain, 서버를 도입하지 않는다. 기존 콘텐츠 공개 및 Lab 면제 정책을 유지한다.
+
+상세 IA와 콘텐츠 역할은 [Workbench IA](../plans/2026-11-29-workbench-ia-design.md) §4.9–4.13, 배포는 [Library Distribution](../plans/2026-11-29-library-distribution-design.md), 사용자 작업물 교환은 [Workbench Surface Contract](../plans/2026-12-02-workbench-surface-contract-design.md) §7을 따른다.
+
+## 8. 상위 Domain 분류 정리 (합의, 2026-12-02)
+
+| 분류 | 구성 |
+| --- | --- |
+| 디자인 Domain | Foundation, Theme, Pattern, Composition |
+| 사용자 작업물 Domain | Authoring |
+| 공통 Domain Policy | Asset Governance |
+| Runtime Application Capability | Catalog, Evaluation, History, Persistence, Portability |
+| Build/Release Capability | Distribution |
+| 콘텐츠 영역 | Contexts, Research (Lab 포함) |
+
+5개 논리적 Domain의 상위 분류를 확정한다. 개별 자원의 정확한 소유권(Style, Token 계층 등), Domain 간 참조 방향, 문서 상태 전이, 불변 조건과 세부 모델은 후속 분석 대상이다. 이 분류는 물리적 Package, 모듈 또는 Bounded Context의 일대일 분리를 승인하지 않는다.
+
