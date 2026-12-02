@@ -1,6 +1,6 @@
 # YamangDesign — Library Architecture Design Handoff
 
-- Status: 상위 설계 인계 완료 (closeout). 구현 전 Epic Review 대기. 개별 설계 정본 유지; 구현 승인 아님.
+- Status: 기존 인계 closeout 보존. 2026-12-02 Target Re-architecture 설계로 전환. 기존 제품 정책 유지; 현재 구현 승인 아님. [새 설계 방향](./2026-12-02-target-rearchitecture-design.md).
 - Repository: [Yamang02/YamangDesign](https://github.com/Yamang02/YamangDesign)
 - Branch: `design/library-architecture`
 - Original baseline: master `5dbb4adfe7dd9cdf100ba93b1e8ba01bf6a43727`
@@ -123,11 +123,11 @@ Governance 상위 정책 합의를 완료했다.
 
 리뷰의 나머지 검증 제안은 Vertical Slice 후보로 유지한다. 전체 Playground 편집 기능의 구현 완료를 Library 배포 검증의 선행 조건으로 삼지 않는다. 기존 Target Architecture는 유지하며, Migration Strategy 및 구현 계획은 아직 미확정이다.
 
-### 완료: Migration Strategy 실행 인계
+### 기존 실행 인계: Migration Strategy (재편 대상)
 
 [Migration Strategy](./2026-11-30-migration-strategy-design.md) §1의 점진적 전환 전략을 합의했다. §2에 As-Is 구조 및 주요 경계의 정적 조사 결과를 기록했다. 자산별 처리 및 실제 이관 판단은 E33 P12, Target IA 및 연구 자산 보존은 E33 P12~P25로 이관한다. Portfolio Public의 Project List/Detail은 초기 자산 선정 근거로 유지한다. E33 P04~P11은 제품 독립적인 Package 공개 소비 계약을 검증하고 P27에서 최종 산출물로 재검증한다. 특정 제품 및 Framework 통합은 소비 제품 책임이며 E33 실행 의존성이 아니다. 이미 합의한 Definition / Resolver / Theme, Presentation / CSS / Export, Package / Distribution, Workbench IA / Flow / Surface의 상위 정책을 반복 논의하지 않는다.
 
-실행 인계의 정본은 [E33 Library Architecture Migration](../epic/E33.2026-11-30_library-architecture-migration/Readme.md) 및 해당 Phase이다. 로컬 Epic Review 이후 PM이 실제 경로와 작업 계약을 확정한다. 상위 정책은 개별 설계 정본을 계속 따른다. 별도 승인 없이 코드를 변경하지 않는다.
+기존 실행 인계는 [E33 Library Architecture Migration](../epic/E33.2026-11-30_library-architecture-migration/Readme.md) 및 해당 Phase에 보존한다. 현재 작업의 정본은 Target Re-architecture이며 기존 Phase의 추가 실행은 중단한다. 로컬 Epic Review 이후 PM이 실제 경로와 작업 계약을 확정한다. 상위 정책은 개별 설계 정본을 계속 따른다. 별도 승인 없이 코드를 변경하지 않는다.
 
 
 ## 4. 조사 근거와 제한

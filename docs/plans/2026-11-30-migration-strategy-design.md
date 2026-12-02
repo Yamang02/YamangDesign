@@ -1,10 +1,10 @@
 # YamangDesign — Migration Strategy
 
-- Status: 점진적 전환 전략 합의; 실행 범위 Epic 인계 완료. 개별 이관 판단 및 실제 검증 미수행. 구현 승인 아님.
+- Status: 기존 점진적 전환 전략은 2026-12-02 사용자 결정으로 대체됨. As-Is 조사 및 기존 실행 계획은 역사적 근거로 보존한다. 현재 전환 전략은 [Target Re-architecture](./2026-12-02-target-rearchitecture-design.md)를 따른다.
 - 조사 기준 HEAD: `a1fa298bd01d4ddf85a74347d6a028b2360c9d97` (2026-11-30).
 - 선행 정책: [Handoff](./2026-11-29-library-architecture-handoff.md), [Asset Governance](./2026-11-30-asset-governance-design.md).
 
-## 1. 전환 전략 (합의, 2026-11-30)
+## 1. 기존 전환 전략 (2026-11-30 합의; 2026-12-02 대체)
 
 기존 Application 및 연구 콘텐츠를 보존하면서 Target Architecture로 점진적으로 전환한다. 전면 재구축 및 두 Application의 장기 병렬 운영을 기본 전략으로 삼지 않는다. 대표 Vertical Slice로 새로운 소비 계약을 먼저 검증한 뒤 기존 자산을 순차 이관한다.
 
@@ -33,6 +33,6 @@
 - src/app/hooks/useCssVar.ts 및 ComponentInspectorPanel: root 기준 CSS 값 조회. F-03에 따라 대상 요소/Scope 검증이 필요하다.
 - 기존 ResponsiveLab: F-02에 따라 표시 폭과 실제 viewport 조건의 일치 검증이 필요하다.
 
-## 3. 실행 인계
+## 3. 기존 실행 인계 (재편 대상)
 
 자산별 Preserve/Refactor/Extract/Retire 작업 분류 및 실제 판단은 E33 P12에서 기록한다. 기존 콘텐츠의 Target IA 대응과 연구 자산 보존은 E33 P12~P25에서 처리한다. 실행 순서와 범위는 [E33 Library Architecture Migration](../epic/E33.2026-11-30_library-architecture-migration/Readme.md) 및 해당 Phase를 따른다. Portfolio Public의 Project List/Detail은 초기 자산 우선순위의 참고 사례이다. E33 P04~P11은 제품 독립적인 Package 공개 소비 계약을 검증하고 P27에서 최종 산출물로 재검증한다. 실제 제품 적용은 각 제품 Repository 책임이다. 기존 파일을 전수 Stable 자산으로 간주하지 않는다. 참조 완결성을 고려하여 실제 배포 후보를 선정한다. 세부 Token 전수 조사, 실행/빌드 및 브라우저 검증은 아직 수행하지 않았다.
