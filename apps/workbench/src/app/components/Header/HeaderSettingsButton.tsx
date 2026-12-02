@@ -17,12 +17,12 @@ export function HeaderSettingsButton({
         styles.navItemWithLabel
       )}
       onClick={() => onOpenSettings?.()}
-      aria-label="Settings"
+      aria-label="Design Settings"
     >
       <span className={styles.navItemIcon}>
         <Icon name="settings" size="md" />
       </span>
-      <span className={styles.navItemLabel}>Settings</span>
+      <span className={styles.navItemLabel}>Design Settings</span>
     </button>
   );
 }

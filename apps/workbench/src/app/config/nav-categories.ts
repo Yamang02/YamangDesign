@@ -1,94 +1,69 @@
-/**
- * E06 P01: Navigation 카테고리 — 3축 구조 (Labs / Build / Context / Playground)
- * E22 P01: Art 카테고리 추가
- */
 import type { IconLibrary } from '../components/Icon';
 
 export interface NavItem {
-  id: string;
-  label: string;
-  icon?: string;
-  iconLibrary?: IconLibrary;
+  readonly id: string;
+  readonly label: string;
+  readonly path: string;
+  readonly icon?: string;
+  readonly iconLibrary?: IconLibrary;
 }
 
 export interface NavCategory {
-  id: string;
-  icon: string;
-  iconLibrary?: IconLibrary;
-  tooltip: string;
-  items?: NavItem[];
+  readonly id: 'home' | 'library' | 'workbench' | 'research';
+  readonly label: string;
+  readonly tooltip: string;
+  readonly path: string;
+  readonly icon: string;
+  readonly iconLibrary?: IconLibrary;
+  readonly items?: readonly NavItem[];
 }
 
-export const navCategories: NavCategory[] = [
+export const navCategories: readonly NavCategory[] = [
   {
-    id: 'playground',
-    icon: 'ferris-wheel',
-    iconLibrary: 'nucleo',
-    tooltip: 'Playground',
+    id: 'home',
+    label: 'Home',
+    tooltip: 'Home',
+    path: '/',
+    icon: 'home',
+    iconLibrary: 'material',
   },
   {
-    id: 'layouts',
-    icon: 'grid-view',
+    id: 'library',
+    label: 'Library',
+    tooltip: 'Library',
+    path: '/library',
+    icon: 'auto-awesome',
     iconLibrary: 'material',
-    tooltip: 'Layouts',
     items: [
-      { id: 'layout-landing', label: 'Landing', icon: 'home' },
-      { id: 'layout-dashboard', label: 'Dashboard', icon: 'dashboard' },
-      { id: 'layout-article', label: 'Article', icon: 'description' },
+      { id: 'ui-patterns', label: 'UI Patterns', path: '/library/ui-patterns' },
+      { id: 'design-foundations', label: 'Design Foundations', path: '/library/design-foundations' },
+      { id: 'themes-presets', label: 'Themes & Presets', path: '/library/themes-presets' },
+      { id: 'getting-started', label: 'Getting Started', path: '/library/getting-started' },
     ],
   },
   {
-    id: 'labs',
-    icon: 'science',
-    iconLibrary: 'material',
-    tooltip: 'Labs',
-    items: [
-      { id: 'palette', label: 'Palette', icon: 'palette' },
-      { id: 'style', label: 'Style', icon: 'auto-awesome' },
-      { id: 'font', label: 'Font', icon: 'text-fields' },
-      { id: 'tokens', label: 'Tokens', icon: 'category' },
-      { id: 'spacing', label: 'Spacing', icon: 'space-bar' },
-      { id: 'grid', label: 'Grid', icon: 'grid-on' },
-      { id: 'motion', label: 'Motion', icon: 'animation' },
-      { id: 'responsive', label: 'Responsive', icon: 'devices' },
-      { id: 'craft', label: 'CraftLab', icon: 'widgets' },
-    ],
-  },
-  {
-    id: 'build',
+    id: 'workbench',
+    label: 'Workbench',
+    tooltip: 'Workbench',
+    path: '/workbench',
     icon: 'build',
     iconLibrary: 'material',
-    tooltip: 'Build',
     items: [
-      { id: 'atoms', label: 'Atoms', icon: 'atom', iconLibrary: 'nucleo' },
-      { id: 'molecules', label: 'Molecules', icon: 'circles-relation', iconLibrary: 'nucleo' },
-      { id: 'organisms', label: 'Organisms', icon: 'auto-awesome-mosaic' },
-      { id: 'specimens', label: 'Slice Specimens', icon: 'widgets' },
-      { id: 'verification', label: 'Verification', icon: 'science' },
+      { id: 'theme-studio', label: 'Theme Studio', path: '/workbench/theme-studio' },
+      { id: 'playground', label: 'Playground', path: '/workbench/playground' },
+      { id: 'contexts', label: 'Contexts', path: '/workbench/contexts' },
     ],
   },
   {
-    id: 'context',
-    icon: 'devices',
+    id: 'research',
+    label: 'Research',
+    tooltip: 'Research',
+    path: '/research',
+    icon: 'science',
     iconLibrary: 'material',
-    tooltip: 'Context',
     items: [
-      { id: 'service', label: 'Service', icon: 'browser', iconLibrary: 'nucleo' },
-      { id: 'shell', label: 'Shell', icon: 'shell', iconLibrary: 'nucleo' },
-      { id: 'admin-shell', label: 'Admin Shell', icon: 'dashboard' },
-    ],
-  },
-  {
-    id: 'art',
-    icon: 'image',
-    iconLibrary: 'material',
-    tooltip: 'Art',
-    items: [
-      { id: 'monet-water-lilies', label: 'Water Lilies', icon: 'image' },
-      { id: 'matisse-dance-ii', label: 'La Danse II', icon: 'image' },
-      { id: 'mondri-composition', label: 'Composition', icon: 'image' },
-      { id: 'golconda', label: 'Golconda', icon: 'image' },
-      { id: 'starry-night', label: 'Starry Night', icon: 'image' },
+      { id: 'craft', label: 'Craft', path: '/research/craft' },
+      { id: 'art', label: 'Art', path: '/research/art' },
     ],
   },
 ];

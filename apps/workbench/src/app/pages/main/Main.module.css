@@ -184,7 +184,7 @@
   }
 
   .moduleTileFeature {
-    grid-column: span 8;
+    grid-column: span 4;
   }
 
   .moduleTop {
