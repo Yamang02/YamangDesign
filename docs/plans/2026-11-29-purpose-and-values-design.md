@@ -10,7 +10,8 @@ YamangDesign은 디자인 표현을 연구하고 체계화하여 다양한 제�
 | 영역 | 존재 목적 |
 | --- | --- |
 | Library | 체계화된 디자인 자산의 독립적 재사용 |
-| Workbench | 디자인 표현과 실제 UI의 연구 및 검증 |
+| Workbench | 정의된 디자인 자산의 탐색·조합·편집 및 실제 UI 검증 |
+| Research | 기존 디자인 체계 안팎의 자유로운 표현 및 기술 연구 |
 
 ## Design Identity
 
@@ -36,7 +37,7 @@ Generative Design System을 중심으로 Configurable Preset을 지원한다.
 
 ## Scope and boundaries
 
-Library는 디자인 데이터, 순수 해석 로직, 표현 자산 및 명세를 제공한다. 소비 제품이 Headless UI 선정, 결합, Interaction 구현과 제품 접근성을 책임진다. Workbench는 다양한 실제 Mechanism을 활용해 표현과 패턴을 연구하고 검증한다. 정적 CSS와 동적 API는 동일한 Hybrid SSOT를 기반으로 한다.
+Library는 디자인 데이터, 순수 해석 로직, 표현 자산 및 명세를 제공한다. 소비 제품이 Headless UI 선정, 결합, Interaction 구현과 제품 접근성을 책임진다. Workbench는 다양한 실제 Mechanism을 활용해 정의된 표현과 패턴을 조합하고 검증한다. Research는 기존 체계에 종속되지 않는 독립적인 표현 연구 영역이다. Lab 내부의 구현 정책 면제 및 제품 영역과의 경계는 [Target Re-architecture](./2026-12-02-target-rearchitecture-design.md) §3.1을 따른다. 정적 CSS와 동적 API는 동일한 Hybrid SSOT를 기반으로 한다.
 
 - [Library Distribution Architecture](./2026-11-29-library-distribution-design.md)
 - [Workbench IA & UI Direction](./2026-11-29-workbench-ia-design.md)

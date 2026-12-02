@@ -36,6 +36,16 @@ E33의 이전 Phase 계획으로 추가 구현을 진행하지 않는다. 기존
 - Public API First: 일반 구현 Agent는 승인된 공개 API를 소비한다. 소유 모듈 내부 변경, 예외 등록, 공통 계약 변경은 별도 권한과 승인을 요구한다.
 - Enforcement: 문서/Skill뿐 아니라 정적 검사와 CI에서 의존 경계 및 Effect 금지를 강제한다. alias, namespace, re-export, lint disable 우회 방지와 실제 검사 방식을 후속 설계한다.
 
+## 3.1. Research / Lab 독립 경계 (합의, 2026-12-02)
+
+제품 책임은 Design Library(체계화된 디자인 자산 공급), Workbench(정의된 자산의 탐색·조합·편집·검증), Research(기존 체계 안팎의 자유로운 표현 연구)로 구분한다.
+
+Research의 Lab은 기존 디자인 시스템으로 설명할 수 없는 표현과 기술도 실험하는 독립 코드 영역이다. Lab 전용 디렉토리 내부에는 일반 Application의 FSD/DDD/Use Case 구조, 공개 Runtime API 사용 의무, Token/Recipe/Composition 사용 의무, Effect 금지, Lint 및 코드 최적화 기준을 강제하지 않는다. 기존 공개 API나 디자인 자산의 선택적 재사용은 허용한다. 연구 목적에 따른 직접 DOM 접근, Effect, 독자적인 CSS/렌더링 및 상태 관리 방식은 별도 Effect 예외 등록 없이 사용할 수 있다.
+
+면제는 Lab 내부에 국한한다. Lab을 호스팅하는 제품 Shell, 탐색·라우팅, 일반 Workbench 및 배포 Library에는 기존 정책을 적용한다. 연구 코드는 자동으로 정식 Library 자산이 되지 않는다. 체계화하여 편입할 때 대상 영역의 공개 계약과 검증 기준을 충족해야 한다. 연구 자산의 공개 여부 및 비공개 자료 제외 정책은 유지한다.
+
+구체적인 Lab 디렉토리 경로, 호스팅 방식, 빌드 실패와 전역 스타일/상태 영향의 격리 방식은 후속 물리 설계에서 결정한다.
+
 ## 4. 설계 순서
 
 Product Domain → Product Behavior/Constraints → Use Case Inventory → Mutation Shapes/State Ownership → Application Public API → Runtime → Physical Architecture/Enforcement → E33 재편.
