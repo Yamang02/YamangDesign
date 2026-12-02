@@ -53,6 +53,16 @@
 - Mode의 구체적 표현 값 및 지원 범위는 선제 확정하지 않는다.
 - Shell의 고정 Light 정책과 Preview Scope의 독립성을 유지한다.
 
-## 3. 후속 분석
+## 3. Pattern — Variant (합의, 2026-12-02)
 
-Theme의 나머지 동작, Pattern, Composition, Authoring, Evaluation, Governance의 제약을 순차적으로 이관한다. 기존 승인 제약은 별도 변경 합의 전까지 유효하다.
+- 모든 Recipe에 동일한 Variant Axis 및 값을 강제하지 않는다.
+- Recipe가 정의한 축의 자유 조합과 Preset의 부분 변경을 허용한다.
+- Variant Preset을 허용 조합의 whitelist로 취급하지 않는다. 별도의 Recommended / Supported / Unsupported 분류 체계를 도입하지 않는다.
+- 필수 제약은 기술적 유효성 및 접근성에 필요한 범위에서 정의한다. 미적 선호만으로 조합을 제한하지 않는다.
+- 자유 조합이 모든 조합의 사전 검증 및 접근성 보장을 의미하지 않는다.
+- 모든 Variant 조합의 사전 생성이나 별도 Specimen 구현을 요구하지 않는다.
+- Variant와 실제 UI 상태에 대응하는 Visual State를 구분한다.
+
+## 4. 후속 분석
+
+Pattern의 나머지 동작, Composition, Authoring, Evaluation, Governance의 제약을 순차적으로 이관한다. 기존 승인 제약은 별도 변경 합의 전까지 유효하다.

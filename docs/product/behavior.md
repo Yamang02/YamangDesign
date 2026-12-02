@@ -72,6 +72,19 @@ Light Mode를 기본 Mode로 설정한다. 명시적인 Mode 선택이 없는 �
 
 Mode의 상위 계약과 Light 기본값만 확정한다. 구체적인 Dark Mode 표현, 추가 Mode의 지원 범위, Mode별 Mapping/Override 및 초기화 세부 계약은 후속 필요에 따라 결정한다. 기존 Shell의 고정 Light 정책과 Preview Scope 독립성을 유지한다.
 
-## 3. 후속 분석
+## 3. Pattern — Variant (합의, 2026-12-02)
 
-Theme의 남은 세부 계약 → Pattern → Composition → Authoring → Evaluation → Governance. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.
+| 행동 및 조건 | 제품의 응답 |
+| --- | --- |
+| Variant Preset 선택 | Recipe가 제공하는 검증된 권장 조합을 적용한다. |
+| 개별 Variant Axis 변경 | Recipe가 정의한 축에서 자유롭게 값을 선택하고 Preset의 일부를 변경하거나 직접 조합할 수 있다. |
+| 기술적 또는 필수 접근성 제약 위반 | 해당 조합을 유효한 조합으로 판정하지 않으며 위반 사유를 제공한다. |
+| 미적 적합성 또는 일반적인 권장 조합과의 차이 | 필요한 경우 권장 정보를 제공한다. 해당 이유만으로 조합을 제한하지 않는다. |
+
+Variant Preset은 권장 조합이며 허용 조합의 목록이 아니다. 구체적인 축, 값, 기본값 및 제약은 개별 Recipe의 표현 책임에 따라 정의한다. Library의 표현 조건 조작과 사용자 Composition Document의 Variant 변경을 구분하며 후자는 Authoring의 변경 정책을 따른다.
+
+[Pattern Systemization](../plans/2026-11-29-pattern-systemization-design.md) §2 및 [Shared Language](../plans/2026-11-29-shared-language-design.md)의 기존 합의를 계승한다.
+
+## 4. 후속 분석
+
+Pattern의 나머지 동작 → Composition → Authoring → Evaluation → Governance. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.
