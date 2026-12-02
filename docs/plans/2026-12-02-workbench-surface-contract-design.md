@@ -71,7 +71,7 @@ feature는 다음 요청을 P18에 전달한다. 각 요청은 route registry를
 ~~~ts
 interface RouteRegistrationRequest {
   readonly routeId: string;
-  readonly owner: 'p18' | 'p19' | 'p20' | 'p21' | 'p23' | 'p24';
+  readonly owner: 'p14' | 'p15' | 'p18' | 'p19' | 'p20' | 'p21' | 'p23' | 'p24';
   readonly path: string;
   readonly area: 'home' | 'library' | 'workbench' | 'research';
   readonly title: string;
