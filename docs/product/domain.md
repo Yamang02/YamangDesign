@@ -35,12 +35,30 @@ Pattern과 Composition은 독립적인 논리적 Domain으로 구분한다.
 
 구분 기준은 자산의 크기나 복잡도가 아닌 설계 책임이다. 하나의 표현 대상은 Recipe와 Composition 양쪽의 정의를 가질 수 있다. Card의 시각적 표현은 Recipe의 책임이며 내부 요소의 배치와 관계는 Composition의 책임이다. 기존 [Pattern Systemization](../plans/2026-11-29-pattern-systemization-design.md) §4의 의미를 유지한다.
 
-Domain 구분은 파일, Package, Aggregate의 일대일 분리를 요구하지 않는다. Library의 Composition Definition과 Workbench에서 사용자가 편집하는 Composition Document의 소유권 및 참조 계약은 후속 안건으로 남긴다.
+Domain 구분은 파일, Package, Aggregate의 일대일 분리를 요구하지 않는다. Library의 Composition Definition과 Workbench에서 사용자가 편집하는 Composition Document의 소유권은 §4를 따른다.
 
-## 4. 후속 분석 후보 (미확정)
-- Theme/Composition Authoring: 정의 자산과 사용자 작업 문서의 소유권 및 편집 상태.
+## 4. Authoring (합의, 2026-12-02)
+
+Authoring을 Foundation, Theme, Pattern, Composition과 구분되는 독립 Domain으로 정의한다. Theme과 Composition은 순수한 디자인 의미와 규칙을 소유하고 Authoring은 사용자가 편집하는 작업물의 식별, 변경 및 편집 생명주기를 소유한다.
+
+| 구분 | 디자인 정의 | 사용자 작업물 |
+| --- | --- | --- |
+| Theme | Theme Definition — Theme Domain | Theme Document — Authoring Domain |
+| Composition | Composition Definition — Composition Domain | Composition Document — Authoring Domain |
+| 생명주기 | Asset Lifecycle | Document Lifecycle |
+| 변경 주체 | 개발자 | 사용자 |
+
+Authoring은 문서 identity, 문서별 편집 상태, Draft 및 저장 의미를 소유한다. 실제 값과 구조의 유효성은 해당 디자인 Domain의 규칙을 따른다. Authoring이 Theme Resolution이나 Composition 규칙을 독자적으로 재정의하지 않는다. Library의 디자인 정의는 사용자 문서, 브라우저 저장소 및 편집 이력에 의존하지 않는다.
+
+Theme Document와 Composition Document는 독립적인 작업물 및 저장 단위다. Composition은 Theme Document를 ID로 참조하며 Theme Definition을 중복 포함하지 않는다. 동일 Composition에 복수 Theme을 적용할 수 있다. 기존 Workbench Surface Contract §7–9의 편집, 저장, Import/Export 및 참조 오류 정책을 유지한다. Preview Apply, 저장, 파일 Export는 서로 독립적인 행동이다.
+
+History와 Persistence는 Authoring이 활용하는 Application Capability로 분류한다. History는 의미 있는 문서 편집 Transaction의 Undo/Redo를 지원하며 Persistence는 작업물의 저장과 복원을 수행한다. 독립 Domain으로 승격하지 않는다. 문서 상태, 저장 완료 여부, 편집 이력 및 UI의 일시적 상태를 동일 개념으로 취급하지 않는다.
+
+공통 Document 모델, Aggregate 경계, 편집 API, Draft/commit/save의 상태 전이 및 구체적 참조 계약은 후속 Behavior/Domain Model 분석에서 결정한다. 공통 Authoring을 도입한다는 이유로 모든 작업물에 같은 데이터 구조나 편집 규칙을 강제하지 않는다.
+
+## 5. 후속 분석 후보 (미확정)
 - Asset Governance: 자산 Lifecycle, 공개 여부, 배포 자격의 소유권.
-- Catalog, Evaluation, History, Persistence, Portability, Distribution: 독립 Domain인지 Application Capability인지 검토한다.
+- Catalog, Evaluation, Portability, Distribution: 독립 Domain인지 Application Capability인지 검토한다.
 - Contexts 및 Research: 콘텐츠 제공 책임과 독립 모델 필요 여부를 검토한다.
 
 후속 후보는 신규 기능 또는 구현 요구사항의 확정을 의미하지 않는다.
