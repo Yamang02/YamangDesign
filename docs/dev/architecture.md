@@ -76,3 +76,7 @@ Preset 적용 정책은 Product Behavior/Constraints §2를 정본으로 한다.
 ## 10. Draft 편집과 Resolution 유효성 경계 (합의, 2026-12-02)
 
 [Product Behavior](../product/behavior.md) §2.1 및 [Product Constraints](../product/constraints.md) §2.1을 따른다. Authoring의 편집 허용 조건과 Theme Resolver의 유효한 결과 산출 조건을 구분한다. 참조가 일시적으로 무효한 편집 Draft를 표현할 수 있어야 한다. Theme Resolver는 기술적 오류를 진단하고 유효한 Resolved Theme을 반환하지 않는다. Evaluation은 해당 오류를 Preview에 전달하며 Distribution 및 디자인 산출물 Export는 유효하지 않은 해석 결과를 성공 산출물로 사용하지 않는다. 편집 상태와 해석 결과를 동일 정본으로 취급하지 않는다. 실제 Draft 타입, 오류 결과 계약, 저장 정책 및 이전 Preview 유지 방식은 후속 설계에서 결정한다.
+
+## 11. Preset 권장 구성과 명시적 선택의 해석 경계 (합의, 2026-12-02)
+
+[Product Behavior](../product/behavior.md) §2.2 및 [Product Constraints](../product/constraints.md) §2.2를 따른다. 권장 설정과 사용자 명시적 선택을 해석 시 구분할 수 있어야 한다. 기존 Foundation Defaults → Preset → Theme → Mode → Override의 우선순위를 유지한다. Preset의 권장 구성은 Preset 단계의 입력으로, 해당 축에서 명시적으로 선택한 구성은 Theme 단계의 입력으로 해석하는 기존 책임 구분을 유지한다. 명시적 전체/부분 교체는 Authoring의 변경 정책에 따른다. 특정 Preset 유형별 고정 순위, 적용 이력에 기반한 범용 병합 엔진을 도입하지 않는다. 선택 여부를 표현하는 데이터 구조 및 동일 수준 권장값 충돌의 상세 계약은 후속 설계 대상이다.

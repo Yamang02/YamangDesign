@@ -29,7 +29,7 @@ Palette와 Scale의 구성은 기존 합의를 유지한다. Palette는 기존 5
 
 예를 들어 Brutalism Style Preset이 Shape 및 Stroke만 정의한다면 Palette와 Typography는 유지한다. Palette Preset은 대상 Palette의 구성만 교체한다. Preset 적용 시 기존 Override가 최종 표현값에 계속 영향을 줄 수 있다.
 
-Theme Resolution의 우선순위는 Foundation Defaults → Preset → Theme → Mode → Override를 유지한다. Preset 적용에 의한 사용자 Theme Document 변경과 순수 Resolution을 구분한다. 구체적 부분 병합 단위, 복수 Preset 간 충돌, 유지된 Override의 참조가 무효해진 경우의 편집 응답은 §2.1을 따른다. 기존 Reset Section 및 Reset Theme 계약과 Override 제거의 상세 관계는 별도 정리한다.
+Theme Resolution의 우선순위는 Foundation Defaults → Preset → Theme → Mode → Override를 유지한다. Preset 적용에 의한 사용자 Theme Document 변경과 순수 Resolution을 구분한다. 구체적 부분 병합 단위는 후속 설계 대상이다. 참조 무효화 시 편집 응답은 §2.1, 권장 구성과 명시적 선택의 충돌은 §2.2를 따른다. 기존 Reset Section 및 Reset Theme 계약과 Override 제거의 상세 관계는 별도 정리한다.
 
 ### 2.1. 참조 충돌 및 불완전 Draft (합의, 2026-12-02)
 
@@ -47,6 +47,14 @@ Palette 또는 Preset 변경으로 Semantic Mapping이나 Override의 기존 참
 기존 [Library Distribution](../plans/2026-11-29-library-distribution-design.md) §3.3의 Error / Warning / Recommendation 구분을 유지한다. 불완전한 Draft의 편집 허용은 유효한 해석 결과를 보장한다는 의미가 아니다. 접근성 위험 경고와 기술적 오류를 구분한다.
 
 불완전한 Draft의 로컬 저장 및 복원 가능 여부, 편집용 문서 JSON Import/Export와 디자인 산출물 Export의 상세 구분은 Authoring 분석에서 결정한다. 오류 상태에서 이전 유효 Preview를 유지할지 여부는 Evaluation 분석에서 결정한다.
+
+### 2.2. 복수 Preset의 구성 충돌 (합의, 2026-12-02)
+
+Preset이 제안하는 권장 구성과 사용자가 해당 표현 축에서 명시적으로 선택한 구성이 겹치면 명시적 선택을 우선한다. Style Preset의 Typography 및 Density 권장 설정이나 Palette의 권장 Semantic Mapping은 독립적으로 선택한 해당 구성을 덮어쓰지 않는다. 명시적 선택이 없는 경우 권장 구성을 활용할 수 있다.
+
+이 정책은 §2의 Theme Preset 전체 교체 및 부분 Preset의 대상 구성 교체 정책을 유지한다. 사용자가 명시적으로 전체 교체 또는 해당 구성 교체를 요청하는 행동과 부수적으로 제안되는 권장 설정을 구분한다. 기존 Override의 최종 우선순위는 유지한다.
+
+동일 수준의 복수 권장 구성 간 충돌, 권장 설정의 적용 단위와 구체적 표현 방식은 후속 설계에서 결정한다.
 
 ## 3. 후속 분석
 
