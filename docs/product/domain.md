@@ -74,8 +74,29 @@ Asset Governance는 독립 Domain이 아닌 Foundation, Theme, Pattern, Composit
 
 상세 정책은 [Asset Governance](../plans/2026-11-30-asset-governance-design.md) 및 [Package Release Policy](../plans/2026-12-01-package-release-policy-design.md)를 따른다. Authoring Document의 편집 생명주기는 Asset Lifecycle과 별개다. Research Lab의 구현 면제와 공개 제한은 유지하며 Library에 편입할 때 대상 Domain 및 Governance의 정책을 적용한다.
 
-## 6. 후속 분석 후보 (미확정)
-- Catalog, Evaluation, Portability, Distribution: 독립 Domain인지 Application Capability인지 검토한다.
+## 6. Evaluation — Application Capability (합의, 2026-12-02)
+
+Evaluation은 독립 Domain으로 승격하지 않는다. Preview, Comparison, Inspector 및 Validation을 통해 디자인 정의와 사용자 작업물의 실제 표현을 확인하고 각 Domain의 검증 정책을 적용하는 Application Capability로 분류한다.
+
+| 검증 대상 | 정책 소유자 |
+| --- | --- |
+| Palette 및 Scale 유효성 | Foundation |
+| Resolution 및 Mapping | Theme |
+| Variant 및 Visual State | Pattern |
+| 배치 및 계층 관계 | Composition |
+| 사용자 문서 유효성 | Authoring |
+| 공개 및 배포 자격 | Asset Governance 공통 Policy |
+
+Evaluation은 검증 정책을 재정의하지 않는다. 순수한 디자인 해석 및 규칙의 검증은 해당 Domain에 남기며 브라우저의 실제 표현 검사는 Application이 필요한 실행 환경을 활용해 수행한다. Resolver의 기대값과 대상 요소의 실제 적용값을 구분한다. 해석 성공과 필수 접근성 검증 통과도 구분한다.
+
+Preview/Comparison 조건 및 검사 대상은 문서 정본과 구분되는 Application 상태로 취급한다. 동일 Composition에 대해 A/B의 Theme, Mode, Density, logical viewport, local override 조건을 독립적으로 유지한다. Split/Switch 등 표시 방식의 변화가 비교 조건 또는 문서 내용을 변경하지 않는다. 기존 계약에서 명시된 비교 설정의 저장 가능성은 유지하며 구체적인 상태 소유권 및 저장 범위는 후속 분석에서 결정한다.
+
+Evaluation은 Library 상세, Theme Studio, Playground 등 필요한 Surface에서 사용한다. 모든 Surface가 동일한 기능과 UI를 제공해야 한다는 뜻은 아니다. 별도의 평가 결과물 Entity, 평가 이력, 범용 DOM 검사 도구를 선제 도입하지 않는다. Asset Governance의 Integration 검증 기록은 기존 정책에 따라 관리하며 이와 구분한다.
+
+상세 동작은 [Workbench Surface Contract](../plans/2026-12-02-workbench-surface-contract-design.md) §6, [Workbench IA](../plans/2026-11-29-workbench-ia-design.md), [Library Distribution](../plans/2026-11-29-library-distribution-design.md) §3.3 및 Asset Governance를 따른다. 구체적인 API, 렌더링 구성 및 Infrastructure 경계는 후속 설계에서 결정한다.
+
+## 7. 후속 분석 후보 (미확정)
+- Catalog, Portability, Distribution: 독립 Domain인지 Application Capability인지 검토한다.
 - Contexts 및 Research: 콘텐츠 제공 책임과 독립 모델 필요 여부를 검토한다.
 
 후속 후보는 신규 기능 또는 구현 요구사항의 확정을 의미하지 않는다.
