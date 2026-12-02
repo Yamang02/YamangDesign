@@ -58,6 +58,20 @@ Preset이 제안하는 권장 구성과 사용자가 해당 표현 축에서 명
 
 최종 해석 순서는 Foundation Defaults → Preset 권장 구성(동일 수준 충돌 시 마지막 적용 우선) → Theme의 명시적 구성 → Mode → Override이다. 권장 설정의 구체적 적용 단위 및 자료 표현 방식은 후속 설계에서 결정한다.
 
+### 2.3. Mode — 기본값과 선택/편집 경계 (합의, 2026-12-02)
+
+Light Mode를 기본 Mode로 설정한다. 명시적인 Mode 선택이 없는 표현 조건은 Light Mode를 사용한다. Mode는 동일 Theme의 조건별 부분 구성을 표현하며 독립적인 완성 Theme을 강제하지 않는다.
+
+| 행동 | 변경 대상 |
+| --- | --- |
+| Preview에서 Mode 선택 | 해당 Preview의 표현 조건 |
+| Theme Studio에서 Mode 정의 편집 | 사용자 Theme Document |
+| Mode 설정 초기화 | 해당 Mode의 변경 설정 |
+
+현재 선택된 Mode와 Mode 정의를 구분한다. Preview의 Mode 선택 자체는 문서 변경이나 문서 History의 기록 대상이 아니다. Mode 정의 편집 및 초기화는 Authoring의 문서 변경으로 처리한다.
+
+Mode의 상위 계약과 Light 기본값만 확정한다. 구체적인 Dark Mode 표현, 추가 Mode의 지원 범위, Mode별 Mapping/Override 및 초기화 세부 계약은 후속 필요에 따라 결정한다. 기존 Shell의 고정 Light 정책과 Preview Scope 독립성을 유지한다.
+
 ## 3. 후속 분석
 
-Theme의 나머지 동작 → Pattern → Composition → Authoring → Evaluation → Governance. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.
+Theme의 남은 세부 계약 → Pattern → Composition → Authoring → Evaluation → Governance. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.

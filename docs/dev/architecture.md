@@ -99,3 +99,7 @@ Preset 적용 정책은 Product Behavior/Constraints §2를 정본으로 한다.
 - Theme Resolution의 예상 가능한 기술적 무효성은 실패 Result 및 진단으로 표현한다. Error / Warning / Recommendation의 제품 의미를 유지한다.
 
 React Error Boundary의 적용 범위는 렌더링 계열 오류이며 이벤트 처리 및 비동기 실행 실패를 자동으로 포착한다고 가정하지 않는다. 해당 실행 경계의 오류 전달 방식, 공통 Result 및 오류 코드의 구체적 타입, 진단과 로깅 계약, 최종 예외 처리 및 검증 방식은 후속 기술 설계에서 결정한다. Research Lab의 기존 면제 경계는 유지한다.
+
+## 13. Mode 정의와 선택 상태의 분리 (합의, 2026-12-02)
+
+[Product Behavior](../product/behavior.md) §2.3 및 [Product Constraints](../product/constraints.md) §2.3을 따른다. Mode Definition은 Theme의 조건별 구성으로 표현한다. 기본 Mode는 Light이며 현재 선택된 Preview Mode는 해석의 명시적 조건으로 전달한다. Mode 선택 자체는 Authoring 문서 Mutation 및 History 기록 대상이 아니다. 사용자 Mode 정의의 변경은 Authoring 공개 변경 계약을 따른다. Mode의 구체적 Schema, 지원 목록, 해석 및 CSS 적용 구현은 필요에 따라 후속 설계한다. 별도의 Mode 관리 체계나 Dark Mode 구현을 이 합의로 확정하지 않는다.

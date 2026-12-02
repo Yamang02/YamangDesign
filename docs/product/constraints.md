@@ -43,6 +43,16 @@
 - Theme Preset 전체 교체와 부분 Preset의 명시적 대상 교체 정책 및 Override의 최종 우선순위는 유지한다.
 - 동일 수준의 권장 구성 간 충돌은 마지막 적용을 우선한다. 이 기준을 명시적 선택, Mode 또는 Override보다 권장값을 우선하는 근거로 사용하지 않는다.
 
+### 2.3. Mode (합의, 2026-12-02)
+
+- Light Mode를 기본 Mode로 사용한다. 명시적으로 선택한 유효 Mode가 있으면 그 조건을 사용한다.
+- 명시적인 잘못된 Mode 참조를 Light로 조용히 대체하지 않는다. 기존 Resolver 오류 정책을 유지한다.
+- Mode 변경은 Theme의 정체성과 의미적 역할을 유지한다. Mode를 색상 Mapping에만 한정하지 않는다.
+- 현재 Preview Mode 선택은 Theme Document 및 그 History를 변경하지 않는다.
+- Mode 정의의 편집은 Authoring의 문서 변경 정책을 따른다.
+- Mode의 구체적 표현 값 및 지원 범위는 선제 확정하지 않는다.
+- Shell의 고정 Light 정책과 Preview Scope의 독립성을 유지한다.
+
 ## 3. 후속 분석
 
 Theme의 나머지 동작, Pattern, Composition, Authoring, Evaluation, Governance의 제약을 순차적으로 이관한다. 기존 승인 제약은 별도 변경 합의 전까지 유효하다.
