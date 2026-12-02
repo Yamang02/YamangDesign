@@ -19,6 +19,18 @@ Palette와 Scale의 구성은 기존 합의를 유지한다. Palette는 기존 5
 
 세부 근거: [Token Inventory & Foundation Taxonomy](../plans/2026-11-30-token-inventory-design.md) §§4–7, [Shared Language](../plans/2026-11-29-shared-language-design.md), [Workbench IA](../plans/2026-11-29-workbench-ia-design.md) §§4.5–4.7.
 
-## 2. 후속 분석
+## 2. Theme — Preset 적용 (합의, 2026-12-02)
 
-Theme → Pattern → Composition → Authoring → Evaluation → Governance. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.
+| 행동 | 제품의 응답 |
+| --- | --- |
+| Theme Preset 적용 | 기존 Theme 구성 전체를 선택한 Preset의 구성으로 교체한다. 기존 명시적 Override는 유지한다. |
+| 부분 Preset 적용 | Preset이 정의한 구성만 교체한다. 대상 외 구성과 기존 명시적 Override는 유지한다. |
+| 명시적 Override Reset | 사용자가 지정한 범위의 Override를 제거하고 해당 구성의 해석값을 따른다. |
+
+예를 들어 Brutalism Style Preset이 Shape 및 Stroke만 정의한다면 Palette와 Typography는 유지한다. Palette Preset은 대상 Palette의 구성만 교체한다. Preset 적용 시 기존 Override가 최종 표현값에 계속 영향을 줄 수 있다.
+
+Theme Resolution의 우선순위는 Foundation Defaults → Preset → Theme → Mode → Override를 유지한다. Preset 적용에 의한 사용자 Theme Document 변경과 순수 Resolution을 구분한다. 구체적 부분 병합 단위, 복수 Preset 간 충돌, 유지된 Override의 참조가 무효해진 경우의 편집 응답은 후속 안건으로 남긴다. 기존 Reset Section 및 Reset Theme 계약과 Override 제거의 상세 관계는 별도 정리한다.
+
+## 3. 후속 분석
+
+Theme의 나머지 동작 → Pattern → Composition → Authoring → Evaluation → Governance. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.

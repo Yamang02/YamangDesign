@@ -41,7 +41,7 @@ Product 의미는 [Product Domain §10](../product/domain.md#10-style--theme--pr
 
 Style의 표현 방향은 의미적 개념으로 유지한다. 별도의 Style Entity 및 전용 Style Resolver를 도입하지 않고 공통 Preset 표현 체계로 Style Preset을 지원한다. 각 Preset은 구성 데이터로 정의하며 유효성 검증은 해당 Domain이 담당한다. 부분 구성이라는 사실만으로 Style로 분류하지 않는다. 예를 들어 Style Preset은 Shape, Stroke, Elevation 등 일관된 표현 방향에 필요한 설정을 제공할 수 있다. Palette Preset과 Theme Preset도 사전 정의 구성이라는 공통 의미를 갖되 구성 대상과 유효성 정책은 다를 수 있다.
 
-모든 Preset을 하나의 물리 Schema, Entity, 클래스 또는 범용 Registry로 강제한다는 의미는 아니다. Preset의 소유권은 Product Domain §10을 따른다. 부분 구성의 적용/병합/충돌/Override 규칙, Theme Definition 및 Mode와의 참조 계약은 후속 합의에서 확정한다. 기존 Foundation Defaults → Preset → Theme → Mode → Override의 상위 우선순위를 유지한다.
+모든 Preset을 하나의 물리 Schema, Entity, 클래스 또는 범용 Registry로 강제한다는 의미는 아니다. Preset의 소유권은 Product Domain §10을 따른다. Preset 적용의 상위 변경 범위 및 Override 보존 정책은 [Product Behavior](../product/behavior.md) §2와 [Product Constraints](../product/constraints.md) §2를 따른다. 구체적인 병합 단위, 충돌 처리, Theme Definition 및 Mode와의 참조 계약은 후속 합의에서 확정한다. 기존 Foundation Defaults → Preset → Theme → Mode → Override의 상위 우선순위를 유지한다.
 
 ## 6. 후속 설계
 
@@ -68,3 +68,7 @@ Theme Resolution에 필요한 Pattern/Composition의 Component Token 정의 등�
 ## 8. Foundation 생성의 실행 경계 (합의, 2026-12-02)
 
 [Product Behavior §1](../product/behavior.md) 및 [Product Constraints §1](../product/constraints.md)을 따른다. Foundation 생성 규칙은 상태 변경을 수반하지 않는 순수한 계산으로 제공한다. 입력과 출력은 React, DOM, 저장소, 사용자 문서 및 Preview 상태에 의존하지 않는다. Library 탐색의 일시적 조건 변경과 사용자 Theme Document의 변경을 구분하며 후자는 Authoring의 공개 Application 변경 계약을 사용한다. 순수 생성 기능을 독립적인 Mutation Use Case로 승격하지 않는다. 구체적인 함수 계약, 색상 생성 알고리즘 및 검증 구현은 후속 설계에서 결정한다.
+
+## 9. Theme Preset 적용의 실행 경계 (합의, 2026-12-02)
+
+Preset 적용 정책은 Product Behavior/Constraints §2를 정본으로 한다. Theme은 대상 구성의 교체 및 최종 해석에 필요한 순수 규칙을 제공하고 Authoring은 사용자 문서에 변경을 반영한다. 전체 구성 교체와 부분 구성 교체를 구분하며 명시적 Override를 Preset 구성과 구분하여 보존한다. 별도의 Preset Entity 상속 구조나 범용 deep merge를 전제하지 않는다. 문서 변경의 공개 Application 계약, 실제 자료구조, 복수 부분 Preset의 합성 및 오류 처리 방식은 후속 설계에서 결정한다.

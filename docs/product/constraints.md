@@ -16,6 +16,15 @@
 
 세부 근거: [Token Inventory & Foundation Taxonomy](../plans/2026-11-30-token-inventory-design.md), [Shared Language](../plans/2026-11-29-shared-language-design.md).
 
-## 2. 후속 분석
+## 2. Theme — Preset 적용 (합의, 2026-12-02)
 
-Theme, Pattern, Composition, Authoring, Evaluation, Governance의 제약을 순차적으로 이관한다. 기존 승인 제약은 별도 변경 합의 전까지 유효하다.
+- Theme Preset 적용은 전체 Theme 구성을 교체한다. 명시적 Override는 전체 교체 대상에서 제외한다.
+- 부분 Preset 적용은 정의된 구성으로 범위를 제한한다. 대상 외 구성은 변경하지 않는다.
+- Preset 변경으로 기존 명시적 Override를 자동 제거하지 않는다. 제거는 사용자의 명시적 Reset에 따른다.
+- Preset 적용이 Theme Resolution의 기존 우선순위를 바꾸지 않는다.
+- 유지된 Override의 기술적 유효성을 면제하지 않는다. 기존 Resolver의 참조 오류 및 진단 정책을 유지한다. 구체적 충돌 복구 정책은 미확정이다.
+- 원본 Library 자산은 수정하지 않는다. 사용자 문서 변경은 Authoring의 책임이다.
+
+## 3. 후속 분석
+
+Theme의 나머지 동작, Pattern, Composition, Authoring, Evaluation, Governance의 제약을 순차적으로 이관한다. 기존 승인 제약은 별도 변경 합의 전까지 유효하다.
