@@ -75,7 +75,7 @@ Preset 적용 정책은 Product Behavior/Constraints §2를 정본으로 한다.
 
 ## 10. Draft 편집과 Resolution 유효성 경계 (합의, 2026-12-02)
 
-[Product Behavior](../product/behavior.md) §2.1 및 [Product Constraints](../product/constraints.md) §2.1을 따른다. Authoring의 편집 허용 조건과 Theme Resolver의 유효한 결과 산출 조건을 구분한다. 참조가 일시적으로 무효한 편집 Draft를 표현할 수 있어야 한다. Theme Resolver는 기술적 오류를 진단하고 유효한 Resolved Theme을 반환하지 않는다. Evaluation은 해당 오류를 Preview에 전달하며 Distribution 및 디자인 산출물 Export는 유효하지 않은 해석 결과를 성공 산출물로 사용하지 않는다. 편집 상태와 해석 결과를 동일 정본으로 취급하지 않는다. 실제 Draft 타입, 오류 결과 계약, 저장 정책 및 이전 Preview 유지 방식은 후속 설계에서 결정한다.
+[Product Behavior](../product/behavior.md) §2.1 및 [Product Constraints](../product/constraints.md) §2.1을 따른다. Authoring의 편집 허용 조건과 Theme Resolver의 유효한 결과 산출 조건을 구분한다. 참조가 일시적으로 무효한 편집 Draft를 표현할 수 있어야 한다. Theme Resolver는 기술적 오류를 진단하고 유효한 Resolved Theme을 반환하지 않는다. Evaluation은 해당 오류를 Preview에 전달하며 Distribution 및 디자인 산출물 Export는 유효하지 않은 해석 결과를 성공 산출물로 사용하지 않는다. 편집 상태와 해석 결과를 동일 정본으로 취급하지 않는다. 실제 Draft 타입, 오류 결과 계약 및 이전 Preview 유지 방식은 후속 설계에서 결정한다. 불완전한 Draft의 저장 및 Export 유효성은 Product Behavior/Constraints §5를 따른다.
 
 ## 11. Preset 권장 구성과 명시적 선택의 해석 경계 (합의, 2026-12-02)
 
@@ -121,3 +121,7 @@ Preset 선택과 직접 조합을 위한 별도 등록 절차, 모든 조합의 
 [Product Behavior](../product/behavior.md) §4 및 [Product Constraints](../product/constraints.md) §4를 따른다. Composition은 계층, Root 및 배치 관계에 관한 구조적 유효성 규칙을 제공한다. Pattern의 Slot 허용 관계는 공개 표현 계약을 통해 활용하며 정의 소유권을 중복하지 않는다. Authoring의 공개 Application 변경 계약은 변경 결과가 구조적 무결성을 충족하는 경우에만 문서에 반영한다. 예상 가능한 구조 위반은 §12의 Result 정책을 따른다.
 
 구조적 검증을 Presentation의 메뉴 또는 Drag-and-Drop 제약만으로 대체하지 않는다. 표현상의 적합성은 Evaluation의 검증 책임과 구분한다. 구체적인 Block 모델, 명령별 원자성, Import 검증 및 복구 계약은 후속 설계에서 결정한다.
+
+## 17. 작업 문서 보존과 디자인 산출물 검증 경계 (합의, 2026-12-02)
+
+[Product Behavior](../product/behavior.md) §5 및 [Product Constraints](../product/constraints.md) §5를 따른다. Persistence와 작업 문서 Portability의 허용 조건은 문서 구조적 유효성을 기준으로 한다. Theme Resolution의 성공을 작업 문서 저장의 필수 조건으로 삼지 않는다. 디자인 산출물 Export는 해당 소비 계약의 유효한 해석 결과를 요구한다. 편집용 JSON과 해석된 소비용 JSON을 동일 계약으로 간주하지 않는다. 구체적인 schema, 출력 지원 범위, Import 검증, 손상 문서 복구, 저장/Export 실행 순서 및 오류 계약은 후속 설계에서 결정한다.

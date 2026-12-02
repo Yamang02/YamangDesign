@@ -46,7 +46,7 @@ Palette 또는 Preset 변경으로 Semantic Mapping이나 Override의 기존 참
 
 기존 [Library Distribution](../plans/2026-11-29-library-distribution-design.md) §3.3의 Error / Warning / Recommendation 구분을 유지한다. 불완전한 Draft의 편집 허용은 유효한 해석 결과를 보장한다는 의미가 아니다. 접근성 위험 경고와 기술적 오류를 구분한다.
 
-불완전한 Draft의 로컬 저장 및 복원 가능 여부, 편집용 문서 JSON Import/Export와 디자인 산출물 Export의 상세 구분은 Authoring 분석에서 결정한다. 오류 상태에서 이전 유효 Preview를 유지할지 여부는 Evaluation 분석에서 결정한다.
+불완전한 Draft의 로컬 저장 및 편집용 문서 Export 허용 정책은 §5를 따른다. Import 및 복구의 세부 계약은 후속 분석 대상이다. 오류 상태에서 이전 유효 Preview를 유지할지 여부는 Evaluation 분석에서 결정한다.
 
 ### 2.2. 복수 Preset의 구성 충돌 (합의, 2026-12-02)
 
@@ -122,6 +122,22 @@ Playground의 Composition은 구조적 무결성을 유지하며 표현상의 �
 
 기존 [Workbench Surface Contract](../plans/2026-12-02-workbench-surface-contract-design.md) §8.1의 Root ContainerBlock, 중첩 Container, UiPatternBlock의 허용 Slot 및 ContentBlock 계약을 계승한다. 세부 편집 명령, 선택 및 History 정책은 Authoring 분석에서 정리한다.
 
-## 5. 후속 분석
+## 5. Authoring — 작업 문서와 디자인 산출물 (합의, 2026-12-02)
 
-Authoring → Evaluation → Governance. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.
+Document는 사용자 작업을 보존하고 다시 편집하기 위한 원본이다. ThemeDocument는 사용자 Theme 구성 및 참조를, CompositionDocument는 Block 계층과 배치 및 Variant 설정을 보존한다. 기존 문서 교환 형식은 .yamang-theme.json 및 .yamang-composition.json이다.
+
+디자인 산출물은 외부 소비에 필요한 해석 결과다. Theme의 유효한 CSS 변수 및 Resolved Token JSON이 대표 사례다. Composition의 외부 소비 산출물은 제공 범위와 형식을 별도로 결정한다. 이 정책으로 완성 UI 코드나 Composition Export 기능을 신규 승인하지 않는다.
+
+| 상태 | 정상 편집 | 로컬 저장 | 작업 문서 Export | 유효한 디자인 산출물 Export |
+| --- | --- | --- | --- | --- |
+| 구조 및 표현 참조 유효 | 허용 | 허용 | 허용 | 허용 |
+| 문서 구조 유효, 표현 참조 오류 | 허용 | 허용 | 허용 | 차단 |
+| 문서 구조적 무결성 위반 | 차단 | 차단 | 차단 | 차단 |
+
+허용은 해당 기능이 지원되는 경우의 유효성 정책이며 모든 문서 종류의 디자인 산출물 Export 지원을 의미하지 않는다. 표현 참조 오류를 포함하는 작업 문서도 보존할 수 있어야 한다. 유효한 디자인 산출물로 표시하지 않는다. 접근성 필수 검증과 기술적 해석 성공을 구분하는 기존 정책을 유지한다.
+
+구조적으로 손상된 외부 문서의 Import 및 복구는 별도 분석한다. 로컬 저장, 작업 문서 Export 및 디자인 산출물 Export는 의미상 독립적이며 기존 Surface Contract의 Export 시 로컬 쓰기 관련 모호한 문구는 후속 저장 동작 분석에서 정리한다.
+
+## 6. 후속 분석
+
+Authoring의 나머지 동작 → Evaluation → Governance. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.
