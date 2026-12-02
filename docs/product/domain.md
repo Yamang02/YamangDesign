@@ -22,7 +22,7 @@ Color Scale 생성은 Foundation의 책임이다. 선택된 Palette 및 Mapping�
 
 Foundation이 특정 사용자 Theme, 편집 문서 또는 Preview 상태를 알 필요는 없다. Theme Definition과 Resolved Theme을 구분하고 해석 결과를 독립적인 편집 정본으로 중복 관리하지 않는다. 기존 Resolution 우선순위 Foundation Defaults → Preset → Theme → Mode → Override를 유지한다.
 
-Token 계층별 정의 소유권은 §9를 따른다. Style의 구체적 소유권과 Domain 간 참조 방향은 후속 분석에서 확정한다. Layout과 Layering은 기존 taxonomy에 따라 각각 Composition 및 Presentation 규격으로 다루며 Foundation에 일괄 포함하지 않는다.
+Token 계층별 정의 소유권은 §9를 따른다. Style의 구체적 소유권은 후속 분석에서 확정한다. Domain 간 관계는 §11을 따른다. Layout과 Layering은 기존 taxonomy에 따라 각각 Composition 및 Presentation 규격으로 다루며 Foundation에 일괄 포함하지 않는다.
 
 ## 3. Pattern / Composition (합의, 2026-12-02)
 
@@ -122,7 +122,7 @@ Contexts와 Research는 정적으로 관리되는 콘텐츠 제공 영역으로 
 | Build/Release Capability | Distribution |
 | 콘텐츠 영역 | Contexts, Research (Lab 포함) |
 
-5개 논리적 Domain의 상위 분류를 확정한다. 개별 자원의 세부 소유권(Style 등), Domain 간 참조 방향, 문서 상태 전이, 불변 조건과 세부 모델은 후속 분석 대상이다. 이 분류는 물리적 Package, 모듈 또는 Bounded Context의 일대일 분리를 승인하지 않는다.
+5개 논리적 Domain의 상위 분류를 확정한다. 개별 자원의 세부 소유권(Style 등), 문서 상태 전이, 불변 조건과 세부 모델은 후속 분석 대상이다. 이 분류는 물리적 Package, 모듈 또는 Bounded Context의 일대일 분리를 승인하지 않는다.
 
 ## 9. Token 소유권 (합의, 2026-12-02)
 
@@ -138,7 +138,7 @@ Component Token의 소유권은 시각적 표현과 배치·관계 중 해당 �
 
 Theme은 각 Domain이 소유하는 Token 정의를 참조하여 최종 값을 해석한다. 정의 소유권과 최종 값의 Resolution 책임을 구분한다. Theme Resolution의 기존 우선순위와 진단 정책을 유지하며 Theme이 각 Domain의 Token 정의를 중복 소유하지 않는다. Authoring은 사용자 문서의 Token 설정 및 Override를 소유하고 원본 자산 정의를 변경하지 않는다.
 
-기존 [Shared Language](../plans/2026-11-29-shared-language-design.md)의 Token 정의와 [Pattern Systemization](../plans/2026-11-29-pattern-systemization-design.md) §5의 직접 참조 허용 정책을 유지한다. 모든 계층의 순차 참조, 모든 Token의 Component Token 래핑 또는 개별 Token Entity를 강제하지 않는다. Foundation taxonomy는 표현 자원의 분류이며 Token 정의 소유권과 동일한 분류로 해석하지 않는다. Namespace, 구체적 Token 목록, 참조 방향 및 Resolution 구현은 후속 설계에서 결정한다.
+기존 [Shared Language](../plans/2026-11-29-shared-language-design.md)의 Token 정의와 [Pattern Systemization](../plans/2026-11-29-pattern-systemization-design.md) §5의 직접 참조 허용 정책을 유지한다. 모든 계층의 순차 참조, 모든 Token의 Component Token 래핑 또는 개별 Token Entity를 강제하지 않는다. Foundation taxonomy는 표현 자원의 분류이며 Token 정의 소유권과 동일한 분류로 해석하지 않는다. Namespace, 구체적 Token 목록, 개별 참조 계약 및 Resolution 구현은 후속 설계에서 결정한다.
 
 ## 10. Style / Theme / Preset / Override (의미 정리, 2026-12-02)
 
@@ -154,3 +154,11 @@ Style과 Theme의 구분 기준은 변경 범위의 크기나 속성 개수가 �
 Style Preset은 표현 방향을 재사용하기 위한 사전 정의 구성이다. Theme Preset은 전체 표현 환경의 권장 구성을 제공한다. Preset은 특정 Domain이나 디자인 계층에만 종속되는 의미가 아니다. 기존 [Shared Language](../plans/2026-11-29-shared-language-design.md)의 정의를 유지한다.
 
 Style을 별도의 기술 모델로 만들지 않고 공통 Preset 체계의 부분 구성으로 표현하는 방안은 [Development Architecture](../dev/architecture.md)의 검토안에 기록한다. 이 구현 방안과 Style 및 Preset의 세부 소유권은 사용자 확정 전까지 미확정으로 유지한다.
+
+## 11. Domain 간 의미 관계 (합의, 2026-12-02)
+
+Foundation은 독립적인 표현 자원과 생성 규칙을 제공한다. Theme, Pattern, Composition은 이를 활용하며 서로의 공개 디자인 계약을 참조할 수 있다. Authoring은 사용자 작업물의 의미와 유효성에 필요한 디자인 Domain을 활용한다. 디자인 정의는 Authoring에 의존하지 않는다.
+
+Pattern 및 Composition은 Theme의 Semantic Token을 참조할 수 있고 Theme은 각 Domain의 Component Token 정의를 입력으로 해석할 수 있다. 이러한 의미적 참조와 구현 의존 방향을 구분한다. 자산의 정의 소유권을 이동하거나 정본을 중복 관리하지 않는다. Palette의 권장 Semantic Mapping 참조 등 기존 공개 계약을 유지한다.
+
+구현 의존 방향 및 조합 원칙은 [Development Architecture](../dev/architecture.md) §7을 따른다.

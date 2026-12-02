@@ -20,7 +20,7 @@
 
 ## 2. 논리적 책임과 소유권 (합의)
 
-[Product Domain](../product/domain.md)의 5개 Domain 및 Capability 분류를 따른다. 논리적 Domain, FSD Slice 및 물리 Package의 일대일 대응을 강제하지 않는다. Asset Governance는 공통 Policy이며 별도의 런타임 자산 관리 시스템을 요구하지 않는다. Distribution은 Build/Release 책임이다. Library의 디자인 정의와 사용자 작업 문서를 분리한다. Token 정의는 해당 디자인 Domain이 소유하고 Theme이 최종 값을 해석한다. 구체적인 모델, 참조 방향 및 API는 후속 설계 대상이다.
+[Product Domain](../product/domain.md)의 5개 Domain 및 Capability 분류를 따른다. 논리적 Domain, FSD Slice 및 물리 Package의 일대일 대응을 강제하지 않는다. Asset Governance는 공통 Policy이며 별도의 런타임 자산 관리 시스템을 요구하지 않는다. Distribution은 Build/Release 책임이다. Library의 디자인 정의와 사용자 작업 문서를 분리한다. Token 정의는 해당 디자인 Domain이 소유하고 Theme이 최종 값을 해석한다. 구체적인 모델, API 및 물리 경계는 후속 설계 대상이다. Domain 간 구현 의존 방향은 §7을 따른다.
 
 ## 3. 실행 및 강제 정책 (합의)
 
@@ -46,3 +46,21 @@ Style의 표현 방향은 의미적 개념으로 유지한다. 기술적으로 �
 ## 6. 후속 설계
 
 Product Behavior/Constraints → Use Case Inventory → Mutation Shapes/State Ownership → Application Public API → Runtime → Physical Architecture/Enforcement → E33 재편. 세부 설계의 정본은 해당 책임 문서로 이관하고 동일 정책을 중복 정의하지 않는다.
+
+## 7. Domain 간 구현 의존 관계 (합의, 2026-12-02)
+
+직접 구현 의존의 허용 방향은 다음과 같다. 허용 관계는 반드시 import하거나 물리 모듈을 분리해야 한다는 뜻이 아니다.
+
+| Domain | 직접 구현 의존 허용 대상 |
+| --- | --- |
+| Foundation | 다른 디자인 Domain 없음 |
+| Theme | Foundation |
+| Pattern | Foundation |
+| Composition | Foundation |
+| Authoring | 필요한 디자인 Domain |
+
+Theme, Pattern, Composition의 수평 관계는 필요한 공개 디자인 계약과 입력 데이터를 통해 표현한다. 각 Domain이 다른 Domain의 내부 구현 또는 자산 목록 수집에 의존하지 않는다. Foundation의 권장 Mapping 참조 역시 데이터/공개 계약의 참조이며 Theme 구현 의존을 요구하지 않는다.
+
+Theme Resolution에 필요한 Pattern/Composition의 Component Token 정의 등은 상위 조합 지점에서 각 소유자의 공개 계약을 통해 수집하고 명시적으로 입력한다. Theme은 입력된 정의의 최종 값을 해석하며 정의를 중복 소유하지 않는다. Library 내부 조합은 Workbench Runtime이나 브라우저에 의존하지 않는다. Pattern 또는 Composition이 Semantic Token을 사용하는 것은 Theme 구현의 직접 import를 요구하지 않는다.
+
+순환 구현 의존을 허용하지 않는다. 공개 계약의 물리 위치, 공용 타입의 최소 범위, 조합 지점의 실제 API 및 import graph 검사 방식은 후속 설계에서 결정한다. 이 관계를 구현하기 위한 범용 Domain Framework, Bus, DI Container 또는 모든 Domain에 일괄 적용하는 Port/Adapter를 도입하지 않는다.
