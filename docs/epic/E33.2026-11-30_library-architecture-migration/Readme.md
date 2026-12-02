@@ -83,6 +83,34 @@ P11 이후 P12와 P17을 병행할 수 있다. Library 및 Contexts/Research의 
 | Migration Strategy | 전 Phase |
 | Library Architecture Handoff | 실행 인계 완료; 역사적 근거 보존 |
 
+## 진행 현황 및 인계 (2026-12-02)
+### 현재 상태
+- 완료(Phase 리뷰와 통합 검증 통과): P01–P12, P17.
+- 구현·Phase 검증 완료, epic 브랜치에 merge, **PM quality review 미완**: P13, P14, P15, P19, P20, P21, P23, P24. 각 Phase 문서의 `## 결과`에 산출물과 남은 일을 기록했다.
+- 브라우저 검증 미통과: P18. 기존 화면 콘솔 오류 9건 때문이다(P18 문서 참조).
+- 미착수: P16, P22, P25, P26, P27.
+- 통합 검증(epic HEAD): `pnpm lint`, `pnpm typecheck`, `pnpm build` 통과, `pnpm test` Library 40·Workbench 227 통과. 브라우저 검증 통과: verification, specimens, pattern-migration, library, theme-studio, playground, shared-surface, contexts. 실패: routing(P18, 기존 콘솔 오류). 미실행: research(P24 기준선 비교).
+
+### 사용자 결정·확인 대기
+1. useEffect 감사(`## 후속`의 브리프) 실행 시점. 웨이브 2 PM quality review와 함께 진행하는 것을 권장한다.
+2. Admin Shell 데모 데이터(`Yamang Admin`, `Recon Operator`, `Reviewer`, `@yamang.design` 주소)가 공개 가능한 합성 데이터인지(P23).
+3. 72개 밖 Token 추가 여부(P14 차이표 C 항목, Badge intent 축). Stable 결정 시 함께 검토한다.
+
+### 다음 작업 순서 (권장)
+1. 웨이브 2 PM quality review와 useEffect 감사(사용자 승인 후).
+2. P16 library-integration: build.mjs의 foundation export에 P13 preset 반영, Candidate 모듈의 stable tarball 유입 차단, P14 route 요청 owner를 'p14'로 수정, P15 Catalog 연결, manifest·exports 통합.
+3. P22 workbench-integration: P19/P20 route 연결, P17 mock을 P21 IndexedDB·Panel로 교체, Playground Theme 소스 결정(P20 문서), 기존 화면 콘솔 오류 3건(Atoms 중첩 button, Input controlled/defaultValue, ColorUsageDiagram key) 수정 후 P18 브라우저 검증 재통과.
+4. P25 contexts-research-integration: P23/P24 route 연결, research 브라우저 검증 재실행, 공개 빌드 제외 정책 검증.
+5. P26 legacy-retirement → P27 release-verification.
+
+### 작업 방식 (다른 환경에서 재개)
+- 브랜치: `epic/E33-library-architecture-migration`이 통합 기준이다. Phase 작업은 `feat/E33/P##-scope` 브랜치를 epic HEAD에서 만들고, 저장소 밖 `../YamangDesign.worktrees/E33-P##` worktree에서 진행한 뒤 PM이 리뷰·커밋·merge한다.
+- 구현 워커: Codex CLI `codex exec -m gpt-6-luna -c model_reasoning_effort=xhigh --dangerously-bypass-approvals-and-sandbox -C <worktree> -o <final.txt> - < <brief.md>`. 재작업은 `codex exec resume <session-id> ...`.
+- 워커 brief 구성: Phase 원문(목표·변경 범위·체크리스트), 승인된 결정, 허용·금지 write-set, 동결 계약 경로(docs/plans의 Vertical Slice Contract, Asset Migration Inventory, Workbench Surface Contract, Package Release Policy), 검증 명령, 반환 형식. 워커는 커밋하지 않고 PM이 write-set 검사 → spec review → quality review → 커밋한다.
+- brief 공통 규칙: 의존성 추가 금지(PM 단독), 공통 파일 단독 소유(App/nav/pages index는 route 담당, packages/design index·package.json·scripts는 P16), 계약 파일 읽기 전용, 기존 export 경로 유지, headless Chrome(`C:/Program Files/Google/Chrome/Application/chrome.exe` 또는 환경의 Chrome) 검증은 동적 포트와 임시 프로필, 빌드 산출물(dist)은 gitignore 대상이라 생성 허용, 배포 JS에 Workbench 경로 문자열 금지, **React 밖 시스템 동기화가 아닌 새 useEffect 금지(쓸 경우 사유 주석)**.
+- 병렬 실행 시 root 게이트를 동시에 돌리면 공유 `packages/design/dist` 재생성으로 EPERM이 날 수 있으므로 통합 검증은 순차로 실행한다.
+- 실제 npm publish, `private: true` 해제, master 병합, 운영 배포는 별도 사용자 승인 전 금지.
+
 ## 후속
 | 항목 | 종류 | 처분 |
 | --- | --- | --- |
