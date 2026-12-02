@@ -56,8 +56,25 @@ History와 Persistence는 Authoring이 활용하는 Application Capability로 �
 
 공통 Document 모델, Aggregate 경계, 편집 API, Draft/commit/save의 상태 전이 및 구체적 참조 계약은 후속 Behavior/Domain Model 분석에서 결정한다. 공통 Authoring을 도입한다는 이유로 모든 작업물에 같은 데이터 구조나 편집 규칙을 강제하지 않는다.
 
-## 5. 후속 분석 후보 (미확정)
-- Asset Governance: 자산 Lifecycle, 공개 여부, 배포 자격의 소유권.
+## 5. Asset Governance — 공통 Domain Policy (합의, 2026-12-02)
+
+Asset Governance는 독립 Domain이 아닌 Foundation, Theme, Pattern, Composition에 적용되는 공통 Domain Policy로 정의한다. 각 디자인 Domain은 자신이 정의하는 자산의 의미, 식별, 참조, 상태 및 정본을 소유한다. Governance는 공통 성숙도, 공개 및 배포 자격, 검증 증거와 호환성 정책을 제공한다.
+
+| 정책 | 적용 의미 |
+| --- | --- |
+| Asset Lifecycle | Experimental / Candidate / Stable 성숙도 및 진입 조건 |
+| 공개 및 배포 자격 | 사이트 공개, Stable/Experimental 소비 채널, 정식 Package 편입을 독립 판단 |
+| 검증 | 자산의 책임에 해당하는 필수 검증 및 Integration 증거 |
+| 참조 완결성 | 해당 소비 채널에 필요한 참조의 유효성과 완결성 |
+| 호환성 | Package 단위 SemVer, Deprecation 및 제거 |
+
+자산마다 동일한 검증 목록을 강제하지 않는다. 각 Domain은 자신의 불변 조건과 소비 계약을 검증하고 공통 Governance는 그 결과에 따라 자격을 판단한다. Stable 승격 및 정식 Package 편입은 별도 사용자 결정을 유지한다. Catalog, Manifest 및 배포 산출물은 자산 정본을 소비하며 독립적인 자산 정본을 만들지 않는다.
+
+현재 별도의 런타임 자산 관리 및 승격 시스템을 도입하지 않는다. 공통 Policy라는 분류는 중앙 Registry, 공통 Asset Entity, 상속 계층 또는 별도 Service/Package를 강제하지 않는다. 구체적인 metadata 등록·검증·빌드 방식은 후속 설계에서 결정한다.
+
+상세 정책은 [Asset Governance](../plans/2026-11-30-asset-governance-design.md) 및 [Package Release Policy](../plans/2026-12-01-package-release-policy-design.md)를 따른다. Authoring Document의 편집 생명주기는 Asset Lifecycle과 별개다. Research Lab의 구현 면제와 공개 제한은 유지하며 Library에 편입할 때 대상 Domain 및 Governance의 정책을 적용한다.
+
+## 6. 후속 분석 후보 (미확정)
 - Catalog, Evaluation, Portability, Distribution: 독립 Domain인지 Application Capability인지 검토한다.
 - Contexts 및 Research: 콘텐츠 제공 책임과 독립 모델 필요 여부를 검토한다.
 
