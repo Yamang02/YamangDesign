@@ -156,6 +156,27 @@ Save와 Autosave는 동일한 문서 저장 계약을 사용한다. 현재 문�
 
 기존 [Workbench Surface Contract](../plans/2026-12-02-workbench-surface-contract-design.md) §§7.1, 9.2의 저장 정책을 계승하며 Reset Theme의 마지막 저장 snapshot 복구 정책은 본 절로 대체한다.
 
+### 5.2. History — 편집 Transaction (합의, 2026-12-03)
+
+History는 현재 열린 ThemeDocument 또는 CompositionDocument의 편집 행동을 취소하고 복원하는 기능이다.
+
+| 행동 | 기록 단위 |
+| --- | --- |
+| Preset 적용 | 1 Transaction |
+| Slider/Color 연속 조작 | 조작 완료 시 1 Transaction |
+| 연속 텍스트 입력 | 동일 필드 및 동일 편집 맥락의 연속 입력을 병합 |
+| Block 추가/삭제/이동/그룹화/그룹 해제 및 속성 변경 | 의미 있는 편집 행동별 1 Transaction |
+| 복수 Block 이동 및 그룹화 | 전체 변경을 1 Transaction으로 기록 |
+| Reset Section / Reset Theme | 1 Transaction |
+| Preview 조건 변경, 선택 및 일시적 UI 상태 변경 | 기록하지 않음 |
+| Autosave / Save | 기록하지 않음 |
+
+현재 열린 문서 단위의 in-memory History를 사용하며 최대 100개 Transaction을 유지한다. 문서 전환, 종료, 새로고침 시 History를 초기화한다. History 자체는 영속화하지 않는다. Version History와 multi-document Undo를 도입하지 않는다.
+
+Undo/Redo로 반영된 문서 변경도 기존 Autosave 정책을 따른다. 기록 단위는 실제 영속화 호출 횟수와 구분한다. 구조적 무결성과 실패 처리 정책을 유지한다.
+
+기존 [Workbench Surface Contract](../plans/2026-12-02-workbench-surface-contract-design.md) §7.2를 계승한다. 입력 병합의 구체적 시간 및 종료 조건, 키보드 계약, 실제 History 자료구조는 후속 설계에서 결정한다.
+
 ## 6. 후속 분석
 
 Authoring의 나머지 동작 → Evaluation → Governance. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.

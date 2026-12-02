@@ -233,7 +233,7 @@ IndexedDB 권장 근거는 Composition graph, 여러 문서, 브라우저 quota 
 - History는 열려 있는 Theme 또는 Composition document의 편집 변경만 다룬다. Theme token change, block property change, insert/delete/move/group/ungroup는 각각 의미 있는 한 transaction이다. 다중 block group/move는 단일 atomic transaction으로 undo한다.
 - slider/color drag는 pointer-up 1회, text 입력은 동일 path와 merge key의 짧은 연속 입력 1회로 기록한다. undo/redo에서 전체 document snapshot 대신 변경 전/후 값을 가진 typed operation을 권장한다.
 - Selection, panel layout, focus mode, overlay, canvas viewport, preview tab과 transient UI state는 undo 대상에서 제외한다. Version History와 multi-document undo는 제외한다.
-- 단순 구현 권장안: 현재 열린 document 단위 in-memory stack, 최대 100 transaction, document switch/close/reload 시 clear. 별도 영속 Undo log는 저장 schema 및 migration을 키우므로 후속 수요가 확인될 때까지 제외한다.
+- 후속 합의: 현재 열린 document 단위 in-memory History, 최대 100 transaction, document switch/close/reload 시 clear. 영속 Undo log 및 multi-document Undo는 제외한다. 정본은 [Product Behavior §5.2](../product/behavior.md) 및 [Product Constraints §5.2](../product/constraints.md)를 따른다.
 - 키보드 권장안: Ctrl/Cmd+Z Undo, Ctrl/Cmd+Shift+Z Redo; Ctrl/Cmd+Y는 platform/브라우저 충돌 확인 후 alias 후보로 둔다. Delete/Backspace는 편집 가능 field focus 중이거나 선택이 비어있지 않을 때만 block 제거를 제공하며 확인/undo를 지원한다. History 불가 action은 disabled 상태를 명시한다.
 
 ## 8. Playground 편집 계약

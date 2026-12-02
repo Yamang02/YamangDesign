@@ -102,6 +102,15 @@
 - Preset 적용에 따른 Override 보존 정책은 유지한다. Reset별 구체적인 Override 초기화 범위는 별도 확정한다.
 - 저장, Preview Apply, Document Export 및 Design Export의 실행 의미를 결합하지 않는다. Export를 위해 로컬 저장을 강제하지 않는다.
 
+### 5.2. History (합의, 2026-12-03)
+
+- History의 기록 대상은 현재 열린 문서의 의미 있는 편집 변경이다.
+- 연속 입력은 편집 행동의 경계에 따라 병합하며 복수 Block 이동 및 그룹화는 하나의 원자적 Transaction으로 취급한다.
+- 선택, Preview 조건, Panel layout, Focus, Overlay, Viewport 등 일시적 UI 상태와 저장 실행은 문서 History에 포함하지 않는다.
+- 현재 열린 문서의 in-memory History를 최대 100개 Transaction으로 제한하며 문서 전환/종료/새로고침 시 초기화한다.
+- History의 영속화, Version History 및 multi-document Undo를 도입하지 않는다.
+- Undo/Redo도 문서 구조적 무결성 및 Autosave 정책을 준수한다.
+
 ## 6. 후속 분석
 
 Authoring의 나머지 동작, Evaluation, Governance의 제약을 순차적으로 이관한다. 기존 승인 제약은 별도 변경 합의 전까지 유효하다.
