@@ -35,13 +35,13 @@
 
 Lab 전용 디렉토리는 일반 FSD/DDD/Use Case, Lint, Effect, 공개 API 사용 및 코드 최적화 의무에서 면제한다. 디자인 자산은 선택적으로 사용한다. 제품 Shell, 탐색/라우팅 및 일반 제품 코드는 면제하지 않는다. Library 편입 시 대상 Domain 및 Governance 정책을 적용한다. 물리 경로 및 격리 방식은 미확정이다. 상세 합의는 [Target Re-architecture §3.1](../plans/2026-12-02-target-rearchitecture-design.md#31-research--lab-독립-경계-합의-2026-12-02)을 따른다.
 
-## 5. Style 및 Preset 표현 방식 (검토안; 구현 승인 아님)
+## 5. Style 및 Preset 표현 방식 (합의, 2026-12-02; 구현 승인 아님)
 
-Product 의미는 [Product Domain §10](../product/domain.md#10-style--theme--preset--override-의미-정리-2026-12-02)을 따른다.
+Product 의미는 [Product Domain §10](../product/domain.md#10-style--theme--preset--override-합의-2026-12-02)을 따른다.
 
-Style의 표현 방향은 의미적 개념으로 유지한다. 기술적으로 별도 Style 모델과 전용 Resolver를 선제 도입하지 않고 공통 Preset 표현 체계로 Style Preset을 지원하는 방향을 검토한다. 부분 구성이라는 사실만으로 Style로 분류하지 않는다. 예를 들어 Style Preset은 Shape, Stroke, Elevation 등 일관된 표현 방향에 필요한 설정을 제공할 수 있다. Palette Preset과 Theme Preset도 사전 정의 구성이라는 공통 의미를 갖되 구성 대상과 유효성 정책은 다를 수 있다.
+Style의 표현 방향은 의미적 개념으로 유지한다. 별도의 Style Entity 및 전용 Style Resolver를 도입하지 않고 공통 Preset 표현 체계로 Style Preset을 지원한다. 각 Preset은 구성 데이터로 정의하며 유효성 검증은 해당 Domain이 담당한다. 부분 구성이라는 사실만으로 Style로 분류하지 않는다. 예를 들어 Style Preset은 Shape, Stroke, Elevation 등 일관된 표현 방향에 필요한 설정을 제공할 수 있다. Palette Preset과 Theme Preset도 사전 정의 구성이라는 공통 의미를 갖되 구성 대상과 유효성 정책은 다를 수 있다.
 
-모든 Preset을 하나의 물리 Schema, Entity, 클래스 또는 범용 Registry로 강제한다는 의미는 아니다. Preset의 세부 소유권, 부분 구성의 적용/병합/충돌/Override 규칙, Theme Definition 및 Mode와의 참조 계약은 후속 합의에서 확정한다. 기존 Foundation Defaults → Preset → Theme → Mode → Override의 상위 우선순위를 유지한다.
+모든 Preset을 하나의 물리 Schema, Entity, 클래스 또는 범용 Registry로 강제한다는 의미는 아니다. Preset의 소유권은 Product Domain §10을 따른다. 부분 구성의 적용/병합/충돌/Override 규칙, Theme Definition 및 Mode와의 참조 계약은 후속 합의에서 확정한다. 기존 Foundation Defaults → Preset → Theme → Mode → Override의 상위 우선순위를 유지한다.
 
 ## 6. 후속 설계
 
