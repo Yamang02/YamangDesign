@@ -1,0 +1,10 @@
+.shellProbe {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--shell-border-default);
+  background: var(--shell-bg-base);
+  color: var(--shell-text-primary);
+  font: inherit;
+}

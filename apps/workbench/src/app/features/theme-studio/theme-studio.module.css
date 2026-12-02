@@ -1,0 +1,983 @@
+.studio {
+  display: grid;
+  grid-template-columns: minmax(208px, 240px) minmax(440px, 1fr) minmax(288px, 320px);
+  grid-template-rows: minmax(620px, 1fr) auto;
+  grid-template-areas: "explorer main controls" "actions actions actions";
+  min-height: 740px;
+  height: calc(100vh - 152px);
+  color: var(--shell-text-primary);
+  background: var(--shell-bg-base);
+  border: 1px solid color-mix(in srgb, var(--shell-text-primary) 14%, var(--shell-bg-base));
+  font-family: var(--ui-font-sans, system-ui, sans-serif);
+}
+
+.explorer,
+.mainPanel,
+.controlsPanel {
+  min-width: 0;
+  min-height: 0;
+}
+
+.explorer {
+  grid-area: explorer;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 16px 16px;
+  overflow: auto;
+  border-right: 1px solid color-mix(in srgb, var(--shell-text-primary) 14%, var(--shell-bg-base));
+  background: color-mix(in srgb, var(--shell-text-primary) 3%, var(--shell-bg-base));
+}
+
+.explorerHeader h1,
+.previewHeader h2,
+.controlsHeader h2,
+.sectionTitleRow h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.explorerHeader p:last-child {
+  margin: 8px 0 0;
+  color: color-mix(in srgb, var(--shell-text-primary) 62%, var(--shell-bg-base));
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: color-mix(in srgb, var(--shell-text-primary) 54%, var(--shell-bg-base));
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+}
+
+.searchLabel,
+.controlLabel {
+  display: block;
+  margin: 0 0 7px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.textInput,
+.numberInput,
+.previewSettings select {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--shell-text-primary) 17%, var(--shell-bg-base));
+  border-radius: 8px;
+  background: var(--shell-bg-base);
+  color: var(--shell-text-primary);
+  font: inherit;
+  font-size: 12px;
+}
+
+.textInput:focus-visible,
+.numberInput:focus-visible,
+.previewSettings select:focus-visible,
+.actionBar button:focus-visible,
+.explorer button:focus-visible,
+.sectionNavigation button:focus-visible,
+.primaryAction:focus-visible,
+.navAction:focus-visible {
+  outline: max(2px, var(--ds-focus-ring-width, 2px)) solid var(--ds-focus-ring-color, var(--shell-text-primary));
+  outline-offset: 2px;
+}
+
+.listHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  color: color-mix(in srgb, var(--shell-text-primary) 55%, var(--shell-bg-base));
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.iconButton {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--shell-text-primary) 16%, var(--shell-bg-base));
+  border-radius: 8px;
+  background: var(--shell-bg-base);
+  color: var(--shell-text-primary);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.themeList {
+  display: grid;
+  gap: 5px;
+  margin: -8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.themeItem {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 9px;
+  border: 1px solid var(--shell-bg-base);
+  border-radius: 10px;
+  background: var(--shell-bg-base);
+  color: var(--shell-text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.themeItem:hover,
+.themeItemActive {
+  border-color: color-mix(in srgb, var(--shell-text-primary) 14%, var(--shell-bg-base));
+  background: color-mix(in srgb, var(--shell-text-primary) 5%, var(--shell-bg-base));
+}
+
+.themeSwatch {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--shell-text-primary) 16%, var(--shell-bg-base));
+  border-radius: 9px;
+  background: var(--ds-color-action-primary-default, var(--shell-text-primary));
+}
+
+.themeItemText {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.themeItemTitle {
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.themeItemStatus,
+.adapterNote,
+.migrationMessage,
+.emptyList {
+  color: color-mix(in srgb, var(--shell-text-primary) 56%, var(--shell-bg-base));
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.currentMark {
+  margin-left: auto;
+  color: var(--ds-color-action-primary-default, var(--shell-text-primary));
+  font-size: 9px;
+}
+
+.emptyList {
+  padding: 8px;
+}
+
+.explorerFooter {
+  display: grid;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--shell-text-primary) 13%, var(--shell-bg-base));
+}
+
+.subtleButton,
+.textButton {
+  border: 0;
+  background: var(--shell-bg-base);
+  color: var(--shell-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.subtleButton {
+  padding: 6px 0;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.subtleButton:hover,
+.textButton:hover {
+  color: var(--ds-color-action-primary-default, var(--shell-text-primary));
+}
+
+.adapterNote,
+.migrationMessage {
+  margin: 2px 0 0;
+}
+
+.migrationMessage {
+  color: var(--ds-color-action-primary-default, var(--shell-text-primary));
+}
+
+.legacyDetails {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--shell-text-primary) 14%, var(--shell-bg-base));
+  border-radius: 8px;
+  font-size: 10px;
+}
+
+.legacyDetails summary {
+  padding: 8px;
+  cursor: pointer;
+}
+
+.legacyDetails pre {
+  max-height: 180px;
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+  border-top: 1px solid color-mix(in srgb, var(--shell-text-primary) 14%, var(--shell-bg-base));
+  font-size: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.mainPanel {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px 12px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--shell-text-primary) 2%, var(--shell-bg-base));
+}
+
+.previewHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.previewSettings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+
+.previewSettings label {
+  display: grid;
+  gap: 5px;
+  color: color-mix(in srgb, var(--shell-text-primary) 58%, var(--shell-bg-base));
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.previewSettings select {
+  min-width: 100px;
+  min-height: 34px;
+  padding: 6px 8px;
+  font-size: 11px;
+}
+
+.applyButton,
+.primaryActionButton,
+.primaryAction,
+.navAction {
+  border: 0;
+  border-radius: var(--ds-radius-md, 8px);
+  background: var(--ds-color-action-primary-default, var(--shell-text-primary));
+  color: var(--ds-color-text-on-action-primary, var(--shell-bg-base));
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.applyButton {
+  min-height: 34px;
+  padding: 0 13px;
+  font-size: 11px;
+}
+
+.previewViewport {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  justify-content: center;
+  padding: 14px;
+  overflow: auto;
+  border: 1px solid color-mix(in srgb, var(--shell-text-primary) 12%, var(--shell-bg-base));
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--shell-text-primary) 6%, var(--shell-bg-base));
+}
+
+.pagePreview {
+  min-width: 320px;
+  align-self: flex-start;
+  overflow: hidden;
+  border: 1px solid var(--ds-color-border-default, color-mix(in srgb, var(--shell-text-primary) 16%, var(--shell-bg-base)));
+  border-radius: var(--ds-radius-md, 8px);
+  background: var(--ds-color-bg-base, var(--shell-bg-base));
+  color: var(--ds-color-text-primary, var(--shell-text-primary));
+  box-shadow: var(--ds-shadow-md, none);
+  font-family: var(--ds-font-sans, system-ui, sans-serif);
+}
+
+.pageNavigation {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px clamp(16px, 4vw, 40px);
+  border-bottom: 1px solid var(--ds-color-border-default, color-mix(in srgb, var(--shell-text-primary) 16%, var(--shell-bg-base)));
+  background: var(--ds-color-bg-surface, var(--shell-bg-base));
+}
+
+.pageNavigation nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.pageNavigation a,
+.heroActions a,
+.sectionHeading a {
+  color: var(--ds-color-text-secondary, var(--shell-text-primary));
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.previewBrand {
+  color: var(--ds-color-text-primary, var(--shell-text-primary)) !important;
+  font-size: 14px !important;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.navAction {
+  min-height: 34px;
+  padding: 0 13px;
+  font-size: 11px;
+}
+
+.heroSection {
+  display: grid;
+  min-height: 330px;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.8fr);
+  align-items: center;
+  gap: 24px;
+  padding: clamp(26px, 5vw, 54px) clamp(18px, 5vw, 56px);
+  background: var(--ds-color-bg-surface, var(--shell-bg-base));
+}
+
+.heroCopy h3 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 50px);
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+
+.heroCopy > p:not(.heroEyebrow) {
+  max-width: 380px;
+  margin: 17px 0 20px;
+  color: var(--ds-color-text-secondary, var(--shell-text-primary));
+  font-size: var(--ds-text-body-md-size, 16px);
+  line-height: 1.6;
+}
+
+.heroEyebrow {
+  margin: 0 0 12px;
+  color: var(--ds-color-action-primary-default, var(--shell-text-primary));
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.primaryAction {
+  min-height: var(--ds-size-md, 40px);
+  padding: 0 16px;
+  font-size: 12px;
+}
+
+.primaryAction span,
+.sectionHeading a span {
+  margin-left: 7px;
+}
+
+.heroArtwork {
+  position: relative;
+  display: grid;
+  min-height: 250px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--ds-radius-md, 8px);
+  background: var(--ds-color-bg-surface-brand, var(--ds-color-bg-subtle, var(--shell-bg-base)));
+}
+
+.artworkOrb {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 1px solid color-mix(in srgb, var(--ds-color-action-primary-default) 50%, var(--shell-bg-base));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ds-color-action-primary-default) 16%, var(--shell-bg-base));
+}
+
+.artworkCard {
+  position: relative;
+  display: grid;
+  width: 68%;
+  min-height: 165px;
+  align-content: space-between;
+  padding: 18px;
+  transform: rotate(-5deg);
+  border: 1px solid color-mix(in srgb, var(--shell-text-primary) 14%, var(--shell-bg-base));
+  border-radius: var(--ds-radius-md, 8px);
+  background: var(--ds-color-bg-surface, var(--shell-bg-base));
+  box-shadow: var(--ds-shadow-md, none);
+}
+
+.artworkCard span,
+.artworkCard small,
+.artworkCaption {
+  color: var(--ds-color-text-muted, var(--shell-text-primary));
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+}
+
+.artworkCard strong {
+  font-size: 19px;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.artworkCaption {
+  position: absolute;
+  right: 15px;
+  bottom: 13px;
+}
+
+.workSection {
+  padding: 28px clamp(18px, 5vw, 56px) 34px;
+  background: var(--ds-color-bg-base, var(--shell-bg-base));
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.sectionHeading h4,
+.contactSection h4 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+
+.sectionHeading .heroEyebrow {
+  margin-bottom: 6px;
+}
+
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.projectCard h5 {
+  margin: 10px 0 3px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.projectCard p {
+  margin: 0;
+  color: var(--ds-color-text-secondary, var(--shell-text-primary));
+  font-size: 11px;
+}
+
+.projectImage {
+  display: flex;
+  min-height: 130px;
+  align-items: start;
+  padding: 12px;
+  overflow: hidden;
+  border-radius: var(--ds-radius-md, 8px);
+  color: var(--ds-color-text-primary, var(--shell-text-primary));
+}
+
+.projectImage span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.projectImageOne {
+  background: var(--ds-color-bg-surface-brand, var(--ds-color-bg-subtle, var(--shell-bg-base)));
+}
+
+.projectImageTwo {
+  background: color-mix(in srgb, var(--ds-color-action-primary-default) 12%, var(--ds-color-bg-surface));
+}
+
+.contactSection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px clamp(18px, 5vw, 56px);
+  background: var(--ds-color-bg-surface-brand, var(--ds-color-bg-subtle, var(--shell-bg-base)));
+}
+
+.contactSection > p {
+  width: 100%;
+  margin: 0 0 -10px;
+  color: var(--ds-color-text-muted, var(--shell-text-primary));
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.previewFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px clamp(18px, 5vw, 56px);
+  border-top: 1px solid var(--ds-color-border-default, color-mix(in srgb, var(--shell-text-primary) 14%, var(--shell-bg-base)));
+  background: var(--ds-color-bg-surface, var(--shell-bg-base));
+  color: var(--ds-color-text-muted, var(--shell-text-primary));
+  font-size: 10px;
+}
+
+.previewStatus {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: color-mix(in srgb, var(--shell-text-primary) 56%, var(--shell-bg-base));
+  font-size: 10px;
+}
+
+.controlsPanel {
+  grid-area: controls;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  border-left: 1px solid color-mix(in srgb, var(--shell-text-primary) 14%, var(--shell-bg-base));
+  background: var(--shell-bg-base);
+}
+
+.controlsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 22px 18px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--shell-text-primary) 13%, var(--shell-bg-base));
+}
+
+.controlsHeader h2 {
+  font-size: 18px;
+}
+
+.dirtyBadge,
+.savedBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--shell-text-primary) 15%, var(--shell-bg-base));
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dirtyBadge {
+  color: var(--ds-color-action-primary-default, var(--shell-text-primary));
+}
+
+.savedBadge {
+  color: color-mix(in srgb, var(--shell-text-primary) 59%, var(--shell-bg-base));
+}
+
+.sectionNavigation {
+  display: grid;
+  gap: 2px;
+  padding: 12px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--shell-text-primary) 13%, var(--shell-bg-base));
+}
+
+.sectionButton {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 9px;
+  border: 1px solid var(--shell-bg-base);
+  border-radius: 7px;
+  background: var(--shell-bg-base);
+  color: color-mix(in srgb, var(--shell-text-primary) 68%, var(--shell-bg-base));
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sectionButton:hover,
+.sectionButtonActive {
+  border-color: color-mix(in srgb, var(--shell-text-primary) 14%, var(--shell-bg-base));
+  background: color-mix(in srgb, var(--shell-text-primary) 5%, var(--shell-bg-base));
+  color: var(--shell-text-primary);
+}
+
+.sectionButtonActive {
+  font-weight: 700;
+}
+
+.controlsBody {
+  padding: 17px 18px 22px;
+}
+
+.sectionTitleRow {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.sectionTitleRow h3 {
+  font-size: 16px;
+}
+
+.textButton {
+  padding: 4px 0;
+  color: color-mix(in srgb, var(--shell-text-primary) 61%, var(--shell-bg-base));
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.controlList {
+  display: grid;
+  gap: 20px;
+}
+
+.controlField {
+  display: grid;
+  gap: 0;
+}
+
+.controlLabel {
+  margin-bottom: 7px;
+  color: var(--shell-text-primary);
+}
+
+.controlDescription {
+  margin: -2px 0 8px;
+  color: color-mix(in srgb, var(--shell-text-primary) 56%, var(--shell-bg-base));
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.colorInputRow,
+.numberInputRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.colorPicker {
+  width: 42px;
+  height: 38px;
+  flex: 0 0 auto;
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, var(--shell-text-primary) 18%, var(--shell-bg-base));
+  border-radius: 8px;
+  background: var(--shell-bg-base);
+  cursor: pointer;
+}
+
+.colorInputRow .textInput {
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.02em;
+}
+
+.numberInputRow {
+  align-items: center;
+}
+
+.rangeInput {
+  width: 100%;
+  accent-color: var(--ds-color-action-primary-default, var(--shell-text-primary));
+}
+
+.numberFieldWrap {
+  position: relative;
+  width: 88px;
+  flex: 0 0 auto;
+}
+
+.numberInput {
+  padding-right: 29px;
+  text-align: right;
+}
+
+.inputUnit {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  transform: translateY(-50%);
+  color: color-mix(in srgb, var(--shell-text-primary) 53%, var(--shell-bg-base));
+  font-size: 10px;
+  pointer-events: none;
+}
+
+.rangeLimits {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  color: color-mix(in srgb, var(--shell-text-primary) 48%, var(--shell-bg-base));
+  font-size: 9px;
+}
+
+.validationMessage {
+  margin: 6px 0 0;
+  color: var(--ds-color-feedback-error-text, var(--shell-text-primary));
+  font-size: 10px;
+}
+
+.resolverStatus {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 22px;
+  padding-top: 13px;
+  border-top: 1px solid color-mix(in srgb, var(--shell-text-primary) 13%, var(--shell-bg-base));
+  color: color-mix(in srgb, var(--shell-text-primary) 64%, var(--shell-bg-base));
+  font-size: 10px;
+}
+
+.diagnosticCount {
+  margin-left: auto;
+  color: color-mix(in srgb, var(--shell-text-primary) 45%, var(--shell-bg-base));
+}
+
+.statusDotSuccess,
+.statusDotError,
+.statusDotPending {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ds-color-action-primary-default, var(--shell-text-primary));
+}
+
+.statusDotError {
+  background: var(--ds-color-feedback-error-text, var(--shell-text-primary));
+}
+
+.statusDotPending {
+  background: var(--ds-color-action-primary-default, var(--shell-text-primary));
+}
+
+.actionBar {
+  grid-area: actions;
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 16px;
+  border-top: 1px solid color-mix(in srgb, var(--shell-text-primary) 15%, var(--shell-bg-base));
+  background: var(--shell-bg-base);
+}
+
+.actionBarStatus,
+.actionButtons {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.actionBarStatus {
+  min-width: 0;
+  color: color-mix(in srgb, var(--shell-text-primary) 66%, var(--shell-bg-base));
+  font-size: 10px;
+}
+
+.shortcutHint {
+  margin-left: 9px;
+  color: color-mix(in srgb, var(--shell-text-primary) 44%, var(--shell-bg-base));
+}
+
+.actionButtons {
+  flex-wrap: wrap;
+  justify-content: end;
+}
+
+.actionBar button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--shell-text-primary) 16%, var(--shell-bg-base));
+  border-radius: 8px;
+  background: var(--shell-bg-base);
+  color: var(--shell-text-primary);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.actionBar button:disabled {
+  color: color-mix(in srgb, var(--shell-text-primary) 39%, var(--shell-bg-base));
+  cursor: not-allowed;
+}
+
+.actionBar .primaryActionButton {
+  border-color: var(--ds-color-action-primary-default, var(--shell-text-primary));
+  background: var(--ds-color-action-primary-default, var(--shell-text-primary));
+  color: var(--ds-color-text-on-action-primary, var(--shell-bg-base));
+}
+
+@media (max-width: 1180px) {
+  .studio {
+    grid-template-columns: minmax(190px, 220px) minmax(360px, 1fr);
+    grid-template-rows: minmax(560px, 1fr) auto auto;
+    grid-template-areas: "explorer main" "controls controls" "actions actions";
+    height: auto;
+  }
+
+  .controlsPanel {
+    border-top: 1px solid color-mix(in srgb, var(--shell-text-primary) 14%, var(--shell-bg-base));
+    border-left: 0;
+  }
+
+  .sectionNavigation {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .controlsBody {
+    max-width: 760px;
+  }
+
+  .controlList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+}
+
+@media (max-width: 820px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(620px, 1fr) auto auto;
+    grid-template-areas: "explorer" "main" "controls" "actions";
+    min-height: 0;
+  }
+
+  .explorer {
+    max-height: 390px;
+    border-right: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--shell-text-primary) 14%, var(--shell-bg-base));
+  }
+
+  .mainPanel {
+    min-height: 620px;
+    padding: 15px 12px 10px;
+  }
+
+  .previewHeader {
+    align-items: start;
+  }
+
+  .previewSettings {
+    width: 100%;
+  }
+
+  .previewSettings label {
+    flex: 1 1 110px;
+  }
+
+  .previewViewport {
+    padding: 8px;
+  }
+
+  .heroSection {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroArtwork {
+    min-height: 220px;
+  }
+
+  .sectionNavigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .actionBar {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .actionButtons {
+    width: 100%;
+    justify-content: start;
+  }
+}
+
+@media (max-width: 520px) {
+  .controlList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pageNavigation nav {
+    display: none;
+  }
+
+  .projectGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sectionHeading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .contactSection h4 {
+    font-size: 20px;
+  }
+
+  .shortcutHint {
+    display: none;
+  }
+}
