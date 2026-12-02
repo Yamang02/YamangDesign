@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { MemoryRouter } from 'react-router-dom';
 import { InspectorProvider } from '@app/context/InspectorContext';
 import { LayoutPreviewControlsProvider } from '@app/context/LayoutPreviewControlsContext';
 import { CONTEXT_EXAMPLES, CONTEXTS_PUBLIC_BUILD_MARKER, getContextExample } from './context-catalog';
@@ -134,4 +135,9 @@ export function BrowserHarness() {
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Browser harness root is missing.');
-createRoot(rootElement).render(<BrowserHarness />);
+// Context previews embed the routed Workbench Header, which needs a Router outside the app shell.
+createRoot(rootElement).render(
+  <MemoryRouter>
+    <BrowserHarness />
+  </MemoryRouter>,
+);

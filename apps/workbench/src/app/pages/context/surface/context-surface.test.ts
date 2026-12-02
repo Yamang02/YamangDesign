@@ -1,5 +1,6 @@
-import { createElement } from 'react';
+import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { CONTEXT_PUBLICATION_STATUS, isContextPublic } from '@app/content/context/context-publication';
 import { CONTEXT_EXAMPLES, getComparisonExample } from './context-catalog';
@@ -7,6 +8,9 @@ import { ContextsRootPage } from './contexts-root-page';
 import { ContextDetailPage } from './context-detail-page';
 import { UNAPPROVED_PROJECT_CASE_FIXTURE } from './context-project-case.fixture';
 import { CONTEXT_ROUTE_REGISTRATION_REQUESTS } from './route-registration-request';
+
+// Context previews embed the routed Workbench Header, which needs a Router outside the app shell.
+const renderPage = (element: ReactElement) => renderToStaticMarkup(createElement(MemoryRouter, null, element));
 
 describe('Contexts public example catalog', () => {
   it('defines each public example once and gives every comparison a valid target', () => {
@@ -47,7 +51,7 @@ describe('Contexts public example catalog', () => {
 
 describe('Contexts pages', () => {
   it('places the representative Example before the single-source list', () => {
-    const markup = renderToStaticMarkup(createElement(ContextsRootPage));
+    const markup = renderPage(createElement(ContextsRootPage));
 
     expect(markup.indexOf('대표 Example')).toBeLessThan(markup.indexOf('사례 목록'));
     expect(markup).toContain('data-featured-context="landing"');
@@ -56,7 +60,7 @@ describe('Contexts pages', () => {
 
   it('renders every legacy screen in the actual preview and gives UI comparisons', () => {
     for (const example of CONTEXT_EXAMPLES) {
-      const markup = renderToStaticMarkup(createElement(ContextDetailPage, { contextId: example.id }));
+      const markup = renderPage(createElement(ContextDetailPage, { contextId: example.id }));
 
       expect(markup).toContain(`data-context-preview="${example.id}"`);
       expect(markup).toContain('UI 비교');
@@ -66,9 +70,9 @@ describe('Contexts pages', () => {
   });
 
   it('shows comparison controls only for layouts and gives an unknown case a safe fallback', () => {
-    const layoutMarkup = renderToStaticMarkup(createElement(ContextDetailPage, { contextId: 'landing' }));
-    const serviceMarkup = renderToStaticMarkup(createElement(ContextDetailPage, { contextId: 'service' }));
-    const unknownMarkup = renderToStaticMarkup(createElement(ContextDetailPage, { contextId: 'unknown' }));
+    const layoutMarkup = renderPage(createElement(ContextDetailPage, { contextId: 'landing' }));
+    const serviceMarkup = renderPage(createElement(ContextDetailPage, { contextId: 'service' }));
+    const unknownMarkup = renderPage(createElement(ContextDetailPage, { contextId: 'unknown' }));
 
     expect(layoutMarkup).toContain('data-context-controls');
     expect(layoutMarkup).toContain('Palette (Brand)');
@@ -77,9 +81,9 @@ describe('Contexts pages', () => {
   });
 
   it('does not render the unapproved fixture marker into any public case page', () => {
-    const rootMarkup = renderToStaticMarkup(createElement(ContextsRootPage));
+    const rootMarkup = renderPage(createElement(ContextsRootPage));
     const detailMarkup = CONTEXT_EXAMPLES
-      .map((example) => renderToStaticMarkup(createElement(ContextDetailPage, { contextId: example.id })))
+      .map((example) => renderPage(createElement(ContextDetailPage, { contextId: example.id })))
       .join('');
 
     expect(rootMarkup).not.toContain(UNAPPROVED_PROJECT_CASE_FIXTURE.privateContentMarker);
