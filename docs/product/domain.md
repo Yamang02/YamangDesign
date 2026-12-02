@@ -24,10 +24,20 @@ Foundation이 특정 사용자 Theme, 편집 문서 또는 Preview 상태를 알
 
 Style의 구체적 소유권, Token 계층별 정의 소유권, Pattern/Composition과의 참조 방향은 후속 분석에서 확정한다. Layout과 Layering은 기존 taxonomy에 따라 각각 Composition 및 Presentation 규격으로 다루며 Foundation에 일괄 포함하지 않는다.
 
-## 3. 후속 분석 후보 (미확정)
+## 3. Pattern / Composition (합의, 2026-12-02)
 
-- Pattern: Functional/Perceptual Pattern, Recipe, Anatomy, Variant, Visual State.
-- Composition: 배치 및 관계 규칙과 사용자 편집 블록의 의미 경계.
+Pattern과 Composition은 독립적인 논리적 Domain으로 구분한다.
+
+| Domain | 소유 의미 |
+| --- | --- |
+| Pattern | Functional Pattern, Perceptual Pattern 및 구체적인 표현 계약. Recipe는 Pattern의 하위 개념이며 Anatomy, Variant, Visual State를 필요한 범위에서 정의한다. |
+| Composition | 표현 대상 간 배치 및 관계 규칙. Recipe에 종속되지 않는 독립 Layout 규칙도 포함한다. |
+
+구분 기준은 자산의 크기나 복잡도가 아닌 설계 책임이다. 하나의 표현 대상은 Recipe와 Composition 양쪽의 정의를 가질 수 있다. Card의 시각적 표현은 Recipe의 책임이며 내부 요소의 배치와 관계는 Composition의 책임이다. 기존 [Pattern Systemization](../plans/2026-11-29-pattern-systemization-design.md) §4의 의미를 유지한다.
+
+Domain 구분은 파일, Package, Aggregate의 일대일 분리를 요구하지 않는다. Library의 Composition Definition과 Workbench에서 사용자가 편집하는 Composition Document의 소유권 및 참조 계약은 후속 안건으로 남긴다.
+
+## 4. 후속 분석 후보 (미확정)
 - Theme/Composition Authoring: 정의 자산과 사용자 작업 문서의 소유권 및 편집 상태.
 - Asset Governance: 자산 Lifecycle, 공개 여부, 배포 자격의 소유권.
 - Catalog, Evaluation, History, Persistence, Portability, Distribution: 독립 Domain인지 Application Capability인지 검토한다.
