@@ -1,0 +1,21 @@
+@layer shell {
+  .frame {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    background: var(--shell-bg-base);
+    color: var(--shell-text-primary);
+    color-scheme: light;
+  }
+
+  .main {
+    flex: 1;
+    min-width: 0;
+    background: var(--shell-bg-base);
+  }
+
+  .routeFallback {
+    min-height: var(--ds-component-size-live-preview-height);
+    background: var(--shell-bg-base);
+  }
+}

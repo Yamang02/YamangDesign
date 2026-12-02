@@ -27,9 +27,9 @@ export function Header({ children, onLogoClick }: Readonly<HeaderProps>) {
         >
           야망디자인
         </button>
-        <nav className={styles.nav}>
+        <div className={styles.nav}>
           {children}
-        </nav>
+        </div>
       </div>
     </header>
   );
