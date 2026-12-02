@@ -1,0 +1,214 @@
+@layer ds {
+  .page {
+    display: grid;
+    gap: var(--ds-spacing-8);
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: var(--ds-spacing-8);
+    color: var(--ds-color-text-primary);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-spacing-2);
+    color: var(--ds-color-text-secondary);
+    font-size: var(--ds-text-sm);
+  }
+
+  .breadcrumbs a,
+  .exampleLink {
+    color: var(--ds-color-action-primary-default);
+    text-decoration: underline;
+    text-underline-offset: var(--ds-spacing-1);
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--ds-spacing-3);
+    max-width: 48rem;
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: var(--ds-color-text-secondary);
+    font-size: var(--ds-text-sm);
+    font-weight: var(--ds-font-weight-semibold);
+    letter-spacing: 0.04em;
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--ds-text-3xl);
+    line-height: 1.2;
+  }
+
+  .lede,
+  .description {
+    margin: 0;
+    color: var(--ds-color-text-secondary);
+    line-height: var(--ds-line-height-relaxed);
+  }
+
+  .featured,
+  .section,
+  .detailBlock {
+    display: grid;
+    gap: var(--ds-spacing-4);
+  }
+
+  .featured,
+  .exampleCard,
+  .detailBlock,
+  .controls {
+    border: var(--ds-border-width) solid var(--ds-color-border-default);
+    border-radius: var(--ds-radius-lg);
+    background: var(--ds-color-bg-surface);
+    box-shadow: var(--ds-shadow-sm);
+  }
+
+  .featured {
+    overflow: hidden;
+  }
+
+  .featuredCopy,
+  .detailHeading,
+  .detailBody {
+    display: grid;
+    gap: var(--ds-spacing-3);
+    padding: var(--ds-spacing-6);
+  }
+
+  .featuredHeading,
+  .sectionHeading,
+  .detailSubheading {
+    margin: 0;
+    color: var(--ds-color-text-primary);
+    font-size: var(--ds-text-xl);
+  }
+
+  .previewFrame {
+    margin: 0;
+    max-height: 34rem;
+    overflow: auto;
+    border-top: var(--ds-border-width) solid var(--ds-color-border-default);
+    background: var(--ds-color-bg-subtle);
+  }
+
+  .exampleGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--ds-spacing-4);
+  }
+
+  .exampleCard {
+    display: grid;
+    align-content: start;
+    gap: var(--ds-spacing-3);
+    padding: var(--ds-spacing-5);
+  }
+
+  .cardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ds-spacing-3);
+  }
+
+  .status {
+    width: fit-content;
+    border-radius: var(--ds-radius-full);
+    background: var(--ds-color-bg-subtle);
+    color: var(--ds-color-text-secondary);
+    padding: var(--ds-spacing-1) var(--ds-spacing-3);
+    font-size: var(--ds-text-xs);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .detailBlock {
+    overflow: hidden;
+  }
+
+  .detailBody {
+    padding-top: 0;
+  }
+
+  .previewCanvas {
+    overflow: auto;
+    border-top: var(--ds-border-width) solid var(--ds-color-border-default);
+    background: var(--ds-color-bg-subtle);
+  }
+
+  .controls {
+    padding: var(--ds-spacing-4) var(--ds-spacing-6);
+  }
+
+  .controls summary {
+    cursor: pointer;
+    color: var(--ds-color-text-primary);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .controlsBody {
+    display: grid;
+    gap: var(--ds-spacing-3);
+    padding-top: var(--ds-spacing-4);
+  }
+
+  .comparisonTable {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .comparisonTable th,
+  .comparisonTable td {
+    border-bottom: var(--ds-border-width) solid var(--ds-color-border-default);
+    padding: var(--ds-spacing-3);
+    text-align: left;
+    vertical-align: top;
+    line-height: var(--ds-line-height-relaxed);
+  }
+
+  .comparisonTable thead th {
+    color: var(--ds-color-text-primary);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .comparisonTable tbody th {
+    width: 12rem;
+    color: var(--ds-color-text-secondary);
+    font-weight: var(--ds-font-weight-medium);
+  }
+
+  .relatedGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--ds-spacing-3);
+  }
+
+  .notFound {
+    display: grid;
+    gap: var(--ds-spacing-4);
+    padding: var(--ds-spacing-8);
+  }
+
+  @media (max-width: 48rem) {
+    .page {
+      gap: var(--ds-spacing-6);
+      padding: var(--ds-spacing-4);
+    }
+
+    .title {
+      font-size: var(--ds-text-2xl);
+    }
+
+    .comparisonTable {
+      display: block;
+      overflow-x: auto;
+    }
+
+    .comparisonTable tbody th {
+      width: auto;
+    }
+  }
+}
