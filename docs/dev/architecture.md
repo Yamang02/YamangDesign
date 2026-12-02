@@ -79,4 +79,23 @@ Preset 적용 정책은 Product Behavior/Constraints §2를 정본으로 한다.
 
 ## 11. Preset 권장 구성과 명시적 선택의 해석 경계 (합의, 2026-12-02)
 
-[Product Behavior](../product/behavior.md) §2.2 및 [Product Constraints](../product/constraints.md) §2.2를 따른다. 권장 설정과 사용자 명시적 선택을 해석 시 구분할 수 있어야 한다. 기존 Foundation Defaults → Preset → Theme → Mode → Override의 우선순위를 유지한다. Preset의 권장 구성은 Preset 단계의 입력으로, 해당 축에서 명시적으로 선택한 구성은 Theme 단계의 입력으로 해석하는 기존 책임 구분을 유지한다. 명시적 전체/부분 교체는 Authoring의 변경 정책에 따른다. 특정 Preset 유형별 고정 순위, 적용 이력에 기반한 범용 병합 엔진을 도입하지 않는다. 선택 여부를 표현하는 데이터 구조 및 동일 수준 권장값 충돌의 상세 계약은 후속 설계 대상이다.
+[Product Behavior](../product/behavior.md) §2.2 및 [Product Constraints](../product/constraints.md) §2.2를 따른다. 권장 설정과 사용자 명시적 선택을 해석 시 구분할 수 있어야 한다. 기존 Foundation Defaults → Preset → Theme → Mode → Override의 우선순위를 유지한다. Preset의 권장 구성은 Preset 단계의 입력으로, 해당 축에서 명시적으로 선택한 구성은 Theme 단계의 입력으로 해석하는 기존 책임 구분을 유지한다. 명시적 전체/부분 교체는 Authoring의 변경 정책에 따른다. 특정 Preset 유형별 고정 순위, 적용 이력에 기반한 범용 병합 엔진을 도입하지 않는다. 동일 수준 권장값은 마지막 적용을 우선한다. 해석에 필요한 적용 순서는 명시적 입력으로 표현하며 동일 입력의 해석 결과는 결정적이어야 한다. 선택 여부와 적용 순서의 구체적 데이터 구조는 후속 설계 대상이다.
+
+## 12. Error Handling 및 try-catch 정책 (합의, 2026-12-02)
+
+예측 가능한 실패는 명시적인 Result로 반환한다. 예외적인 실행 실패는 처리 책임이 있는 경계에서 catch한다. Result는 성공 여부 및 실패 원인을 표현하는 계약이며 모든 함수에 Result 래퍼를 강제하는 의미는 아니다.
+
+| Layer | 처리 책임 |
+| --- | --- |
+| Domain | 참조 누락, 순환 참조, 잘못된 Variant 조합, 허용되지 않는 Block 이동 등의 예상 가능한 실패를 Result로 반환한다. |
+| Application | 실패 결과를 해석하고 필요한 복구를 수행한다. 예상하지 못한 실행 예외는 처리 가능한 경계까지 전파한다. |
+| Infrastructure | JSON 파싱, IndexedDB 등 외부 실행 경계에서 발생하는 예외를 필요한 경우 명시적인 실패 결과로 변환한다. API가 제공하는 오류 이벤트 및 Promise rejection도 해당 계약에 따라 처리한다. |
+| Presentation | 실패 결과와 사용자에게 필요한 복구 정보를 표시한다. 예상하지 못한 렌더링 예외는 Error Boundary로 격리한다. |
+
+- catch는 실제 복구 또는 의미 있는 실패 정보로의 변환을 담당하는 경계에 한정한다.
+- 처리할 수 없는 예외는 전파한다. 예상하지 못한 구현 오류를 일반적인 Domain 실패나 정상 결과로 은폐하지 않는다.
+- 빈 catch, 임의 fallback, 오류 은폐 및 모든 함수에 대한 방어적 try-catch를 금지한다.
+- 동일 예외를 여러 Layer에서 중복 기록하지 않는다.
+- Theme Resolution의 예상 가능한 기술적 무효성은 실패 Result 및 진단으로 표현한다. Error / Warning / Recommendation의 제품 의미를 유지한다.
+
+React Error Boundary의 적용 범위는 렌더링 계열 오류이며 이벤트 처리 및 비동기 실행 실패를 자동으로 포착한다고 가정하지 않는다. 해당 실행 경계의 오류 전달 방식, 공통 Result 및 오류 코드의 구체적 타입, 진단과 로깅 계약, 최종 예외 처리 및 검증 방식은 후속 기술 설계에서 결정한다. Research Lab의 기존 면제 경계는 유지한다.
