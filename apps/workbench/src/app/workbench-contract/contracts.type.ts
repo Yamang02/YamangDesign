@@ -35,7 +35,7 @@ export const LEGACY_PAGE_NAMES = [
 export type LegacyPageName = (typeof LEGACY_PAGE_NAMES)[number];
 
 export type WorkbenchArea = 'home' | 'library' | 'workbench' | 'research';
-export type RouteOwner = 'p18' | 'p19' | 'p20' | 'p21' | 'p23' | 'p24';
+export type RouteOwner = 'p14' | 'p15' | 'p18' | 'p19' | 'p20' | 'p21' | 'p23' | 'p24';
 
 export interface RouteNavigationRequest {
   readonly level: 0 | 1 | 2;

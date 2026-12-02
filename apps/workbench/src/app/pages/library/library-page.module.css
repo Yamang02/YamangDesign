@@ -1,0 +1,560 @@
+.page {
+  display: grid;
+  gap: var(--ds-spacing-8);
+  inline-size: min(100%, var(--app-max-width));
+  min-inline-size: 0;
+  margin-inline: auto;
+  padding: var(--ds-spacing-6);
+  color: var(--ds-color-text-primary);
+}
+
+.detailPage {
+  display: grid;
+  gap: var(--ds-spacing-2);
+  min-inline-size: 0;
+}
+
+.detailPage > .eyebrow {
+  inline-size: min(100%, var(--app-max-width));
+  margin-inline: auto;
+  padding-inline: var(--ds-spacing-6);
+}
+
+.page h1,
+.page h2,
+.page h3,
+.page h4,
+.page p {
+  margin-block: 0;
+}
+
+.pageHeader,
+.categorySection,
+.assetList,
+.categoryLinks,
+.detailContent,
+.descriptionArea,
+.interactiveArea,
+.controls,
+.inspector,
+.usageContent,
+.gettingStartedContent {
+  display: grid;
+  gap: var(--ds-spacing-4);
+  min-inline-size: 0;
+}
+
+.eyebrow,
+.mutedText {
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-text-body-sm-size);
+}
+
+.eyebrow {
+  font-size: var(--ds-text-caption-size);
+  font-weight: var(--ds-text-caption-weight);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pageHeader h1 {
+  font-size: var(--ds-text-heading-1-size);
+  line-height: var(--ds-text-heading-1-leading);
+}
+
+.pageHeader > p:last-child {
+  max-inline-size: 72ch;
+  color: var(--ds-color-text-secondary);
+}
+
+.categoryNav,
+.categoryLinks,
+.assetList,
+.categoryLinks a,
+.assetCard {
+  min-inline-size: 0;
+}
+
+.categoryNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-spacing-2);
+  padding: 0;
+  list-style: none;
+}
+
+.categoryNav a,
+.categoryLinks a,
+.assetCardLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.categoryNav a,
+.categoryLinks a,
+.assetCard {
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border-default);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-bg-surface);
+}
+
+.categoryNav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ds-size-md);
+  padding-inline: var(--ds-spacing-3);
+}
+
+.categoryNav a[aria-current='page'] {
+  border-color: var(--ds-color-action-primary-default);
+  color: var(--ds-color-action-primary-default);
+}
+
+.categoryLinks {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.categoryLinks a,
+.assetCard {
+  display: grid;
+  align-content: start;
+  gap: var(--ds-spacing-3);
+  padding: var(--ds-spacing-4);
+}
+
+.categoryLinks a:hover,
+.assetCardLink:hover .assetCard {
+  border-color: var(--ds-color-action-primary-default);
+}
+
+.categoryLinks span,
+.assetPurpose {
+  color: var(--ds-color-text-secondary);
+}
+
+.assetToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--ds-spacing-4);
+}
+
+.searchField {
+  display: grid;
+  gap: var(--ds-spacing-1);
+  inline-size: min(100%, 24rem);
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-text-body-sm-size);
+}
+
+.searchField input,
+.variantControl select {
+  min-block-size: var(--ds-size-md);
+  padding-inline: var(--ds-spacing-3);
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border-default);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-bg-surface);
+  color: var(--ds-color-text-primary);
+  font: inherit;
+}
+
+.assetList {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: stretch;
+}
+
+.assetCardLink {
+  display: block;
+  min-inline-size: 0;
+  border-radius: var(--ds-radius-md);
+}
+
+.assetCardLink:focus-visible,
+.categoryNav a:focus-visible,
+.categoryLinks a:focus-visible {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+.assetCard {
+  block-size: 100%;
+}
+
+.assetCardHeader,
+.detailHeading,
+.controlsHeader,
+.inspectorHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--ds-spacing-2);
+}
+
+.assetId,
+.assetCode,
+.usageCode,
+.referenceList code,
+.anatomyList code,
+.metadataList code {
+  overflow-wrap: anywhere;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-code-size);
+}
+
+.assetId,
+.assetCode {
+  color: var(--ds-color-text-muted);
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-spacing-2);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ds-size-sm);
+  padding-inline: var(--ds-spacing-2);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-color-bg-subtle);
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-text-caption-size);
+}
+
+.detailWorkspace {
+  display: grid;
+  grid-template-columns: minmax(13rem, 15rem) minmax(40rem, 1fr) minmax(17rem, 19rem);
+  align-items: start;
+  gap: var(--ds-spacing-4);
+  inline-size: min(100%, var(--app-max-width));
+  min-inline-size: 0;
+  margin-inline: auto;
+  padding: var(--ds-spacing-4) var(--ds-spacing-6);
+}
+
+.desktopExplorer,
+.desktopInspector,
+.mainSurface,
+.descriptionSurface,
+.mobilePanel {
+  min-inline-size: 0;
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border-default);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-bg-surface);
+}
+
+.desktopExplorer,
+.desktopInspector,
+.mainSurface,
+.mobilePanel {
+  padding: var(--ds-spacing-4);
+}
+
+.desktopExplorer,
+.desktopInspector {
+  position: sticky;
+  inset-block-start: var(--ds-spacing-4);
+  max-block-size: calc(100vh - var(--ds-spacing-8));
+  overflow: auto;
+}
+
+.mainSurface {
+  display: grid;
+  gap: var(--ds-spacing-4);
+}
+
+.descriptionSurface {
+  grid-column: 1 / -1;
+  padding: var(--ds-spacing-6);
+}
+
+.mobileExplorer,
+.mobileInspector {
+  display: none;
+  min-inline-size: 0;
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border-default);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-bg-surface);
+}
+
+.mobileExplorer summary,
+.mobileInspector summary {
+  padding: var(--ds-spacing-3) var(--ds-spacing-4);
+  cursor: pointer;
+}
+
+.mobilePanel {
+  margin: 0 var(--ds-spacing-3) var(--ds-spacing-3);
+}
+
+.explorerContent,
+.interactiveArea,
+.descriptionArea,
+.inspector,
+.usageContent,
+.gettingStartedContent {
+  display: grid;
+  gap: var(--ds-spacing-4);
+}
+
+.explorerContent a {
+  color: var(--ds-color-action-primary-default);
+  text-decoration-thickness: var(--ds-border-width);
+  text-underline-offset: var(--ds-spacing-1);
+}
+
+.explorerContent ul,
+.referenceList,
+.anatomyList,
+.metadataList {
+  display: grid;
+  gap: var(--ds-spacing-2);
+  margin: 0;
+  padding-inline-start: var(--ds-spacing-4);
+}
+
+.explorerContent h3,
+.interactiveArea h2,
+.descriptionArea h2,
+.descriptionArea h3,
+.inspector h2,
+.usageContent h3,
+.gettingStartedContent h2,
+.gettingStartedContent h3 {
+  margin-block: 0;
+  font-size: var(--ds-text-heading-3-size);
+}
+
+.explorerActive {
+  font-weight: var(--ds-text-label-weight);
+}
+
+.controls {
+  padding: var(--ds-spacing-4);
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border-default);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-bg-base);
+}
+
+.variantControl {
+  display: grid;
+  gap: var(--ds-spacing-1);
+  min-inline-size: 8rem;
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-text-body-sm-size);
+}
+
+.controlGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-spacing-3);
+}
+
+.stateControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-spacing-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.stateControls legend {
+  margin-block-end: var(--ds-spacing-2);
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-text-body-sm-size);
+}
+
+.stateControls label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-spacing-1);
+}
+
+.exampleStage {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--ds-spacing-4);
+  min-block-size: 16rem;
+  padding: var(--ds-spacing-6);
+  border: var(--ds-border-width) dashed var(--ds-color-border-default);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-bg-base);
+  overflow: auto;
+}
+
+.exampleScope {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--ds-spacing-4);
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: var(--ds-spacing-6);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-bg-surface);
+}
+
+.foundationExample {
+  display: grid;
+  gap: var(--ds-spacing-4);
+  max-inline-size: 40rem;
+  inline-size: 100%;
+  padding: var(--ds-spacing-5);
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border-default);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-color-bg-surface);
+  color: var(--ds-color-text-primary);
+}
+
+.foundationExample h3,
+.foundationExample p {
+  margin: 0;
+}
+
+.foundationExample button {
+  justify-self: start;
+}
+
+.computedValues,
+.identityGrid {
+  display: grid;
+  gap: var(--ds-spacing-2);
+  margin: 0;
+}
+
+.computedValues > div,
+.identityGrid > div {
+  display: grid;
+  grid-template-columns: minmax(5rem, auto) minmax(0, 1fr);
+  gap: var(--ds-spacing-2);
+  align-items: start;
+}
+
+.computedValues dt,
+.identityGrid dt {
+  color: var(--ds-color-text-secondary);
+}
+
+.computedValues dd,
+.identityGrid dd {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.metadataBlock {
+  display: grid;
+  gap: var(--ds-spacing-2);
+}
+
+.usageDetails {
+  border-block-start: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border-default);
+  padding-block-start: var(--ds-spacing-3);
+}
+
+.usageDetails summary {
+  cursor: pointer;
+  font-weight: var(--ds-text-label-weight);
+}
+
+.usageCode {
+  max-inline-size: 100%;
+  overflow: auto;
+  padding: var(--ds-spacing-4);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-bg-subtle);
+  color: var(--ds-color-text-primary);
+  white-space: pre;
+}
+
+.descriptionArea > p,
+.gettingStartedContent > p,
+.gettingStartedContent > aside {
+  max-inline-size: 78ch;
+  color: var(--ds-color-text-secondary);
+}
+
+.sectionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--ds-spacing-4);
+}
+
+.infoCard,
+.callout {
+  display: grid;
+  align-content: start;
+  gap: var(--ds-spacing-3);
+  min-inline-size: 0;
+  padding: var(--ds-spacing-4);
+  border: var(--ds-border-width) var(--ds-border-style) var(--ds-color-border-default);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-bg-base);
+}
+
+.callout {
+  border-inline-start-width: var(--ds-spacing-1);
+  border-inline-start-color: var(--ds-color-action-primary-default);
+}
+
+.gettingStartedContent code,
+.gettingStartedContent pre {
+  overflow-wrap: anywhere;
+  font-family: var(--ds-font-mono);
+}
+
+.gettingStartedContent pre {
+  max-inline-size: 100%;
+  overflow: auto;
+  margin: 0;
+  padding: var(--ds-spacing-4);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-bg-subtle);
+  white-space: pre;
+}
+
+.emptyState {
+  padding: var(--ds-spacing-5);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-bg-subtle);
+  color: var(--ds-color-text-secondary);
+}
+
+@media (max-width: 79.99rem) {
+  .detailWorkspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .desktopExplorer,
+  .desktopInspector {
+    display: none;
+  }
+
+  .mobileExplorer,
+  .mobileInspector {
+    display: block;
+  }
+
+  .descriptionSurface {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 48rem) {
+  .page,
+  .detailWorkspace {
+    padding-inline: var(--ds-spacing-4);
+  }
+
+  .exampleStage,
+  .exampleScope,
+  .descriptionSurface {
+    padding: var(--ds-spacing-4);
+  }
+}
