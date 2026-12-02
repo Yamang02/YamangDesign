@@ -12,7 +12,9 @@
 
 E33의 이전 Phase 계획으로 추가 구현을 진행하지 않는다. 기존 실행 branch 및 미완료 작업의 증거를 보존하고 새 설계 승인 후 단일 E33 실행 계획을 재편한다. 현재 구현 branch 또는 master의 병합·배포를 승인하지 않는다.
 
-## 2. Architecture (합의)
+## 2. Architecture (합의; Dev 정본 연결)
+
+현재 기술 방향의 정본은 [Development Architecture](../dev/architecture.md)로 관리한다. 아래 내용은 재설계 합의의 배경과 기존 결정 기록으로 보존한다. Product의 의미 및 소유권은 [Product Domain](../product/domain.md)을 따른다.
 
 | 관점 | 선택 |
 | --- | --- |

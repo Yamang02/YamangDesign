@@ -1,0 +1,48 @@
+# Development Architecture
+
+- 상태: 상위 Architecture 합의 완료; 상세 설계 진행 중. 구현 승인 아님.
+- Product 정본: [Product Domain](../product/domain.md).
+- 결정 및 재설계 배경: [Target Re-architecture](../plans/2026-12-02-target-rearchitecture-design.md).
+
+## 1. Architecture 결정 (합의)
+
+| 관점 | 선택 |
+| --- | --- |
+| 전환 | Big Bang Rewrite; 기존 구현과 자산은 검토 및 보존 근거 |
+| 전체 | Modular Layered Architecture |
+| Presentation | React / TypeScript 기반 FSD |
+| Application | 사용자 행동 중심 Use Case / Query, 공개 API |
+| Domain | DDD 기반 순수 의미 모델 및 규칙 |
+| Infrastructure | 브라우저 저장소, 파일, DOM 및 외부 API 경계 |
+| Design Library | Framework-independent 공개 배포 Package |
+
+별도 Backend Server, HTTP/IPC transport, ORM을 도입하지 않는다. Presentation은 Application 공개 API로 의미 있는 변경을 요청하고 Application은 Domain 정책을 적용하며 필요한 Infrastructure 기능을 호출한다. Domain은 Presentation, Application, Infrastructure 구현에 의존하지 않는다. Library는 Workbench 및 소비 제품의 기술 스택에 의존하지 않는다. 완전한 Hexagonal Architecture, 일괄 Port/Adapter, generic Repository, Command/Event Bus, DI Container, 범용 실행 Framework를 선제 도입하지 않는다.
+
+## 2. 논리적 책임과 소유권 (합의)
+
+[Product Domain](../product/domain.md)의 5개 Domain 및 Capability 분류를 따른다. 논리적 Domain, FSD Slice 및 물리 Package의 일대일 대응을 강제하지 않는다. Asset Governance는 공통 Policy이며 별도의 런타임 자산 관리 시스템을 요구하지 않는다. Distribution은 Build/Release 책임이다. Library의 디자인 정의와 사용자 작업 문서를 분리한다. Token 정의는 해당 디자인 Domain이 소유하고 Theme이 최종 값을 해석한다. 구체적인 모델, 참조 방향 및 API는 후속 설계 대상이다.
+
+## 3. 실행 및 강제 정책 (합의)
+
+- Explicit Mutation: 의미 있는 사용자 행동은 공개 Application Use Case를 통해 처리한다. 순수 파생 계산 및 단순 UI 상태를 무조건 Use Case로 만들지 않는다.
+- Single Ownership: 상태 정본과 변경 권한을 명시한다.
+- Declarative Rendering: 렌더링 생명주기에 저장, History, 검증 및 파생 갱신의 실행 의미를 결합하지 않는다.
+- Effect Default Deny: 일반 Page/Feature/Component/Hook 및 Library의 useEffect, useLayoutEffect, useInsertionEffect 사용과 우회를 금지한다. 승인된 최소 Runtime 내부 예외만 허용한다.
+- Public API First: 일반 Agent는 승인된 공개 계약을 소비한다. 내부 변경 및 공통 계약 변경은 별도 승인 대상이다.
+- Enforcement: 정적 검사와 CI로 위 정책을 강제한다. 구체적인 검사 구현은 후속 설계에서 결정한다.
+
+## 4. Research Lab (합의)
+
+Lab 전용 디렉토리는 일반 FSD/DDD/Use Case, Lint, Effect, 공개 API 사용 및 코드 최적화 의무에서 면제한다. 디자인 자산은 선택적으로 사용한다. 제품 Shell, 탐색/라우팅 및 일반 제품 코드는 면제하지 않는다. Library 편입 시 대상 Domain 및 Governance 정책을 적용한다. 물리 경로 및 격리 방식은 미확정이다. 상세 합의는 [Target Re-architecture §3.1](../plans/2026-12-02-target-rearchitecture-design.md#31-research--lab-독립-경계-합의-2026-12-02)을 따른다.
+
+## 5. Style 및 Preset 표현 방식 (검토안; 구현 승인 아님)
+
+Product 의미는 [Product Domain §10](../product/domain.md#10-style--theme--preset--override-의미-정리-2026-12-02)을 따른다.
+
+Style의 표현 방향은 의미적 개념으로 유지한다. 기술적으로 별도 Style 모델과 전용 Resolver를 선제 도입하지 않고 공통 Preset 표현 체계로 Style Preset을 지원하는 방향을 검토한다. 부분 구성이라는 사실만으로 Style로 분류하지 않는다. 예를 들어 Style Preset은 Shape, Stroke, Elevation 등 일관된 표현 방향에 필요한 설정을 제공할 수 있다. Palette Preset과 Theme Preset도 사전 정의 구성이라는 공통 의미를 갖되 구성 대상과 유효성 정책은 다를 수 있다.
+
+모든 Preset을 하나의 물리 Schema, Entity, 클래스 또는 범용 Registry로 강제한다는 의미는 아니다. Preset의 세부 소유권, 부분 구성의 적용/병합/충돌/Override 규칙, Theme Definition 및 Mode와의 참조 계약은 후속 합의에서 확정한다. 기존 Foundation Defaults → Preset → Theme → Mode → Override의 상위 우선순위를 유지한다.
+
+## 6. 후속 설계
+
+Product Behavior/Constraints → Use Case Inventory → Mutation Shapes/State Ownership → Application Public API → Runtime → Physical Architecture/Enforcement → E33 재편. 세부 설계의 정본은 해당 책임 문서로 이관하고 동일 정책을 중복 정의하지 않는다.

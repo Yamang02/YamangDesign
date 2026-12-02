@@ -139,3 +139,18 @@ Component Token의 소유권은 시각적 표현과 배치·관계 중 해당 �
 Theme은 각 Domain이 소유하는 Token 정의를 참조하여 최종 값을 해석한다. 정의 소유권과 최종 값의 Resolution 책임을 구분한다. Theme Resolution의 기존 우선순위와 진단 정책을 유지하며 Theme이 각 Domain의 Token 정의를 중복 소유하지 않는다. Authoring은 사용자 문서의 Token 설정 및 Override를 소유하고 원본 자산 정의를 변경하지 않는다.
 
 기존 [Shared Language](../plans/2026-11-29-shared-language-design.md)의 Token 정의와 [Pattern Systemization](../plans/2026-11-29-pattern-systemization-design.md) §5의 직접 참조 허용 정책을 유지한다. 모든 계층의 순차 참조, 모든 Token의 Component Token 래핑 또는 개별 Token Entity를 강제하지 않는다. Foundation taxonomy는 표현 자원의 분류이며 Token 정의 소유권과 동일한 분류로 해석하지 않는다. Namespace, 구체적 Token 목록, 참조 방향 및 Resolution 구현은 후속 설계에서 결정한다.
+
+## 10. Style / Theme / Preset / Override (의미 정리, 2026-12-02)
+
+| 개념 | 의미 |
+| --- | --- |
+| Theme | 전체 디자인 표현 환경을 구성하는 자산의 조합 |
+| Style | 일관된 시각적 특성 및 표현 방향 |
+| Preset | 재사용할 수 있도록 사전 정의한 구성 |
+| Override | 특정 설정에 대한 명시적인 변경 |
+
+Style과 Theme의 구분 기준은 변경 범위의 크기나 속성 개수가 아니라 디자인 결정의 목적이다. 특정 배경색을 직접 변경하는 행위는 Override의 예이며 Brutalism 등의 표현 방향을 실현하기 위한 일관된 디자인 결정은 Style의 예이다. Style은 Shape, Stroke, Elevation, Material, Typography, Motion 등 여러 표현 축에 관여할 수 있다. 특정 자원이나 표면 처리에 한정하지 않는다.
+
+Style Preset은 표현 방향을 재사용하기 위한 사전 정의 구성이다. Theme Preset은 전체 표현 환경의 권장 구성을 제공한다. Preset은 특정 Domain이나 디자인 계층에만 종속되는 의미가 아니다. 기존 [Shared Language](../plans/2026-11-29-shared-language-design.md)의 정의를 유지한다.
+
+Style을 별도의 기술 모델로 만들지 않고 공통 Preset 체계의 부분 구성으로 표현하는 방안은 [Development Architecture](../dev/architecture.md)의 검토안에 기록한다. 이 구현 방안과 Style 및 Preset의 세부 소유권은 사용자 확정 전까지 미확정으로 유지한다.
