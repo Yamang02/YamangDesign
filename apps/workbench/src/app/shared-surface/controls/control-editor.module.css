@@ -1,0 +1,105 @@
+.controlList {
+  display: grid;
+  gap: var(--ds-spacing-4);
+  padding: var(--ds-spacing-4);
+}
+
+.controlField {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--ds-spacing-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.label {
+  padding: 0;
+  color: var(--ds-color-text-primary);
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.description {
+  margin: 0;
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-xs);
+}
+
+.controlField input:not([type="range"]):not([type="checkbox"]):not([type="color"]),
+.controlField textarea,
+.controlField select {
+  inline-size: 100%;
+  min-block-size: 36px;
+  padding: var(--ds-spacing-2) var(--ds-spacing-3);
+  border: 1px solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-bg-surface);
+  font: inherit;
+}
+
+.controlField textarea {
+  min-block-size: 88px;
+  resize: vertical;
+}
+
+.controlField [aria-invalid="true"] {
+  border-color: var(--ds-color-action-primary-default);
+}
+
+.numberControl,
+.colorControl {
+  display: grid;
+  gap: var(--ds-spacing-2);
+}
+
+.inputWithUnit {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-spacing-2);
+}
+
+.inputWithUnit span {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+}
+
+.colorControl {
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+}
+
+.colorControl input[type="color"] {
+  inline-size: 44px;
+  block-size: 36px;
+  padding: 0;
+  border: 1px solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-bg-surface);
+}
+
+.controlField input[type="range"] {
+  inline-size: 100%;
+  accent-color: var(--ds-color-action-primary-default);
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-spacing-2);
+  color: var(--ds-color-text-primary);
+}
+
+.value,
+.tokenValue {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-xs);
+  overflow-wrap: anywhere;
+}
+
+.error {
+  margin: 0;
+  color: var(--ds-color-action-primary-default);
+  font-size: var(--ds-text-xs);
+}

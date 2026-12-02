@@ -1,0 +1,65 @@
+.inspector {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--ds-spacing-3);
+  padding: var(--ds-spacing-4);
+  color: var(--ds-color-text-primary);
+}
+
+.inspector h2,
+.inspector h3 {
+  margin: 0;
+}
+
+.inspector h2 {
+  font-size: var(--ds-text-md);
+}
+
+.inspector h3 {
+  font-size: var(--ds-text-sm);
+}
+
+.target,
+.pending,
+.error {
+  margin: 0;
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-sm);
+}
+
+.error {
+  color: var(--ds-color-action-primary-default);
+}
+
+.scopeChain {
+  display: grid;
+  gap: var(--ds-spacing-2);
+  margin: 0;
+  padding-inline-start: var(--ds-spacing-5);
+  font-size: var(--ds-text-xs);
+}
+
+.tableScroller {
+  max-inline-size: 100%;
+  overflow: auto;
+}
+
+.tableScroller table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--ds-text-xs);
+}
+
+.tableScroller th,
+.tableScroller td {
+  padding: var(--ds-spacing-2);
+  border: 1px solid var(--ds-color-border-default);
+  text-align: start;
+  vertical-align: top;
+}
+
+.tableScroller code,
+.scopeChain code,
+.target code {
+  overflow-wrap: anywhere;
+}

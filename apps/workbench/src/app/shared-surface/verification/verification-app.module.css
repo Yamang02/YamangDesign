@@ -1,0 +1,25 @@
+:global(html),
+:global(body),
+:global(#root) {
+  inline-size: 100%;
+  min-inline-size: 320px;
+  block-size: 100%;
+  min-block-size: 100%;
+  margin: 0;
+}
+
+.verificationShell {
+  inline-size: 100%;
+  block-size: 100vh;
+  overflow: hidden;
+}
+
+.mainFixture {
+  padding: var(--ds-spacing-4);
+}
+
+.mainFixture h1 {
+  margin: 0 0 var(--ds-spacing-3);
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-font-weight-semibold);
+}

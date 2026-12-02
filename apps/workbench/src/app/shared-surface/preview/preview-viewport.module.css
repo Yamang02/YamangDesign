@@ -1,0 +1,34 @@
+.preview {
+  min-inline-size: 0;
+  padding: var(--ds-spacing-3);
+}
+
+.previewHost {
+  inline-size: 100%;
+  overflow: auto;
+  background: var(--ds-color-bg-subtle);
+}
+
+.scaledFrame {
+  position: relative;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--ds-color-bg-surface);
+}
+
+.frame {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: block;
+  max-inline-size: none;
+  transform-origin: top left;
+  border: 0;
+  background: var(--ds-color-bg-surface);
+}
+
+.viewportEvidence {
+  margin: var(--ds-spacing-2) 0 0;
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-text-xs);
+}
