@@ -130,7 +130,7 @@ Preset 선택과 직접 조합을 위한 별도 등록 절차, 모든 조합의 
 
 [Product Behavior](../product/behavior.md) §5.1 및 [Product Constraints](../product/constraints.md) §5.1을 따른다. Authoring은 현재 작업 문서의 변경을 소유하고 Persistence는 해당 문서의 로컬 저장을 수행한다. Autosave와 명시적 Save는 동일한 저장 계약을 사용하며 Save는 debounce 대기 없이 저장을 요청한다. 기존 500ms debounce를 유지한다. 별도 수동 저장본, 영속 Draft 이중화 및 Version History를 선제 도입하지 않는다.
 
-저장 실행과 상태 갱신은 명시적인 변경 및 Runtime 경계에서 관리한다. 렌더링 생명주기에 결합하지 않는다. 비동기 저장 완료가 더 최신 편집 내용을 덮어쓰거나 최신 상태를 저장 완료로 오인하게 해서는 안 된다. Reset은 Authoring의 문서 변경 계약과 History 및 Autosave 정책을 따른다. Preview Apply 및 두 Export 계약은 로컬 저장과 독립적으로 실행한다. 저장 순서, 실패 복구, 문서 전환 시 대기 중인 저장 처리, 구체적인 Reset 기본 구성 및 Override 범위는 후속 상세 설계에서 결정한다.
+저장 실행과 상태 갱신은 명시적인 변경 및 Runtime 경계에서 관리한다. 렌더링 생명주기에 결합하지 않는다. 비동기 저장 완료가 더 최신 편집 내용을 덮어쓰거나 최신 상태를 저장 완료로 오인하게 해서는 안 된다. Reset은 Authoring의 문서 변경 계약과 History 및 Autosave 정책을 따른다. Preview Apply 및 두 Export 계약은 로컬 저장과 독립적으로 실행한다. 문서 전환과 저장 실패의 상위 정책은 Product Behavior/Constraints §5.4를 따른다. 구체적인 저장 순서, 실패 복구 실행 계약, Reset 기본 구성 및 Override 범위는 후속 상세 설계에서 결정한다.
 
 ## 19. History Transaction과 문서 변경 경계 (합의, 2026-12-03)
 
@@ -143,3 +143,9 @@ Preset 선택과 직접 조합을 위한 별도 등록 절차, 모든 조합의 
 [Product Behavior](../product/behavior.md) §5.3 및 [Product Constraints](../product/constraints.md) §5.3을 따른다. Portability는 외부 작업 파일의 파싱 및 Schema/Migration 처리를 지원한다. 구조적 유효성은 해당 Domain 규칙으로 검증하며 표현 참조 오류는 별도 진단으로 유지한다. Authoring의 공개 Application 변경 계약을 통해 검증된 문서 생성 또는 명시적으로 승인된 교체를 Persistence에 반영한다. 실패 및 취소 시 기존 문서를 변경하지 않는다. 예측 가능한 오류는 §12의 Result 정책을 따른다.
 
 지원 Version 및 Migration 구현, 신규 ID/참조 처리, 활성 문서 교체와 History 및 저장 대기 작업의 정합성, 저장 실패 시 원자성의 세부 계약은 후속 기술 설계 대상이다. 손상 문서 복구 시스템을 초기 범위에 추가하지 않는다.
+
+## 21. 문서 전환과 저장 완료의 실행 경계 (합의, 2026-12-03)
+
+[Product Behavior](../product/behavior.md) §5.4 및 [Product Constraints](../product/constraints.md) §5.4를 따른다. Application은 문서 전환 요청과 현재 문서의 저장 상태를 조정한다. Persistence는 대기 중인 저장 실행 및 성공/실패 결과를 제공한다. 성공 결과는 전환 대상이 아닌 실제 저장한 문서 및 변경에 대응해야 한다. 저장 실패 시 전환을 보류하고 사용자의 Retry / Discard / Cancel 선택에 따라 처리한다. Discard 이후 지연된 저장 작업이 폐기된 변경을 다시 기록하지 않도록 실행 정합성을 유지한다. History는 전환이 실제 완료된 시점에 초기화한다.
+
+실행 중 추가 편집 및 중복 전환 요청의 처리, 저장 작업 식별 및 동시성 제어, 브라우저 종료/새로고침 보호 방식은 후속 Runtime 설계 대상이다.
