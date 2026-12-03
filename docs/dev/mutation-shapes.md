@@ -1,6 +1,6 @@
 # Mutation Shapes
 
-- 상태: 분석 기준 및 Document Lifecycle의 6개 Mutation 합의 (2026-12-03); 나머지 Mutation 계약은 순차 검토 대상. 구현 승인 아님.
+- 상태: 분석 기준, Document Lifecycle 및 Theme Authoring의 12개 Mutation 계약 확정 (2026-12-03); 나머지 Mutation 계약은 순차 검토 대상. 구현 승인 아님.
 - 근거: [Development Architecture](architecture.md) §§3, 12, 18–22, [Use Case Inventory](use-case-inventory.md), [Product Behavior](../product/behavior.md), [Product Constraints](../product/constraints.md).
 
 ## 1. 분석 기준
@@ -142,7 +142,7 @@ OpenDocument와 CloseDocument는 Product Behavior §5.4 및 Architecture §21의
 
 전환 및 종료가 진행되는 동안 추가 편집과 중복 전환 요청의 실행을 제한한다. 별도 전환 Queue 및 복잡한 문서 Session 관리 체계를 선제 도입하지 않는다. 저장 실행 식별, Discard의 지연 저장 무효화 및 구체적 동시성 제어는 Runtime 설계에서 결정한다.
 
-## 3. Theme Authoring (2026-12-03; 위임된 세부 설계)
+## 3. Theme Authoring (확정, 2026-12-03; 위임된 세부 설계 포함)
 
 Product Behavior §§2, 5, 6 및 Architecture §§9–13, 18–19, 22를 정본으로 한다. 기존 정책의 세부 실행 경계는 책임 영역 단위로 구체화한다. 제품 동작, 핵심 Domain 의미, Architecture 원칙 또는 기능 범위에 실질적 영향을 주는 신규 결정은 별도 사용자 합의 대상으로 유지한다.
 
@@ -158,7 +158,7 @@ Product Behavior §§2, 5, 6 및 Architecture §§9–13, 18–19, 22를 정본�
 
 | Mutation | Read Set | Decision Set | Write Set | Atomicity |
 | --- | --- | --- | --- | --- |
-| ApplyThemePreset | 현재 구성, 대상 Preset 정의 및 적용 범위, 명시적 설정과 Override | 전체/부분 교체, 권장 설정 충돌 및 명시적 선택 우선 정책 | 대상 Preset 구성 및 필요한 참조, 해당 범위의 기존 구성 | 전체 적용 결과 하나; 기존 Override 보존 |
+| ApplyThemePreset | 현재 구성, 대상 Preset 정의 및 적용 범위, 명시적 설정과 Override | 전체/부분 교체, 권장 설정 충돌 및 명시적 선택 우선 정책 | 대상 Preset 구성 및 필요한 참조, 해당 범위의 기존 구성; 전체 적용 시 Base Preset 참조 | 전체 적용 결과 하나; 기존 Override 보존 |
 | ChangeThemeConfiguration | 현재 Foundation 구성, 요청 설정, 관련 Foundation 정의 및 권장 구성 | 대상 축의 선택/직접 구성 유효성, 권장 설정 우선순위 | 지정된 Foundation 구성 및 그 변경에 필요한 권장 구성 입력 | 명시적 변경과 그에 수반되는 권장 구성 변경 전체 |
 | ChangeSemanticMapping | 현재 Mapping, Semantic Token 정의 및 참조 대상 | Mapping 대상 및 구조 검증, 표현 참조 진단 구분 | 지정 Semantic Mapping | 요청된 Mapping 변경 전체 |
 | ChangeModeConfiguration | 대상 Mode 정의, 현재 Mode별 구성 및 관련 디자인 정의 | 지원 Mode 및 해당 구성의 유효성 | 지정 Mode의 변경 구성 | 해당 Mode의 요청 변경 전체 |
@@ -180,9 +180,13 @@ Preset의 직접 교체 범위와 부수적인 권장 구성 범위를 구분한
 
 Mode 정의 변경은 현재 Preview의 Mode 선택을 변경하지 않는다. Override는 명시적 변경으로 유지하고 제거는 Reset 계약을 사용한다. Reset Value는 해당 명시적 변경을 제거한다. Reset Section/Theme은 현재 Base Preset 기준으로 지정 범위를 초기화하고 범위 내 Override를 제거한다. 범위 밖 설정, Document ID 및 이름을 보존한다. Mode 설정 초기화는 해당 Mode의 변경 설정에 한정한다. Mode별 Override의 상세 표현 및 지원 범위는 기존 Mode 정책의 후속 설계 대상으로 유지한다.
 
-### 3.4. 별도 합의 대상
+### 3.4. Base Preset 참조 (합의, 2026-12-03)
 
-Base Preset의 Reference/Snapshot 선택은 Library 정의 변경 시 기존 사용자 문서 표현의 변화 여부에 영향을 준다. 해당 정책은 사용자 합의 전까지 확정하지 않는다. 전체/부분 Preset의 Base Preset 참조 갱신 및 Reset의 구체적인 참조 방식은 해당 결정에 맞추어 확정한다. 물리 Schema, API 및 상태 관리 구현은 확정하지 않는다.
+Base Preset은 Library의 Theme Preset Identity를 참조한다. 적용 당시 Preset 구성을 별도의 Snapshot으로 중복 보존하지 않는다. Library 정의 변경 시 해당 Preset을 참조하는 Theme Document의 상속값이 변경될 수 있다. 사용자 명시적 구성 및 Override의 우선순위는 유지한다.
+
+전체 Theme Preset 적용 시 Base Preset 참조를 교체하고 전체 Theme 구성 교체 정책을 적용한다. 부분 Preset 적용 시 Base Preset 참조를 유지한다. Reset Section/Theme은 현재 Base Preset 정의를 기준으로 해당 범위의 명시적 변경을 초기화한다. Reset Value는 해당 명시적 변경의 제거로 처리한다. Base Preset이 누락된 경우 참조를 임의 교체하지 않으며 해당 정의가 필요한 Reset의 실패 사유를 제공한다.
+
+Preset 버전별 Snapshot, 독립 Preset 버전 관리 시스템 및 복구 시스템은 도입하지 않는다. 참조의 물리 표현, API 및 상태 관리 구현은 후속 설계 대상으로 유지한다.
 
 ## 4. 후속 검토 순서
 
