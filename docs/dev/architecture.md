@@ -167,3 +167,9 @@ Inspector의 Subtab 및 정보 표시 상태는 Presentation의 책임이며 문
 [Product Behavior](../product/behavior.md) §6.2 및 [Product Constraints](../product/constraints.md) §6.2를 따른다. Authoring의 동일 Composition을 A/B가 참조하며 Evaluation은 각 비교 측의 Theme, Mode, Density, Logical Viewport 및 Local Override 조건을 독립적으로 관리한다. 별도의 Composition 복제 및 동기화 모델을 도입하지 않는다. 각 측의 해석 결과, Scope, 진단 및 Inspector 조회는 해당 비교 맥락을 식별할 수 있어야 한다.
 
 Split/Switch는 표시 방식이며 논리적 Viewport 및 해석 조건을 변경하지 않는다. 기존 브라우저 독립 viewport 및 Scope 검증 계약을 유지한다. 비교 조건의 구체적인 상태 소유권, 저장 및 복원 범위, 적용 명령, 실행 격리와 렌더링 계약은 후속 기술 설계에서 결정한다.
+
+## 25. 진단 수준과 작업별 유효성 판단 (합의, 2026-12-03)
+
+[Product Behavior](../product/behavior.md) §6.3 및 [Product Constraints](../product/constraints.md) §6.3을 따른다. 각 Domain은 소유한 규칙에 따른 기술적 유효성과 진단을 제공한다. Application은 실행 대상 작업의 유효성 조건에 따라 결과를 처리한다. Evaluation은 해당 진단과 실제 표현 검증 결과를 구분하여 제공한다. 단일 진단 수준을 모든 작업의 일괄 차단 조건으로 사용하지 않는다.
+
+필수 접근성 검증의 적합 판정과 Resolution 성공을 구분한다. 기존 Asset Governance의 필수 검증 및 배포 차단 조건을 유지한다. 진단 및 검증 결과의 구체적 타입, 코드, 검사 범위, 실행 시점 및 자동/수동 검증 방식은 후속 설계에서 결정한다. 범용 진단 엔진 또는 독립 평가 이력 모델을 선제 도입하지 않는다.
