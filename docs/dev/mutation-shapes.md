@@ -1,6 +1,6 @@
 # Mutation Shapes
 
-- 상태: 분석 기준 합의 (2026-12-03); 개별 Mutation 계약은 순차 검토 대상. 구현 승인 아님.
+- 상태: 분석 기준 및 Document Lifecycle의 생성/활성화 경계 합의 (2026-12-03); 개별 Mutation 계약은 순차 검토 대상. 구현 승인 아님.
 - 근거: [Development Architecture](architecture.md) §§3, 12, 18–22, [Use Case Inventory](use-case-inventory.md), [Product Behavior](../product/behavior.md), [Product Constraints](../product/constraints.md).
 
 ## 1. 분석 기준
@@ -32,6 +32,21 @@ Autosave는 기존 Product Behavior §5.1의 500ms debounce 정책을 유지한�
 
 최종 표현값이 같아도 명시적 Override 또는 참조 관계가 변경되면 의미 있는 변경으로 처리한다. 구조적 제약 위반은 No-op이 아닌 거부로 구분하고 기존 상태를 보존한다. Applied / No-op / Rejected는 분석상 결과 구분이며 공통 Result 타입 또는 비동기 저장 완료 계약의 확정이 아니다.
 
-## 2. 후속 검토 순서
+## 2. Document Lifecycle
+
+### 2.1. 생성과 활성화의 실행 경계 (합의, 2026-12-03)
+
+| Mutation | 책임 |
+| --- | --- |
+| CreateDocument | 신규 문서 생성 및 저장 |
+| DuplicateDocument | 독립 문서 복제 및 저장 |
+| OpenDocument | 활성 작업 문서 전환 |
+| CloseDocument | 활성 작업 문서 해제 |
+
+생성 및 복제는 활성화를 포함하지 않는다. UI는 사용자 행동에 따라 기존 Mutation을 조합한다. 새 문서 만들기는 CreateDocument → OpenDocument, 복제 후 열기는 DuplicateDocument → OpenDocument, 복제만 요청한 경우에는 DuplicateDocument를 실행한다. 생성 또는 복제에 성공한 뒤 OpenDocument가 실패하거나 취소된 경우에도 생성된 문서를 유지한다. 문서 전환은 기존 Product Behavior §5.4를 따른다. 복합 실행 전체를 하나의 원자적 Mutation으로 간주하지 않는다.
+
+개별 Mutation의 상세 변경 및 실패 처리, Identity, 참조, History, 저장 실행 계약은 후속 합의 대상으로 유지한다.
+
+## 3. 후속 검토 순서
 
 Use Case Inventory의 25개 Mutation을 Document Lifecycle, Theme Authoring, Composition Authoring, Evaluation, History 및 Portability 순으로 분석한다. 개별 계약 및 미확정 제품 정책은 사용자와 합의 후 반영한다. State Ownership, Application Public API 및 Runtime의 상세 계약은 후속 정본에서 결정한다.
