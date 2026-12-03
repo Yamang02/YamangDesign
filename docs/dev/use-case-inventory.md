@@ -1,0 +1,22 @@
+# Use Case Inventory
+
+- 상태: 분류 및 기록 기준 합의 (2026-12-03); 개별 작업 목록은 순차 설계 대상. 구현 승인 아님.
+- 근거: [Development Architecture](architecture.md) §§1–3, [Product Domain](../product/domain.md), [Product Behavior](../product/behavior.md), [Product Constraints](../product/constraints.md).
+
+## 1. 분류 및 수록 기준 (합의)
+
+| 분류 | 책임 | 예시 |
+| --- | --- | --- |
+| Mutation | 의미 있는 작업 상태 변경 | ApplyPreset, MoveBlocks |
+| Query | 상태 및 정보 조회 | ListAssets, GetThemeDocument |
+| Runtime Operation | 저장 및 외부 실행 | SaveDocument, ExportDocument |
+| Pure Function | 상태 변경 없는 계산 | ResolveTheme, GeneratePalette |
+| Presentation Action | 일시적인 UI 조작 | SelectTab, TogglePanel |
+
+Application 경계에서 호출할 의미 있는 작업을 중심으로 Inventory를 구성한다. Mutation, Query 및 공개 실행 계약이 필요한 Runtime Operation을 수록 대상으로 삼는다. 순수 계산과 Presentation Action에는 별도의 Use Case ID를 부여하지 않는다. Runtime 내부 단계 자체를 각각 공개 작업으로 승격하지 않는다. 위 분류는 작업의 책임을 설명하기 위한 것으로 공통 실행 Framework 또는 타입 계층을 요구하지 않는다.
+
+예시 명칭은 설명용이며 개별 작업 및 공개 API를 확정한 것이 아니다. 작업 목록과 책임 경계를 먼저 확정하고 구체적인 API 시그니처, Schema, 상태 관리 구현은 후속 설계에서 결정한다.
+
+## 2. 후속 설계
+
+Product 계약에 기반하여 개별 작업 목록과 책임을 검토한다. 작업의 변경 범위, 상태 소유권 및 실제 공개 API는 후속 Mutation Shapes / State Ownership / Application Public API 설계에서 구체화한다.

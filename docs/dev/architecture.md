@@ -187,3 +187,7 @@ Stable 승격 및 정식 편입을 독립된 사용자 결정으로 유지한다
 [Product Behavior](../product/behavior.md) §§1.1, 2.4, 4.1, 5.1, 6.2 및 [Product Constraints](../product/constraints.md)의 대응 절을 따른다. Library 전달 및 Preset/Reset/Block 편집은 명시적 Authoring 변경 계약을 사용한다. 각 Domain의 유효성 규칙을 재사용하며 복수 Block 변경의 원자성 및 Cut/Paste 성공 전 원본 보존을 유지한다. 비교 조건은 Composition에 귀속되는 평가 설정이며 문서 편집 History와 분리한다. Presentation의 Split/Switch Preference 및 일시적 검사 상태와 구분한다.
 
 실제 Base Preset 참조, 세부 설정 병합 자료구조, Clipboard 및 ID/참조 처리, 비교 설정의 물리 저장 및 파일 교환, Library 전달 Payload는 Use Case Inventory 이후 Mutation Shapes, State Ownership 및 Application Public API 설계에서 구체화한다. 승인된 다섯 잔여 UX 계약을 이관했으며 새로운 Production 구현 또는 master 병합을 승인하지 않는다.
+
+## 28. Use Case Inventory 수록 기준 (합의, 2026-12-03)
+
+[Use Case Inventory](use-case-inventory.md) §1을 정본으로 한다. 의미 있는 Application 작업을 Mutation, Query, Runtime Operation으로 구분하고 Pure Function 및 Presentation Action을 별도의 Use Case ID 대상으로 삼지 않는다. 분류는 실행 Framework나 모든 함수에 대한 Application 래핑을 요구하지 않는다. 개별 작업 목록 및 책임 경계를 먼저 확정하고 구체적인 API 및 상태 계약은 후속 설계에서 결정한다.
