@@ -249,7 +249,7 @@ UiPatternBlock은 public/approved asset reference와 variant values를 가지며
 편집 명령의 후속 확정 동작은 [Product Behavior §4.1](../product/behavior.md)을 따른다.
 
 - Canvas와 Structure Tree는 동일 SelectionState를 공유한다. Click/Tree selection은 단일 선택, Shift+Click/Shift+Enter는 복수 선택이다. 빈 Canvas click은 selection을 비운다. 하나의 anchorId로 shift 범위를 계산한다.
-- Context Menu는 선택 대상과 block/slot 제약을 입력으로 받아 유효 Action만 노출한다. 기본 Action은 Add Container/UI Pattern/Content, Duplicate, Cut, Copy, Paste, Group, Ungroup, Delete, Move Before/After/Into다. 조건에 맞지 않는 action은 숨기거나 이유가 있는 disabled item으로 표시한다.
+- Context Menu는 선택 대상과 block/slot 제약을 입력으로 받아 유효 Action만 노출한다. 기본 Action은 Add Container/UI Pattern/Content, Duplicate, Wrap, Unwrap, Delete, Move Before/After/Into다. Cut/Copy/Paste 및 문서 간 Block 복사는 초기 범위에서 보류한다. 후속 합의는 [Product Behavior §4.1](../product/behavior.md)을 따른다. 조건에 맞지 않는 action은 숨기거나 이유가 있는 disabled item으로 표시한다.
 - DnD는 sourceBlockIds, targetBlockId, placement, optional slotId를 전달한다. 실제 reducer는 cycle, root, slot compatibility를 검사한다. drop indicator는 before/after/inside를 분명히 표시한다. History에는 drop 한 번을 transaction 하나로 보낸다.
 - 키보드 대안: Tree에서 방향키로 탐색, Shift+Space로 selection 추가, Shift+F10 또는 Menu key로 같은 Context Menu 열기. Move Before/After/Into는 메뉴 명령으로 제공해 pointer drag를 요구하지 않는다.
 - 터치 대안: 선택한 block의 More button에서 동일 action menu를 제공하고 Move up/down/Into Container 명령으로 순서/소속을 조정한다. 작은 drag handle을 유일한 이동 방법으로 삼지 않는다.

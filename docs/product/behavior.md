@@ -136,14 +136,12 @@ Playground의 Composition은 구조적 무결성을 유지하며 표현상의 �
 | --- | --- |
 | Add | 지정한 삽입 위치에 추가 |
 | Duplicate | 원본 바로 뒤에 복제 |
-| Cut / Paste | 붙여넣기 성공 시 원본 이동 확정 |
-| Copy / Paste | 새로운 ID를 가진 복제본 생성 |
-| Group | 동일 부모의 연속된 Block을 Container로 묶음 |
-| Ungroup | Container 제거 및 자식 Block을 상위로 이동 |
+| Wrap | 동일 부모의 연속된 Block을 Container로 묶음 |
+| Unwrap | Container 제거 및 자식 Block을 상위로 이동 |
 | Delete | 선택 Block 및 하위 Block 제거 |
 | Move | 지정한 위치 및 소속으로 이동 |
 
-모든 편집은 Root, 순환, Slot 등 기존 구조 제약을 준수한다. 일반적인 삭제는 Undo로 복구할 수 있게 한다. 텍스트 입력 중 Block 삭제 단축키를 실행하지 않는다. 복수 Block 변경은 원자적으로 반영한다. Cut은 Paste 성공 전 원본을 삭제하지 않는다. 명령별 ID 및 참조 처리, Clipboard 범위, 선택 복원, 복수 Duplicate 배치 등 세부 실행 계약은 후속 Mutation Shapes 및 Surface 설계에서 결정한다.
+모든 편집은 Root, 순환, Slot 등 기존 구조 제약을 준수한다. 일반적인 삭제는 Undo로 복구할 수 있게 한다. 텍스트 입력 중 Block 삭제 단축키를 실행하지 않는다. 복수 Block 변경은 원자적으로 반영한다. Playground의 초기 범위는 디자인 자산의 조합 및 표현 검증에 필요한 편집에 한정한다. Cut/Copy/Paste와 문서 간 Block 복사는 초기 범위에서 보류한다. 기존 Clipboard 계약은 초기 구현 요구사항으로 취급하지 않는다. 명령별 ID 및 참조 처리, 선택 복원, 복수 Duplicate 배치 등 세부 실행 계약은 후속 Mutation Shapes 및 Surface 설계에서 결정한다.
 
 ## 5. Authoring — 작업 문서와 디자인 산출물 (합의, 2026-12-02)
 

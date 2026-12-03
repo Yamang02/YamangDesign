@@ -75,6 +75,25 @@ Palette, Typography, Density 등 설정 유형별로 동일 목적의 변경 작
 
 Product Behavior §§2–2.4, 5.1–5.2 및 대응 Constraints의 Preset 적용 범위, 권장 설정 우선순위, Override 보존, 불완전 Draft 허용, Reset 및 History/Autosave 정책을 따른다. Foundation 생성 및 Theme Resolution은 순수 함수로 유지한다. Preview의 Mode 선택 및 Theme 적용은 Evaluation의 책임으로 구분한다. 구체적인 입력 형태, 적용 범위 표현 및 변경 실행 계약은 후속 설계에서 결정한다.
 
-## 6. 후속 설계
+## 6. Composition Authoring (합의, 2026-12-03)
+
+| 작업 | 분류 | 책임 |
+| --- | --- | --- |
+| AddBlocks | Mutation | 지정된 위치에 Block 추가 |
+| ChangeBlockConfiguration | Mutation | Block 속성 및 Layout 구성 변경 |
+| ChangeBlockVariant | Mutation | Variant Preset 적용 및 개별 Axis 변경 |
+| MoveBlocks | Mutation | 순서 및 소속 변경 |
+| DuplicateBlocks | Mutation | 선택 Block 복제 |
+| DeleteBlocks | Mutation | 선택 Block 및 하위 구조 삭제 |
+| WrapBlocks | Mutation | 동일 부모의 연속된 Block을 Container로 감싸기 |
+| UnwrapBlocks | Mutation | Container 해제 및 하위 Block 이동 |
+
+Playground의 초기 목적은 디자인 자산의 조합 및 표현 검증이다. 전문 Visual Builder 수준의 편집 기능을 선제 도입하지 않는다. Cut/Copy/Paste 및 문서 간 Block 복사는 초기 범위에서 보류한다. 별도의 Action 판단 Query 및 Clipboard 작업을 도입하지 않고 기존 Domain의 구조 검증 규칙을 재사용한다.
+
+Container/UI Pattern/Content별 동일 목적 작업을 중복 정의하지 않는다. Layout 변경은 ChangeBlockConfiguration, DnD 및 키보드 이동은 MoveBlocks에 포함한다. 단일 및 복수 Block 변경은 동일 작업 계약을 사용한다. 실제 Container 생성 및 해제를 표현하기 위해 기존 Group/Ungroup 명칭을 Wrap/Unwrap으로 변경한다. Product Behavior §§3–4.1 및 대응 Constraints의 유효성 정책과 원자성, History 계약을 유지한다.
+
+참고 대상은 [Puck](https://puckeditor.com/), [Craft.js](https://craft.js.org/), [Webflow Wrap/Unwrap](https://help.webflow.com/hc/en-us/articles/33961317239315-Wrap-element-in-div-or-link-block) 등의 편집 모델과 UX이다. 해당 도구의 의존성 도입 또는 기능 전체의 계승을 의미하지 않는다.
+
+## 7. 후속 설계
 
 Product 계약에 기반하여 개별 작업 목록과 책임을 검토한다. 작업의 변경 범위, 상태 소유권 및 실제 공개 API는 후속 Mutation Shapes / State Ownership / Application Public API 설계에서 구체화한다.

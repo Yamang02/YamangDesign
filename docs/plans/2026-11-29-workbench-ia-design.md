@@ -197,7 +197,7 @@ Color Picker는 색상값을 직접 입력할 수 있는 Field와 함께 제공�
 
 ### 4.22. Playground 편집 Interaction (합의, 2026-11-30)
 
-Edit Mode에서 Canvas 및 Structure Tree의 선택 상태를 동기화한다. Click은 대상 블록 선택 및 Controls 표시, Shift+Click은 복수 선택, Right Click은 대상별 Context Menu 호출, Drag & Drop은 순서 및 소속 변경, 빈 영역 Click은 선택 해제를 담당한다. Context Menu는 대상 및 선택 상태에 유효한 Action을 제공하며 블록 추가, 복제, 잘라내기/붙여넣기, 그룹화/그룹 해제, 삭제 등을 해당 제약에 맞게 제공한다. 터치 환경의 More 버튼 및 키보드 접근을 보조 진입점으로 제공한다. Root Container 및 허용된 자식 영역 등 기존 블록 모델의 제약을 준수한다. 개별 Action의 상세 적용 규칙, 다중 선택 제약 및 키보드 단축키는 후속 설계에서 결정한다.
+Edit Mode에서 Canvas 및 Structure Tree의 선택 상태를 동기화한다. Click은 대상 블록 선택 및 Controls 표시, Shift+Click은 복수 선택, Right Click은 대상별 Context Menu 호출, Drag & Drop은 순서 및 소속 변경, 빈 영역 Click은 선택 해제를 담당한다. Context Menu는 대상 및 선택 상태에 유효한 Action을 제공하며 블록 추가, 복제, Wrap/Unwrap, 삭제 등을 해당 제약에 맞게 제공한다. Cut/Copy/Paste 및 문서 간 Block 복사는 초기 범위에서 보류한다([Product Behavior §4.1](../product/behavior.md)). 터치 환경의 More 버튼 및 키보드 접근을 보조 진입점으로 제공한다. Root Container 및 허용된 자식 영역 등 기존 블록 모델의 제약을 준수한다. 개별 Action의 상세 적용 규칙, 다중 선택 제약 및 키보드 단축키는 후속 설계에서 결정한다.
 
 ### 4.23. Playground Edit / Preview Mode (합의, 2026-11-30)
 

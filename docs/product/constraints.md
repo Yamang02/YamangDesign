@@ -99,8 +99,8 @@
 ### 4.1. Block 편집 명령 (합의, 2026-12-03)
 
 - 명령별 동작은 Product Behavior §4.1을 따른다.
-- Copy/Paste 및 Duplicate는 복제이며 Cut/Paste는 성공한 붙여넣기 시 원본 이동을 확정한다.
-- Group은 동일 부모의 연속된 Block을 대상으로 한다.
+- Duplicate는 Block 복제이며 Wrap은 동일 부모의 연속된 Block을 대상으로 한다.
+- Cut/Copy/Paste 및 문서 간 Block 복사는 초기 범위에서 보류한다. 전문 Visual Builder 수준의 편집 기능을 선제 도입하지 않는다.
 - 복수 Block 변경은 원자적이며 구조적 무결성을 준수한다.
 - 일반 삭제는 Undo를 지원하며 텍스트 입력 중 Block 삭제 단축키를 실행하지 않는다.
 
