@@ -173,3 +173,11 @@ Split/Switch는 표시 방식이며 논리적 Viewport 및 해석 조건을 변�
 [Product Behavior](../product/behavior.md) §6.3 및 [Product Constraints](../product/constraints.md) §6.3을 따른다. 각 Domain은 소유한 규칙에 따른 기술적 유효성과 진단을 제공한다. Application은 실행 대상 작업의 유효성 조건에 따라 결과를 처리한다. Evaluation은 해당 진단과 실제 표현 검증 결과를 구분하여 제공한다. 단일 진단 수준을 모든 작업의 일괄 차단 조건으로 사용하지 않는다.
 
 필수 접근성 검증의 적합 판정과 Resolution 성공을 구분한다. 기존 Asset Governance의 필수 검증 및 배포 차단 조건을 유지한다. 진단 및 검증 결과의 구체적 타입, 코드, 검사 범위, 실행 시점 및 자동/수동 검증 방식은 후속 설계에서 결정한다. 범용 진단 엔진 또는 독립 평가 이력 모델을 선제 도입하지 않는다.
+
+## 26. Asset Governance 및 Distribution 실행 경계 (합의, 2026-12-03)
+
+[Product Behavior](../product/behavior.md) §7 및 [Product Constraints](../product/constraints.md) §7을 따른다. Governance는 각 디자인 Domain에 적용되는 공통 정책이며 독립적인 Runtime Domain 또는 승인 시스템을 도입하지 않는다. 각 Domain은 자산 정의 및 metadata를 소유하며 Catalog와 Manifest는 해당 정본을 소비한다. Distribution은 Build/Release 경계에서 채널별 자격, 참조 완결성, 필수 검증 및 공개 계약을 확인한다. 소비 시점 참조와 완전히 해석된 빌드 시점 내부 참조를 구분한다.
+
+Stable 승격 및 정식 편입을 독립된 사용자 결정으로 유지한다. Integration 검증 증거는 사용자 문서의 Evaluation History와 구분한다. 단일 Package의 SemVer, Changesets 및 정식/Experimental subpath 정책을 유지한다. 기존 Package Release Policy의 물리 출력 경로 및 명령은 재아키텍처의 상세 Distribution 설계에서 재검토하며 상위 정책을 변경하지 않는다. 실제 Publish, 구현 및 master 병합을 승인하는 합의가 아니다.
+
+상위 Product Behavior 및 Constraints 분석의 Governance 이관을 완료했다. 남은 세부 계약 및 Use Case Inventory를 정리한 뒤 Mutation Shapes, State Ownership 및 Application Public API 설계로 이어간다.

@@ -170,6 +170,20 @@
 - 검증 실패 및 미검증 상태를 정상 통과로 표시하지 않는다.
 - Stable 승격 및 배포의 기존 필수 검증 조건을 유지한다.
 
-## 7. 후속 분석
+## 7. Asset Governance (합의, 2026-12-03)
 
-Governance의 제약을 이관하고 남은 세부 계약 및 Use Case Inventory 설계 대상을 정리한다. 기존 승인 제약은 별도 변경 합의 전까지 유효하다.
+- Lifecycle, 사이트 공개, 정식 Package 편입 및 Integration 검증을 독립적으로 판단한다.
+- Stable 승격은 필수 검증 통과 및 소비 계약 확정과 문서 구비를 요구하며 자동 승격하지 않는다. 정식 Package 편입과 별도의 사용자 승인을 요구한다.
+- 자산의 책임에 해당하는 필수 검증을 적용한다. 기술 및 필수 접근성 검증 실패에 대한 기존 배포 차단 조건을 유지한다.
+- 정식 경로는 stable 및 packageIncluded 자산으로 제한한다. Experimental subpath는 Candidate 및 Stable 자산을 대상으로 하며 Experimental lifecycle 자산을 Package에 포함하지 않는다.
+- 소비 시점의 필수 참조는 해당 배포 채널에서 완결되어야 한다. 빌드 시 완전히 해석된 내부 참조의 정책 및 명시적 외부 지원 조건을 유지한다. 참조로 자산을 자동 공개하거나 편입하지 않는다.
+- Integration 미검증 상태를 검증 성공 또는 모든 Mechanism의 지원 보장으로 표시하지 않는다.
+- Package 단위의 공개 소비 계약 호환성을 기준으로 SemVer를 적용한다. Experimental 경로의 호환성 예외와 정식 경로의 Deprecation 정책을 유지한다.
+- Governance를 위한 별도 관리 UI, 승인 시스템 및 자산별 독립 Version 관리 체계를 도입하지 않는다.
+- 실제 Publish, private 설정 해제 및 공개 제한 변경은 별도 승인을 따른다.
+
+세부 근거: [Asset Governance](../plans/2026-11-30-asset-governance-design.md) §§1–9, [Package Release Policy](../plans/2026-12-01-package-release-policy-design.md).
+
+## 8. 후속 분석
+
+상위 Behavior 및 Constraints 이관을 완료했다. 남은 세부 계약 및 Use Case Inventory 설계 대상을 정리한다. 기존 승인 제약은 별도 변경 합의 전까지 유효하다.

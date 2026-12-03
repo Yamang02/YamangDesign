@@ -271,6 +271,24 @@ A/B Comparison은 동일한 Composition을 독립적인 표현 조건에서 확�
 
 진단은 사용자의 검사 대상과 관련 설정을 식별할 수 있도록 제공한다. 구체적 진단 코드, 검증 항목, 사용자 표시 방식 및 자동/수동 검증 분담은 후속 설계에서 결정한다.
 
-## 7. 후속 분석
+## 7. Asset Governance — 성숙도 및 소비 계약 (합의, 2026-12-03)
 
-Governance → 남은 세부 계약 정리 및 Use Case Inventory. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.
+기존 [Asset Governance](../plans/2026-11-30-asset-governance-design.md) 및 [Package Release Policy](../plans/2026-12-01-package-release-policy-design.md)의 상위 정책을 계승한다.
+
+| Lifecycle | 진입 조건 | 사이트 공개 | 정식 Package 경로 | Experimental subpath |
+| --- | --- | --- | --- | --- |
+| Experimental | 식별 정보, 연구 목적 | 가능 | 불가 | 불가 |
+| Candidate | 재사용 목적, 사용 맥락, 소비 계약 정의 | 가능 | 불가 | 가능 |
+| Stable | 소비 계약 확정, 필수 검증 통과, 사용 문서 구비 | 가능 | 선택적 허용 | 가능 |
+
+위 표는 자격을 뜻하며 자동 공개, 승격 또는 편입을 뜻하지 않는다. Stable 승격과 정식 Package 편입은 별도의 사용자 결정이다. 자산 책임에 따른 필수 기술 및 접근성 검증을 적용한다. Integration 검증은 Lifecycle과 독립적으로 Mechanism, 검증 대상 Version, 범위, 결과 및 제약을 기록하며 미검증을 검증 성공으로 표시하지 않는다.
+
+정식 경로는 stable 및 packageIncluded 조건을 모두 충족한 자산을 대상으로 한다. Experimental subpath는 동일 Package 내 Candidate 및 Stable의 소비 경로이며 SemVer 호환성을 보장하지 않는다. 사이트 공개 제한 및 채널별 소비 참조 완결성 정책을 유지한다. 빌드 시 완전히 해석되는 내부 참조는 소비 시점 참조와 구분한다.
+
+공개 소비 계약의 호환성에 따라 Package 단위 SemVer를 적용하며 Changeset 및 Changelog로 변경을 추적한다. 정식 공개 계약의 비호환 제거는 사전 Deprecation 안내와 Migration 방법을 제공한 후 Major Release에서 수행한다. 실제 Publish와 private 설정 해제는 별도 승인 대상이다.
+
+Governance는 공통 정책이며 별도의 관리 UI, 승인 시스템, 독립 자산 Version 관리 체계를 도입하지 않는다. 상세 운영 및 배포 정책은 위 선행 문서의 해당 절을 참조한다.
+
+## 8. 후속 분석
+
+상위 Behavior 및 Constraints 이관을 완료했다. 남은 세부 계약을 정리하고 Use Case Inventory 설계로 진행한다. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.
