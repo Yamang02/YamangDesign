@@ -1,6 +1,6 @@
 # Use Case Inventory
 
-- 상태: 분류 및 기록 기준 합의 (2026-12-03); 8개 책임 영역의 작업 목록 합의 완료; 누락·중복 검토 대상. 구현 승인 아님.
+- 상태: 분류 및 기록 기준 합의 (2026-12-03); 8개 책임 영역의 34개 작업 목록 및 상위 Product 계약 대응 검토 완료. 구현 승인 아님.
 - 근거: [Development Architecture](architecture.md) §§1–3, [Product Domain](../product/domain.md), [Product Behavior](../product/behavior.md), [Product Constraints](../product/constraints.md).
 
 ## 1. 분류 및 수록 기준 (합의)
@@ -136,6 +136,25 @@ Autosave와 명시적 Save는 동일한 저장 실행 계약을 사용한다. �
 
 Import의 파싱, Schema Version 검사, Migration, 구조 및 표현 참조 검증, ID 충돌 검사는 내부 실행 단계로 처리한다. 기존 문서 교체 및 신규 ID 부여는 사용자의 명시적 선택에 따른다. Document Export와 Design Export는 서로 및 로컬 저장과 독립적인 실행 계약으로 유지한다. 각 작업은 Product Behavior §§5–5.4, 6 및 대응 Constraints의 유효성 정책을 따른다. Design Export의 구체적인 지원 형식 및 Composition 외부 산출물 제공 범위는 별도 설계 대상이다.
 
-## 11. 후속 설계
+## 11. Product 계약 대응 및 중복 검토 (합의, 2026-12-03)
 
-현재 합의된 작업은 34개(Mutation 25개, Query 5개, Runtime Operation 4개)이다. Product 계약에 기반하여 누락 및 중복 여부를 검토한다. 작업의 변경 범위, 상태 소유권 및 실제 공개 API는 후속 Mutation Shapes / State Ownership / Application Public API 설계에서 구체화한다.
+| Product 행동 또는 책임 | 기존 실행 계약 |
+| --- | --- |
+| Library → Workbench 신규 작업 문서 | CreateDocument 및 필요한 기존 Authoring 계약 |
+| Library → Workbench 기존 작업 문서 반영 | ApplyThemePreset, ChangeThemeConfiguration, AddBlocks 등 대상에 해당하는 기존 Authoring 계약 |
+| 저장 실패 후 Retry / Discard / Cancel | SaveDocument 및 문서 전환 실행 계약 |
+| Undo/Redo 가능 여부 | History의 읽기 상태 |
+| 저장 대기/진행/성공/실패 상태 | Persistence의 읽기 상태 |
+| Foundation 생성 및 Theme Resolution | Domain 순수 함수 |
+| Block 배치 및 편집 가능 여부 | 기존 Domain 검증 규칙 |
+| Governance 및 Distribution | 별도 개발, Build/Release 책임 |
+
+Library 전달은 Product Behavior §1.1에 따른 명시적 생성 또는 기존 문서 반영을 수행한다. 기존 작업의 의미와 검증·History·저장 계약을 재사용한다. 별도 Transfer Use Case 또는 범용 조합 실행 Framework를 도입하지 않는다. 복합 전달의 원자성, 초기 문서 구성, 전달 Payload 및 Navigation 계약은 후속 설계에서 결정한다. 기존 문서 및 Library 원본을 암묵적으로 덮어쓰지 않는다.
+
+Retry, Discard 및 Cancel은 Product Behavior §5.4와 Architecture §21의 전환 실행 계약에서 처리한다. 독립적인 범용 Discard Mutation이나 저장된 문서 삭제로 확대하지 않는다. History 및 Persistence의 상태는 각 책임의 읽기 계약으로 제공하며 별도의 Query ID를 추가하지 않는다. 실제 읽기 API 및 상태 갱신 계약은 State Ownership / Application Public API 설계에서 결정한다.
+
+Product Domain, Behavior, Constraints 및 Workbench Surface Contract의 상위 작업 범위에 대한 대응 검토를 완료했다. 현재 목록에 새로운 작업을 추가하거나 중복 제거할 필요가 확인되지 않았다. 이는 개별 입력·출력 및 모든 세부 Surface 조작의 구현 검증 완료를 의미하지 않는다. DeleteDocument 참조 처리, 복제 및 문서 종료, Import 교체, 전달의 원자성, 비교 설정 저장 및 Design Export 범위 등의 미확정 계약은 유지한다.
+
+## 12. 후속 설계
+
+현재 합의된 작업은 34개(Mutation 25개, Query 5개, Runtime Operation 4개)이다. 상위 Product 계약 대응 및 중복 검토를 완료했으며 Mutation Shapes / State Ownership 설계로 진행한다. 작업의 변경 범위, 상태 소유권 및 실제 공개 API는 후속 Mutation Shapes / State Ownership / Application Public API 설계에서 구체화한다.

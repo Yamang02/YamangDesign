@@ -191,3 +191,7 @@ Stable 승격 및 정식 편입을 독립된 사용자 결정으로 유지한다
 ## 28. Use Case Inventory 수록 기준 (합의, 2026-12-03)
 
 [Use Case Inventory](use-case-inventory.md) §1을 정본으로 한다. 의미 있는 Application 작업을 Mutation, Query, Runtime Operation으로 구분하고 Pure Function 및 Presentation Action을 별도의 Use Case ID 대상으로 삼지 않는다. 분류는 실행 Framework나 모든 함수에 대한 Application 래핑을 요구하지 않는다. 개별 작업 목록 및 책임 경계를 먼저 확정하고 구체적인 API 및 상태 계약은 후속 설계에서 결정한다.
+
+## 29. Use Case Inventory 기준선 (합의, 2026-12-03)
+
+[Use Case Inventory](use-case-inventory.md) §§3–11의 34개 작업을 후속 상세 설계의 기준선으로 사용한다. Library 전달은 기존 생성 및 편집 계약을 조합하고 저장 실패 복구는 저장 및 전환 계약에서 처리한다. History 및 Persistence의 상태는 읽기 계약으로 제공한다. 별도 Use Case ID를 추가하지 않는다. Mutation Shapes 및 State Ownership에서 변경 범위, 원자성, 실패 처리, 상태 소유권을 구체화한 뒤 Application Public API를 확정한다. 개별 미확정 제품 정책 및 기술 계약은 Inventory에 명시된 후속 설계 대상으로 유지하며 구현을 승인하지 않는다.
