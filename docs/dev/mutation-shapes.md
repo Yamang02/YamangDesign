@@ -97,6 +97,23 @@ Theme은 초기 Theme 구성, Composition은 Root Container를 포함한다. 생
 
 활성 문서의 복제 원본은 마지막 영속 저장본이 아닌 현재 작업 상태다. 복제 자체는 History에 기록하지 않는다. 활성화는 §2.1을 따른다. 평가 설정의 물리 저장 범위, 저장 원자성의 구현 및 ID 생성 방식은 후속 설계에서 결정한다.
 
+### 2.5. DeleteDocument (합의, 2026-12-03)
+
+| 항목 | 계약 |
+| --- | --- |
+| Read Set | 대상 문서, 참조 관계, 활성 문서 및 저장 상태 |
+| Decision Set | 명시적 삭제 확인; 참조 영향 안내; 활성 여부 및 저장 실행 확인 |
+| Write Set | 대상 문서 제거; 활성 대상이면 활성 문서 해제 및 해당 History 초기화 |
+| Atomicity | 영속 삭제 성공 후 문서 제거와 관련 활성 상태를 논리적으로 일관되게 반영 |
+| Execution & Follow-up | 대기 저장 무효화, 진행 중 저장과 삭제의 순서 보장, 영속 삭제, 관련 평가 재해석 |
+| Failure Handling | 삭제 실패 또는 취소 시 기존 문서 및 작업 상태 보존; 필요한 저장 실행 정합성 유지 |
+
+Theme 삭제는 기존 Composition의 참조를 유지하는 Preserve Reference 정책을 따른다. 참조 중인 Composition의 존재만으로 삭제를 차단하지 않는다. 삭제 확인 과정에서 영향을 안내하고, 삭제 후 누락된 참조는 Unresolved Reference로 표시한다. 자동 참조 교체 및 Cascade 삭제는 하지 않는다. 활성 문서 삭제 성공 시 다른 문서를 임의로 열지 않는다. 삭제는 편집 History에 기록하지 않는다. 휴지통 및 삭제 복구는 초기 범위에서 제외한다.
+
+삭제 이후 지연된 저장이 삭제 문서를 다시 생성하지 않도록 보장한다. 구체적인 저장 취소, 실패 후 저장 재개 및 동시성 제어는 Runtime 설계에서 결정한다.
+
+Document Lifecycle은 디자인 자산의 편집 및 평가를 지원하는 보조 기능으로 유지한다. 필요한 문서 보존 및 변경 정합성에 집중하며 별도의 고도화된 문서 관리 기능을 선제 설계하지 않는다.
+
 ## 3. 후속 검토 순서
 
 Use Case Inventory의 25개 Mutation을 Document Lifecycle, Theme Authoring, Composition Authoring, Evaluation, History 및 Portability 순으로 분석한다. 개별 계약 및 미확정 제품 정책은 사용자와 합의 후 반영한다. State Ownership, Application Public API 및 Runtime의 상세 계약은 후속 정본에서 결정한다.
