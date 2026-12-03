@@ -1,6 +1,6 @@
 # Mutation Shapes
 
-- 상태: 분석 기준 및 Document Lifecycle의 생성/활성화 경계 합의 (2026-12-03); 개별 Mutation 계약은 순차 검토 대상. 구현 승인 아님.
+- 상태: 분석 기준 및 Document Lifecycle의 6개 Mutation 합의 (2026-12-03); 나머지 Mutation 계약은 순차 검토 대상. 구현 승인 아님.
 - 근거: [Development Architecture](architecture.md) §§3, 12, 18–22, [Use Case Inventory](use-case-inventory.md), [Product Behavior](../product/behavior.md), [Product Constraints](../product/constraints.md).
 
 ## 1. 분석 기준
@@ -113,6 +113,34 @@ Theme 삭제는 기존 Composition의 참조를 유지하는 Preserve Reference 
 삭제 이후 지연된 저장이 삭제 문서를 다시 생성하지 않도록 보장한다. 구체적인 저장 취소, 실패 후 저장 재개 및 동시성 제어는 Runtime 설계에서 결정한다.
 
 Document Lifecycle은 디자인 자산의 편집 및 평가를 지원하는 보조 기능으로 유지한다. 필요한 문서 보존 및 변경 정합성에 집중하며 별도의 고도화된 문서 관리 기능을 선제 설계하지 않는다.
+
+### 2.6. OpenDocument (합의, 2026-12-03)
+
+| 항목 | 계약 |
+| --- | --- |
+| Read Set | 대상 문서, 현재 활성 문서, 저장 상태 및 History |
+| Decision Set | 대상 문서 유효성 및 전환 가능 여부; 동일 문서 요청은 No-op |
+| Write Set | 활성 문서 및 관련 작업 상태; 전환 완료 시 History 초기화 |
+| Atomicity | 대상 문서 복원과 현재 문서의 저장 정합성이 확보된 뒤 활성 작업 맥락을 전환 |
+| Execution & Follow-up | 현재 문서의 대기 저장 즉시 실행 또는 진행 저장 완료 확인; 대상 복원 및 평가/Selection 정합성 처리 |
+| Failure Handling | 실패 또는 취소 시 기존 활성 작업 맥락 유지; 저장 실패는 Retry / Discard / Cancel 정책 적용 |
+
+### 2.7. CloseDocument (합의, 2026-12-03)
+
+| 항목 | 계약 |
+| --- | --- |
+| Read Set | 현재 활성 문서, 저장 상태 및 History |
+| Decision Set | 종료 가능 여부; 활성 문서가 없으면 No-op |
+| Write Set | 활성 문서 해제 및 관련 작업 상태 정리; 종료 완료 시 History 초기화 |
+| Atomicity | 저장 정합성이 확보된 뒤 활성 작업 맥락 종료 |
+| Execution & Follow-up | 현재 문서의 대기 저장 즉시 실행 또는 진행 저장 완료 확인; 일시적 작업 상태 정리 |
+| Failure Handling | 저장 실패는 Retry / Discard / Cancel 정책 적용; 종료 실패 또는 취소 시 작업 맥락 유지 |
+
+### 2.8. 공통 전환 계약 (합의, 2026-12-03)
+
+OpenDocument와 CloseDocument는 Product Behavior §5.4 및 Architecture §21의 저장 정합성 정책을 공유한다. 저장 완료 상태에서는 별도 저장 대기 없이 전환 또는 종료한다. 저장 대기 및 진행 상태에서는 최신 변경의 저장 성공을 확인한다. 명시적 Discard는 기존 정책에 따라 저장되지 않은 변경만 폐기하는 예외 경로다. History 초기화는 실제 전환 또는 종료 완료 시점에 수행한다.
+
+전환 및 종료가 진행되는 동안 추가 편집과 중복 전환 요청의 실행을 제한한다. 별도 전환 Queue 및 복잡한 문서 Session 관리 체계를 선제 도입하지 않는다. 저장 실행 식별, Discard의 지연 저장 무효화 및 구체적 동시성 제어는 Runtime 설계에서 결정한다.
 
 ## 3. 후속 검토 순서
 
