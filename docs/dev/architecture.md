@@ -75,7 +75,7 @@ Preset 적용 정책은 Product Behavior/Constraints §2를 정본으로 한다.
 
 ## 10. Draft 편집과 Resolution 유효성 경계 (합의, 2026-12-02)
 
-[Product Behavior](../product/behavior.md) §2.1 및 [Product Constraints](../product/constraints.md) §2.1을 따른다. Authoring의 편집 허용 조건과 Theme Resolver의 유효한 결과 산출 조건을 구분한다. 참조가 일시적으로 무효한 편집 Draft를 표현할 수 있어야 한다. Theme Resolver는 기술적 오류를 진단하고 유효한 Resolved Theme을 반환하지 않는다. Evaluation은 해당 오류를 Preview에 전달하며 Distribution 및 디자인 산출물 Export는 유효하지 않은 해석 결과를 성공 산출물로 사용하지 않는다. 편집 상태와 해석 결과를 동일 정본으로 취급하지 않는다. 실제 Draft 타입, 오류 결과 계약 및 이전 Preview 유지 방식은 후속 설계에서 결정한다. 불완전한 Draft의 저장 및 Export 유효성은 Product Behavior/Constraints §5를 따른다.
+[Product Behavior](../product/behavior.md) §2.1 및 [Product Constraints](../product/constraints.md) §2.1을 따른다. Authoring의 편집 허용 조건과 Theme Resolver의 유효한 결과 산출 조건을 구분한다. 참조가 일시적으로 무효한 편집 Draft를 표현할 수 있어야 한다. Theme Resolver는 기술적 오류를 진단하고 유효한 Resolved Theme을 반환하지 않는다. Evaluation은 해당 오류를 Preview에 전달하며 Distribution 및 디자인 산출물 Export는 유효하지 않은 해석 결과를 성공 산출물로 사용하지 않는다. 편집 상태와 해석 결과를 동일 정본으로 취급하지 않는다. 실제 Draft 타입 및 오류 결과 계약은 후속 설계에서 결정한다. 이전 유효 Preview 유지 정책은 Product Behavior/Constraints §6을 따른다. 불완전한 Draft의 저장 및 Export 유효성은 Product Behavior/Constraints §5를 따른다.
 
 ## 11. Preset 권장 구성과 명시적 선택의 해석 경계 (합의, 2026-12-02)
 
@@ -149,3 +149,9 @@ Preset 선택과 직접 조합을 위한 별도 등록 절차, 모든 조합의 
 [Product Behavior](../product/behavior.md) §5.4 및 [Product Constraints](../product/constraints.md) §5.4를 따른다. Application은 문서 전환 요청과 현재 문서의 저장 상태를 조정한다. Persistence는 대기 중인 저장 실행 및 성공/실패 결과를 제공한다. 성공 결과는 전환 대상이 아닌 실제 저장한 문서 및 변경에 대응해야 한다. 저장 실패 시 전환을 보류하고 사용자의 Retry / Discard / Cancel 선택에 따라 처리한다. Discard 이후 지연된 저장 작업이 폐기된 변경을 다시 기록하지 않도록 실행 정합성을 유지한다. History는 전환이 실제 완료된 시점에 초기화한다.
 
 실행 중 추가 편집 및 중복 전환 요청의 처리, 저장 작업 식별 및 동시성 제어, 브라우저 종료/새로고침 보호 방식은 후속 Runtime 설계 대상이다.
+
+## 22. Evaluation의 현재 해석 결과와 이전 유효 Preview (합의, 2026-12-03)
+
+[Product Behavior](../product/behavior.md) §6 및 [Product Constraints](../product/constraints.md) §6을 따른다. Theme Resolver의 현재 실패 Result와 Evaluation이 일시적으로 보유하는 마지막 유효 결과를 구분한다. Evaluation은 해당 평가 맥락의 마지막 유효 표현을 유지할 수 있으며 현재 결과의 무효성과 이전 결과 표시 여부를 Presentation에 전달한다. 이전 결과가 없으면 오류 화면을 표시한다. 현재 해석 성공 시 Preview를 갱신한다.
+
+이전 유효 결과는 Authoring의 편집 정본 또는 Persistence의 저장 대상이 아니다. Design Export는 현재 대상과 조건의 유효한 해석 결과를 요구하며 이전 Preview를 성공 결과로 대체하지 않는다. 별도의 영속 Snapshot이나 평가 이력은 도입하지 않는다. 독립 Scope 격리, 이전 결과 보존 범위, 평가 맥락 전환, Inspector 표시 및 비동기 결과 식별의 상세 계약은 후속 설계에서 결정한다.
