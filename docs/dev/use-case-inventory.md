@@ -17,6 +17,23 @@ Application 경계에서 호출할 의미 있는 작업을 중심으로 Inventor
 
 예시 명칭은 설명용이며 개별 작업 및 공개 API를 확정한 것이 아니다. 작업 목록과 책임 경계를 먼저 확정하고 구체적인 API 시그니처, Schema, 상태 관리 구현은 후속 설계에서 결정한다.
 
-## 2. 후속 설계
+## 2. Application 작업 책임 분류 (합의, 2026-12-03)
+
+| 책임 영역 | 주요 작업 |
+| --- | --- |
+| Catalog | 자산 검색 및 조회 |
+| Document Lifecycle | 문서 생성, 열기, 전환 |
+| Theme Authoring | Preset 적용, 구성 변경, Reset |
+| Composition Authoring | Block 추가, 편집, 이동, 삭제 |
+| Evaluation | Preview 적용, 비교 조건 변경, 실제 표현 검사 |
+| History | Undo / Redo |
+| Persistence | 저장, 복원 |
+| Portability | Import / Export |
+
+Inventory는 Domain 분류보다 Application 작업 책임을 기준으로 구성한다. 위 책임 영역은 목록의 논리적 분류이며 독립 Domain, 물리 모듈 또는 API namespace의 일대일 분리를 강제하지 않는다.
+
+Foundation, Theme, Pattern, Composition의 순수 계산 및 검증은 각 Domain의 책임으로 유지한다. Governance 및 Distribution의 개발·빌드·릴리스 작업은 Workbench Runtime Use Case 목록과 구분한다. 개별 작업의 수록 여부 및 중복되는 실행 책임은 후속 목록 검토에서 결정한다.
+
+## 3. 후속 설계
 
 Product 계약에 기반하여 개별 작업 목록과 책임을 검토한다. 작업의 변경 범위, 상태 소유권 및 실제 공개 API는 후속 Mutation Shapes / State Ownership / Application Public API 설계에서 구체화한다.
