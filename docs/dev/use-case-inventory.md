@@ -34,6 +34,32 @@ Inventory는 Domain 분류보다 Application 작업 책임을 기준으로 구�
 
 Foundation, Theme, Pattern, Composition의 순수 계산 및 검증은 각 Domain의 책임으로 유지한다. Governance 및 Distribution의 개발·빌드·릴리스 작업은 Workbench Runtime Use Case 목록과 구분한다. 개별 작업의 수록 여부 및 중복되는 실행 책임은 후속 목록 검토에서 결정한다.
 
-## 3. 후속 설계
+## 3. Catalog (합의, 2026-12-03)
+
+| 작업 | 분류 | 책임 |
+| --- | --- | --- |
+| ListAssets | Query | 자산 목록 조회, 검색 및 필터링 |
+| GetAsset | Query | 개별 자산 정의 및 상세 정보 조회 |
+
+검색, 필터링, 정렬 및 자산 유형은 ListAssets의 조회 조건으로 처리한다. 자산 유형별 동일 목적 Query를 중복 정의하지 않는다. Catalog는 자산 정본 및 기존 공개 정책을 따르며 자산 변경 또는 독립 정본을 소유하지 않는다.
+
+## 4. Document Lifecycle (합의, 2026-12-03)
+
+| 작업 | 분류 | 책임 |
+| --- | --- | --- |
+| ListDocuments | Query | 작업 문서 목록 조회 |
+| GetDocument | Query | 개별 문서 조회 |
+| CreateDocument | Mutation | 작업 문서 생성 |
+| RenameDocument | Mutation | 문서 이름 변경 |
+| DuplicateDocument | Mutation | 독립 작업 문서 복제 |
+| DeleteDocument | Mutation | 작업 문서 삭제 |
+| OpenDocument | Mutation | 활성 작업 문서 전환 |
+| CloseDocument | Mutation | 현재 작업 문서 닫기 |
+
+ThemeDocument와 CompositionDocument의 공통 생명주기 작업을 통합하되 각 문서의 고유 구성과 유효성 규칙을 유지한다. 공통 Schema 또는 Aggregate를 강제하지 않는다. OpenDocument는 Product Behavior §5.4의 저장 완료 및 실패 처리 정책을 포함하며 별도의 SwitchDocument를 중복 정의하지 않는다.
+
+DeleteDocument의 참조 관계 처리, 활성 문서 삭제, CloseDocument 시 저장 정합성 및 복제 세부 계약은 후속 설계 대상이다. 목록 합의는 삭제에 따른 Cascade, 자동 참조 교체 또는 별도의 복구 기능을 승인하지 않는다.
+
+## 5. 후속 설계
 
 Product 계약에 기반하여 개별 작업 목록과 책임을 검토한다. 작업의 변경 범위, 상태 소유권 및 실제 공개 API는 후속 Mutation Shapes / State Ownership / Application Public API 설계에서 구체화한다.
