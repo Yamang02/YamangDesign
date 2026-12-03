@@ -94,6 +94,21 @@ Container/UI Pattern/Content별 동일 목적 작업을 중복 정의하지 않�
 
 참고 대상은 [Puck](https://puckeditor.com/), [Craft.js](https://craft.js.org/), [Webflow Wrap/Unwrap](https://help.webflow.com/hc/en-us/articles/33961317239315-Wrap-element-in-div-or-link-block) 등의 편집 모델과 UX이다. 해당 도구의 의존성 도입 또는 기능 전체의 계승을 의미하지 않는다.
 
-## 7. 후속 설계
+## 7. Evaluation (합의, 2026-12-03)
+
+| 작업 | 분류 | 책임 |
+| --- | --- | --- |
+| ApplyPreviewTheme | Mutation | 지정된 Preview Scope에 Theme 적용 |
+| ChangePreviewCondition | Mutation | Mode, Density, Logical Viewport 및 Local Override 변경 |
+| GetEvaluationResult | Query | 현재 해석 결과 및 진단 조회 |
+| InspectTarget | Runtime Operation | 지정된 대상의 실제 표현값 검사 |
+
+A/B Comparison은 동일 작업 계약에서 대상 Scope를 구분하여 처리한다. ApplyPreviewTheme은 명시적으로 선택한 Scope에만 적용하고 Shell 또는 다른 Library Scope에 전파하지 않는다. Preview 조건 변경은 Theme/Composition의 편집 History와 분리하며 Composition에 귀속되는 비교 설정의 저장 및 복원 정책은 Product Behavior §6.2를 따른다.
+
+GetEvaluationResult는 현재 Resolution의 성공/실패 및 진단을 조회하고 이전 유효 Preview와 구분한다. InspectTarget은 지정된 Specimen 또는 Block과 해당 Scope의 실제 브라우저 적용값을 읽기 전용으로 검사한다. Definition, Resolved Value 및 Computed Value의 비교와 검증 실패/미검증의 구분은 Product Behavior §§6–6.3 및 대응 Constraints를 따른다. 검사 결과를 문서 정본이나 영속 평가 이력으로 관리하지 않는다.
+
+Split/Switch, Inspector Subtab 및 Edit/Preview 전환은 Presentation Action으로 관리하며 기존 선택 복원 및 실제 UI interaction 정책을 유지한다. Theme Resolution은 순수 함수로 제공한다. 별도의 Comparison 관리 시스템이나 범용 검사 엔진을 도입하지 않는다. Scope 식별, 검사 실행 시점, 결과 갱신 및 비동기 정합성은 후속 기술 설계에서 결정한다.
+
+## 8. 후속 설계
 
 Product 계약에 기반하여 개별 작업 목록과 책임을 검토한다. 작업의 변경 범위, 상태 소유권 및 실제 공개 API는 후속 Mutation Shapes / State Ownership / Application Public API 설계에서 구체화한다.
