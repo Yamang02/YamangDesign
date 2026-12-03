@@ -41,7 +41,7 @@ Product 의미는 [Product Domain §10](../product/domain.md#10-style--theme--pr
 
 Style의 표현 방향은 의미적 개념으로 유지한다. 별도의 Style Entity 및 전용 Style Resolver를 도입하지 않고 공통 Preset 표현 체계로 Style Preset을 지원한다. 각 Preset은 구성 데이터로 정의하며 유효성 검증은 해당 Domain이 담당한다. 부분 구성이라는 사실만으로 Style로 분류하지 않는다. 예를 들어 Style Preset은 Shape, Stroke, Elevation 등 일관된 표현 방향에 필요한 설정을 제공할 수 있다. Palette Preset과 Theme Preset도 사전 정의 구성이라는 공통 의미를 갖되 구성 대상과 유효성 정책은 다를 수 있다.
 
-모든 Preset을 하나의 물리 Schema, Entity, 클래스 또는 범용 Registry로 강제한다는 의미는 아니다. Preset의 소유권은 Product Domain §10을 따른다. Preset 적용의 상위 변경 범위 및 Override 보존 정책은 [Product Behavior](../product/behavior.md) §2와 [Product Constraints](../product/constraints.md) §2를 따른다. 구체적인 병합 단위, 충돌 처리, Theme Definition 및 Mode와의 참조 계약은 후속 합의에서 확정한다. 기존 Foundation Defaults → Preset → Theme → Mode → Override의 상위 우선순위를 유지한다.
+모든 Preset을 하나의 물리 Schema, Entity, 클래스 또는 범용 Registry로 강제한다는 의미는 아니다. Preset의 소유권은 Product Domain §10을 따른다. Preset 적용의 상위 변경 범위 및 Override 보존 정책은 [Product Behavior](../product/behavior.md) §2와 [Product Constraints](../product/constraints.md) §2를 따른다. 제품 적용 범위 및 충돌 정책은 Product Behavior §§2.2, 2.4를 따른다. 자료구조와 Theme Definition 및 Mode의 참조 계약은 후속 기술 설계에서 확정한다. 기존 Foundation Defaults → Preset → Theme → Mode → Override의 상위 우선순위를 유지한다.
 
 ## 6. 후속 설계
 
@@ -130,7 +130,7 @@ Preset 선택과 직접 조합을 위한 별도 등록 절차, 모든 조합의 
 
 [Product Behavior](../product/behavior.md) §5.1 및 [Product Constraints](../product/constraints.md) §5.1을 따른다. Authoring은 현재 작업 문서의 변경을 소유하고 Persistence는 해당 문서의 로컬 저장을 수행한다. Autosave와 명시적 Save는 동일한 저장 계약을 사용하며 Save는 debounce 대기 없이 저장을 요청한다. 기존 500ms debounce를 유지한다. 별도 수동 저장본, 영속 Draft 이중화 및 Version History를 선제 도입하지 않는다.
 
-저장 실행과 상태 갱신은 명시적인 변경 및 Runtime 경계에서 관리한다. 렌더링 생명주기에 결합하지 않는다. 비동기 저장 완료가 더 최신 편집 내용을 덮어쓰거나 최신 상태를 저장 완료로 오인하게 해서는 안 된다. Reset은 Authoring의 문서 변경 계약과 History 및 Autosave 정책을 따른다. Preview Apply 및 두 Export 계약은 로컬 저장과 독립적으로 실행한다. 문서 전환과 저장 실패의 상위 정책은 Product Behavior/Constraints §5.4를 따른다. 구체적인 저장 순서, 실패 복구 실행 계약, Reset 기본 구성 및 Override 범위는 후속 상세 설계에서 결정한다.
+저장 실행과 상태 갱신은 명시적인 변경 및 Runtime 경계에서 관리한다. 렌더링 생명주기에 결합하지 않는다. 비동기 저장 완료가 더 최신 편집 내용을 덮어쓰거나 최신 상태를 저장 완료로 오인하게 해서는 안 된다. Reset은 Authoring의 문서 변경 계약과 History 및 Autosave 정책을 따른다. Preview Apply 및 두 Export 계약은 로컬 저장과 독립적으로 실행한다. 문서 전환과 저장 실패의 상위 정책은 Product Behavior/Constraints §5.4를 따른다. Reset 기본 구성 및 Override 범위는 Product Behavior §5.1을 따른다. 구체적인 저장 순서, 실패 복구 실행 및 Reset 자료구조는 후속 상세 설계에서 결정한다.
 
 ## 19. History Transaction과 문서 변경 경계 (합의, 2026-12-03)
 
@@ -166,7 +166,7 @@ Inspector의 Subtab 및 정보 표시 상태는 Presentation의 책임이며 문
 
 [Product Behavior](../product/behavior.md) §6.2 및 [Product Constraints](../product/constraints.md) §6.2를 따른다. Authoring의 동일 Composition을 A/B가 참조하며 Evaluation은 각 비교 측의 Theme, Mode, Density, Logical Viewport 및 Local Override 조건을 독립적으로 관리한다. 별도의 Composition 복제 및 동기화 모델을 도입하지 않는다. 각 측의 해석 결과, Scope, 진단 및 Inspector 조회는 해당 비교 맥락을 식별할 수 있어야 한다.
 
-Split/Switch는 표시 방식이며 논리적 Viewport 및 해석 조건을 변경하지 않는다. 기존 브라우저 독립 viewport 및 Scope 검증 계약을 유지한다. 비교 조건의 구체적인 상태 소유권, 저장 및 복원 범위, 적용 명령, 실행 격리와 렌더링 계약은 후속 기술 설계에서 결정한다.
+Split/Switch는 표시 방식이며 논리적 Viewport 및 해석 조건을 변경하지 않는다. 기존 브라우저 독립 viewport 및 Scope 검증 계약을 유지한다. 비교 조건의 제품 저장 범위는 Product Behavior §6.2를 따른다. 구체적인 상태 소유권, 물리 저장, 적용 명령, 실행 격리와 렌더링 계약은 후속 기술 설계에서 결정한다.
 
 ## 25. 진단 수준과 작업별 유효성 판단 (합의, 2026-12-03)
 
@@ -180,4 +180,10 @@ Split/Switch는 표시 방식이며 논리적 Viewport 및 해석 조건을 변�
 
 Stable 승격 및 정식 편입을 독립된 사용자 결정으로 유지한다. Integration 검증 증거는 사용자 문서의 Evaluation History와 구분한다. 단일 Package의 SemVer, Changesets 및 정식/Experimental subpath 정책을 유지한다. 기존 Package Release Policy의 물리 출력 경로 및 명령은 재아키텍처의 상세 Distribution 설계에서 재검토하며 상위 정책을 변경하지 않는다. 실제 Publish, 구현 및 master 병합을 승인하는 합의가 아니다.
 
-상위 Product Behavior 및 Constraints 분석의 Governance 이관을 완료했다. 남은 세부 계약 및 Use Case Inventory를 정리한 뒤 Mutation Shapes, State Ownership 및 Application Public API 설계로 이어간다.
+상위 Product Behavior 및 Constraints 분석의 Governance 이관을 완료했다. Use Case Inventory를 정리한 뒤 Mutation Shapes, State Ownership 및 Application Public API 설계로 이어간다.
+
+## 27. 잔여 UX 계약과 후속 설계 경계 (합의, 2026-12-03)
+
+[Product Behavior](../product/behavior.md) §§1.1, 2.4, 4.1, 5.1, 6.2 및 [Product Constraints](../product/constraints.md)의 대응 절을 따른다. Library 전달 및 Preset/Reset/Block 편집은 명시적 Authoring 변경 계약을 사용한다. 각 Domain의 유효성 규칙을 재사용하며 복수 Block 변경의 원자성 및 Cut/Paste 성공 전 원본 보존을 유지한다. 비교 조건은 Composition에 귀속되는 평가 설정이며 문서 편집 History와 분리한다. Presentation의 Split/Switch Preference 및 일시적 검사 상태와 구분한다.
+
+실제 Base Preset 참조, 세부 설정 병합 자료구조, Clipboard 및 ID/참조 처리, 비교 설정의 물리 저장 및 파일 교환, Library 전달 Payload는 Use Case Inventory 이후 Mutation Shapes, State Ownership 및 Application Public API 설계에서 구체화한다. 승인된 다섯 잔여 UX 계약을 이관했으며 새로운 Production 구현 또는 master 병합을 승인하지 않는다.

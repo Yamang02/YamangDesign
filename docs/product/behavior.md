@@ -13,11 +13,15 @@
 | Foundation 생성 규칙 실행 | 입력에 따른 새로운 표현 데이터를 산출한다. |
 | Theme Studio에서 자원 변경 | 사용자 Theme Document의 편집 변경으로 처리한다. |
 
-Foundation의 생성은 그 자체로 원본 자산 또는 사용자 문서를 변경하지 않는다. 생성 결과를 사용자 Theme에 반영하는 것은 Authoring의 변경 행동이다. Library 원본은 변경되지 않는다. Library에서 조작한 설정의 Workbench 전달 방식은 기존 IA의 미확정 사항으로 유지한다.
+Foundation의 생성은 그 자체로 원본 자산 또는 사용자 문서를 변경하지 않는다. 생성 결과를 사용자 Theme에 반영하는 것은 Authoring의 변경 행동이다. Library 원본은 변경되지 않는다. Library에서 조작한 설정의 Workbench 전달은 §1.1을 따른다.
 
 Palette와 Scale의 구성은 기존 합의를 유지한다. Palette는 기존 5색 기본 Preset 외에 사용자 정의 명칭과 개수를 허용한다. Color Scale은 기존 10단계 기본 Preset 외에 사용자 정의 단계 구성을 허용하고 Generated, Explicit, Hybrid 방식을 지원한다. System Color Palette는 브랜드 Palette와 독립적으로 선택하거나 교체할 수 있다. 구체적 생성 규칙은 해당 Foundation의 책임이며 Theme의 Semantic Mapping 및 Resolution과 구분한다.
 
 세부 근거: [Token Inventory & Foundation Taxonomy](../plans/2026-11-30-token-inventory-design.md) §§4–7, [Shared Language](../plans/2026-11-29-shared-language-design.md), [Workbench IA](../plans/2026-11-29-workbench-ia-design.md) §§4.5–4.7.
+
+### 1.1. Library → Workbench 전달 (합의, 2026-12-03)
+
+Library의 현재 탐색 자산 및 조작 설정을 명시적인 진입점으로 Workbench에 전달한다. Foundation, Theme 및 Style Preset은 Theme Studio로, UI Pattern 및 Composition은 Playground로 연결한다. 사용자는 새 작업 문서를 생성하거나 기존 작업 문서에 반영할 대상을 명시적으로 선택할 수 있다. 기존 문서 및 Library 원본을 암묵적으로 덮어쓰지 않는다. 기존 문서 반영은 Authoring의 검증 및 편집 History 계약을 따른다. Workbench에서 관련 Library 명세로 이동하는 역방향 진입점을 유지한다. 구체적인 전달 Payload, 복귀 상태 및 Navigation 계약은 후속 설계에서 결정한다.
 
 ## 2. Theme — Preset 적용 (합의, 2026-12-02)
 
@@ -29,7 +33,7 @@ Palette와 Scale의 구성은 기존 합의를 유지한다. Palette는 기존 5
 
 예를 들어 Brutalism Style Preset이 Shape 및 Stroke만 정의한다면 Palette와 Typography는 유지한다. Palette Preset은 대상 Palette의 구성만 교체한다. Preset 적용 시 기존 Override가 최종 표현값에 계속 영향을 줄 수 있다.
 
-Theme Resolution의 우선순위는 Foundation Defaults → Preset → Theme → Mode → Override를 유지한다. Preset 적용에 의한 사용자 Theme Document 변경과 순수 Resolution을 구분한다. 구체적 부분 병합 단위는 후속 설계 대상이다. 참조 무효화 시 편집 응답은 §2.1, 권장 구성과 명시적 선택의 충돌은 §2.2를 따른다. Reset Section 및 Reset Theme의 상위 동작은 §5.1을 따른다. Override 초기화의 구체적인 범위는 후속 설계에서 결정한다.
+Theme Resolution의 우선순위는 Foundation Defaults → Preset → Theme → Mode → Override를 유지한다. Preset 적용에 의한 사용자 Theme Document 변경과 순수 Resolution을 구분한다. 부분 적용의 제품 단위는 §2.4를 따른다. 참조 무효화 시 편집 응답은 §2.1, 권장 구성과 명시적 선택의 충돌은 §2.2를 따른다. Reset 기준 및 Override 초기화 범위는 §5.1을 따른다.
 
 ### 2.1. 참조 충돌 및 불완전 Draft (합의, 2026-12-02)
 
@@ -71,6 +75,10 @@ Light Mode를 기본 Mode로 설정한다. 명시적인 Mode 선택이 없는 �
 현재 선택된 Mode와 Mode 정의를 구분한다. Preview의 Mode 선택 자체는 문서 변경이나 문서 History의 기록 대상이 아니다. Mode 정의 편집 및 초기화는 Authoring의 문서 변경으로 처리한다.
 
 Mode의 상위 계약과 Light 기본값만 확정한다. 구체적인 Dark Mode 표현, 추가 Mode의 지원 범위, Mode별 Mapping/Override 및 초기화 세부 계약은 후속 필요에 따라 결정한다. 기존 Shell의 고정 Light 정책과 Preview Scope 독립성을 유지한다.
+
+### 2.4. Preset 적용 단위 (합의, 2026-12-03)
+
+Palette Preset은 Palette 구성, Typography Preset은 Typography 구성, Density Preset은 Density 구성, Style Preset은 명시적으로 정의한 표현 영역, Theme Preset은 전체 Theme 구성을 교체한다. 기타 부분 Preset은 기존 §2 및 §2.2의 대상 범위와 권장 설정 정책을 따른다. 기존 명시적 Override는 유지한다. 적용 범위를 사용자에게 표시하며 Preset 적용마다 확인 모달을 강제하지 않는다. 실제 설정 단위의 자료구조 및 병합 구현은 후속 기술 설계에서 결정한다.
 
 ## 3. Pattern — Variant (합의, 2026-12-02)
 
@@ -120,7 +128,22 @@ Playground의 Composition은 구조적 무결성을 유지하며 표현상의 �
 
 구조적으로 무효한 변경은 반영하지 않으며 실패 사유를 제공한다. 표현상의 문제는 구조적 무결성 위반과 구분하고 Evaluation에서 검증한다. 필수 접근성 및 기술적 표현 제약은 유지하며 미적 선호만으로 편집을 차단하지 않는다.
 
-기존 [Workbench Surface Contract](../plans/2026-12-02-workbench-surface-contract-design.md) §8.1의 Root ContainerBlock, 중첩 Container, UiPatternBlock의 허용 Slot 및 ContentBlock 계약을 계승한다. 세부 편집 명령, 선택 및 History 정책은 Authoring 분석에서 정리한다.
+기존 [Workbench Surface Contract](../plans/2026-12-02-workbench-surface-contract-design.md) §8.1의 Root ContainerBlock, 중첩 Container, UiPatternBlock의 허용 Slot 및 ContentBlock 계약을 계승한다. 편집 명령은 §4.1, History는 §5.2를 따른다.
+
+### 4.1. Block 편집 명령 (합의, 2026-12-03)
+
+| 행동 | 동작 |
+| --- | --- |
+| Add | 지정한 삽입 위치에 추가 |
+| Duplicate | 원본 바로 뒤에 복제 |
+| Cut / Paste | 붙여넣기 성공 시 원본 이동 확정 |
+| Copy / Paste | 새로운 ID를 가진 복제본 생성 |
+| Group | 동일 부모의 연속된 Block을 Container로 묶음 |
+| Ungroup | Container 제거 및 자식 Block을 상위로 이동 |
+| Delete | 선택 Block 및 하위 Block 제거 |
+| Move | 지정한 위치 및 소속으로 이동 |
+
+모든 편집은 Root, 순환, Slot 등 기존 구조 제약을 준수한다. 일반적인 삭제는 Undo로 복구할 수 있게 한다. 텍스트 입력 중 Block 삭제 단축키를 실행하지 않는다. 복수 Block 변경은 원자적으로 반영한다. Cut은 Paste 성공 전 원본을 삭제하지 않는다. 명령별 ID 및 참조 처리, Clipboard 범위, 선택 복원, 복수 Duplicate 배치 등 세부 실행 계약은 후속 Mutation Shapes 및 Surface 설계에서 결정한다.
 
 ## 5. Authoring — 작업 문서와 디자인 산출물 (합의, 2026-12-02)
 
@@ -147,10 +170,11 @@ ThemeDocument와 CompositionDocument는 현재 작업 원본을 자동 저장하
 | Autosave | 현재 작업 문서의 변경을 기존 500ms debounce 정책에 따라 로컬 저장한다. |
 | Save | 현재 문서에 대한 대기 중인 저장을 즉시 실행한다. 저장 실패 후에도 명시적으로 다시 저장할 수 있다. |
 | Undo / Redo | 문서 편집 변경을 취소하거나 복원한다. |
-| Reset Section | 선택한 Theme 영역을 기본 구성으로 초기화한다. |
-| Reset Theme | 전체 Theme을 기본 구성으로 초기화한다. |
+| Reset Value | 해당 설정의 명시적 변경을 제거한다. |
+| Reset Section | 선택한 영역을 현재 Base Preset의 기본 구성으로 초기화한다. |
+| Reset Theme | 전체 Theme을 현재 Base Preset의 기본 구성으로 초기화한다. |
 
-Reset은 마지막 저장 시점으로 돌아가는 행동이 아니다. Reset Section의 기본 구성은 기존 base preset 기준을 계승한다. Reset Theme의 기본 구성 및 각 Reset에서 제거되는 Override의 정확한 범위는 후속 상세 계약에서 결정한다. Reset은 문서 편집 변경으로 처리하며 Undo/Redo 및 Autosave 정책을 따른다.
+Reset은 마지막 저장 시점으로 돌아가는 행동이 아니다. 지정한 Reset 범위의 Override를 제거하고 범위 외 구성은 유지한다. 문서 ID 및 이름을 유지한다. Reset은 문서 편집 변경으로 처리하며 Undo/Redo 및 Autosave 정책을 따른다. Reset Theme에만 확인 절차를 제공한다. Base Preset의 구체적 참조 및 범위별 설정 표현은 후속 기술 설계에서 결정한다.
 
 Save와 Autosave는 동일한 문서 저장 계약을 사용한다. 현재 문서의 저장 대기 및 저장 실패 상태를 명시적으로 표시한다. 저장 실패 시 작업 내용을 임의로 폐기하거나 정상 저장으로 표시하지 않는다. 작업 문서 Export와 디자인 산출물 Export는 로컬 저장 성공을 대신하지 않으며 로컬 저장을 선행 조건으로 요구하지 않는다. Preview Apply도 저장과 독립적인 행동으로 유지한다.
 
@@ -167,7 +191,7 @@ History는 현재 열린 ThemeDocument 또는 CompositionDocument의 편집 행�
 | 연속 텍스트 입력 | 동일 필드 및 동일 편집 맥락의 연속 입력을 병합 |
 | Block 추가/삭제/이동/그룹화/그룹 해제 및 속성 변경 | 의미 있는 편집 행동별 1 Transaction |
 | 복수 Block 이동 및 그룹화 | 전체 변경을 1 Transaction으로 기록 |
-| Reset Section / Reset Theme | 1 Transaction |
+| Reset Value / Reset Section / Reset Theme | 1 Transaction |
 | Preview 조건 변경, 선택 및 일시적 UI 상태 변경 | 기록하지 않음 |
 | Autosave / Save | 기록하지 않음 |
 
@@ -253,7 +277,7 @@ A/B Comparison은 동일한 Composition을 독립적인 표현 조건에서 확�
 
 한쪽 표현 조건의 변경을 다른 쪽에 암묵적으로 전파하지 않는다. Split/Switch 전환 및 화면 크기에 따른 표시 영역 변화로 각 비교 조건 또는 logical viewport를 변경하지 않는다. Inspector는 지정한 비교 측과 대상의 실제 Scope를 검사한다. Resolution 실패 및 이전 유효 결과 표시도 비교 측별로 구분한다.
 
-두 개의 Composition을 독립 편집하는 기능은 초기 범위에 포함하지 않는다. 기존 [Workbench Surface Contract](../plans/2026-12-02-workbench-surface-contract-design.md) §§6.2, 8.3의 비교 및 Edit/Preview 계약을 계승한다. 비교 조건의 저장 가능성은 기존 Domain 계약대로 유지하며 구체적인 저장 범위, 복원, 선택 및 상태 소유권의 상세 계약은 후속 설계에서 결정한다.
+두 개의 Composition을 독립 편집하는 기능은 초기 범위에 포함하지 않는다. 기존 [Workbench Surface Contract](../plans/2026-12-02-workbench-surface-contract-design.md) §§6.2, 8.3의 비교 및 Edit/Preview 계약을 계승한다. A/B의 Theme 선택, Mode, Density, Logical Viewport 및 Local Override는 Composition에 귀속되는 평가 설정으로 저장하고 문서를 다시 열 때 복원한다. 해당 설정 변경은 편집 History에서 제외한다. Split/Switch는 UI Preference로 관리한다. 현재 선택 Block, 실제 UI Interaction State 및 검사 결과는 저장하지 않는다. 평가 설정의 물리적 저장 및 파일 교환 범위와 복원 실행 계약은 후속 기술 설계에서 결정한다.
 
 ### 6.3. Evaluation 진단 및 검증 결과 (합의, 2026-12-03)
 
@@ -291,4 +315,4 @@ Governance는 공통 정책이며 별도의 관리 UI, 승인 시스템, 독립 
 
 ## 8. 후속 분석
 
-상위 Behavior 및 Constraints 이관을 완료했다. 남은 세부 계약을 정리하고 Use Case Inventory 설계로 진행한다. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.
+상위 Behavior 및 Constraints 이관을 완료했다. 다섯 잔여 UX 계약을 확정했으며 Use Case Inventory 설계로 진행한다. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.

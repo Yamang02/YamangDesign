@@ -89,7 +89,7 @@ Evaluation은 독립 Domain으로 승격하지 않는다. Preview, Comparison, I
 
 Evaluation은 검증 정책을 재정의하지 않는다. 순수한 디자인 해석 및 규칙의 검증은 해당 Domain에 남기며 브라우저의 실제 표현 검사는 Application이 필요한 실행 환경을 활용해 수행한다. Resolver의 기대값과 대상 요소의 실제 적용값을 구분한다. 해석 성공과 필수 접근성 검증 통과도 구분한다.
 
-Preview/Comparison 조건 및 검사 대상은 문서 정본과 구분되는 Application 상태로 취급한다. 동일 Composition에 대해 A/B의 Theme, Mode, Density, logical viewport, local override 조건을 독립적으로 유지한다. Split/Switch 등 표시 방식의 변화가 비교 조건 또는 문서 내용을 변경하지 않는다. 기존 계약에서 명시된 비교 설정의 저장 가능성은 유지하며 구체적인 상태 소유권 및 저장 범위는 후속 분석에서 결정한다.
+Preview/Comparison 조건 및 검사 대상은 문서 정본과 구분되는 Application 상태로 취급한다. 동일 Composition에 대해 A/B의 Theme, Mode, Density, logical viewport, local override 조건을 독립적으로 유지한다. Split/Switch 등 표시 방식의 변화가 비교 조건 또는 문서 내용을 변경하지 않는다. 비교 조건은 Composition에 귀속되는 평가 설정으로 저장 및 복원하며 편집 History와 구분한다. 구체적인 제품 정책은 [Product Behavior](behavior.md) §6.2를 따르며 물리 저장 및 상태 소유권은 후속 기술 설계에서 결정한다.
 
 Evaluation은 Library 상세, Theme Studio, Playground 등 필요한 Surface에서 사용한다. 모든 Surface가 동일한 기능과 UI를 제공해야 한다는 뜻은 아니다. 별도의 평가 결과물 Entity, 평가 이력, 범용 DOM 검사 도구를 선제 도입하지 않는다. Asset Governance의 Integration 검증 기록은 기존 정책에 따라 관리하며 이와 구분한다.
 

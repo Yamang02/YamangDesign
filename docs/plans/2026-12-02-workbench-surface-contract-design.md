@@ -222,7 +222,7 @@ IA 정책대로 Theme 문서와 Composition 문서는 독립 저장 단위다. �
 | Export/Import | UTF-8 JSON .yamang-theme.json / .yamang-composition.json snapshot; validate 후 import | JSON을 ZIP으로 묶어 여러 참조/asset을 포함 |
 | local 저장과 Export | 독립 기능; Save가 Export file을 만들지 않고 Export가 local save를 대신하지 않음 | 한 동작으로 local과 download를 함께 수행 |
 
-문서 common header는 id, kind, schemaVersion, createdAt, updatedAt, title을 갖는다. ThemeDocument는 P05 Theme Definition과 Theme Studio draft만 저장한다. CompositionDocument는 root Container와 child blocks, 선택적 A/B comparison settings를 저장하되 Theme Definition을 embed하지 않고 themeDocumentId reference만 갖는다. Document Export는 현재 선택한 document 하나의 JSON을 내려받는다. 로컬 저장과 독립적으로 실행하며 저장을 선행 조건으로 요구하지 않는다. 후속 합의는 [Product Behavior §5.1](../product/behavior.md)을 따른다.
+문서 common header는 id, kind, schemaVersion, createdAt, updatedAt, title을 갖는다. ThemeDocument는 P05 Theme Definition과 Theme Studio draft만 저장한다. CompositionDocument는 root Container와 child blocks, A/B comparison settings를 Composition에 귀속되는 평가 설정으로 저장하되 (후속 합의: [Product Behavior §6.2](../product/behavior.md)), Theme Definition을 embed하지 않고 themeDocumentId reference만 갖는다. Document Export는 현재 선택한 document 하나의 JSON을 내려받는다. 로컬 저장과 독립적으로 실행하며 저장을 선행 조건으로 요구하지 않는다. 후속 합의는 [Product Behavior §5.1](../product/behavior.md)을 따른다.
 
 schemaVersion은 파일/브라우저 저장 구조의 정수 version이다. contractVersion은 계약 의미 변경이 생길 때 optional string으로 추가하는 권장안이다. 구형 문서는 read 전에 순차 DocumentMigration을 실행해 현재 version으로 normalize한다. 지원하지 않는 미래 schema는 Import를 거부하고 오류를 알린다. Import는 parse → version 확인 및 필요한 Migration → 현재 schema/구조 검증 → 표현 참조 진단 → ID conflict 선택(copy as new / replace) → explicit write 순으로 처리한다. 표현 참조 오류만으로 Import를 거부하지 않는다. 별도의 손상 문서 복구 기능은 초기 범위에서 제외한다. Import 직후 Shell/Preview Scope에 자동 적용하지 않는다. 후속 합의 정본은 [Product Behavior §5.3](../product/behavior.md) 및 [Product Constraints §5.3](../product/constraints.md)를 따른다.
 
@@ -234,7 +234,7 @@ IndexedDB 권장 근거는 Composition graph, 여러 문서, 브라우저 quota 
 - slider/color drag는 pointer-up 1회, text 입력은 동일 path와 merge key의 짧은 연속 입력 1회로 기록한다. undo/redo에서 전체 document snapshot 대신 변경 전/후 값을 가진 typed operation을 권장한다.
 - Selection, panel layout, focus mode, overlay, canvas viewport, preview tab과 transient UI state는 undo 대상에서 제외한다. Version History와 multi-document undo는 제외한다.
 - 후속 합의: 현재 열린 document 단위 in-memory History, 최대 100 transaction, document switch/close/reload 시 clear. 영속 Undo log 및 multi-document Undo는 제외한다. 정본은 [Product Behavior §5.2](../product/behavior.md) 및 [Product Constraints §5.2](../product/constraints.md)를 따른다.
-- 키보드 권장안: Ctrl/Cmd+Z Undo, Ctrl/Cmd+Shift+Z Redo; Ctrl/Cmd+Y는 platform/브라우저 충돌 확인 후 alias 후보로 둔다. Delete/Backspace는 편집 가능 field focus 중이거나 선택이 비어있지 않을 때만 block 제거를 제공하며 확인/undo를 지원한다. History 불가 action은 disabled 상태를 명시한다.
+- 키보드 권장안: Ctrl/Cmd+Z Undo, Ctrl/Cmd+Shift+Z Redo; Ctrl/Cmd+Y는 platform/브라우저 충돌 확인 후 alias 후보로 둔다. Delete/Backspace는 편집 가능 field focus 중에는 Block 삭제를 실행하지 않는다. Block 선택이 유효할 때 삭제를 제공하며 Undo를 지원한다. 일반 삭제에 확인을 강제하지 않는다. 후속 합의는 [Product Behavior §4.1](../product/behavior.md)을 따른다. History 불가 action은 disabled 상태를 명시한다.
 
 ## 8. Playground 편집 계약
 
@@ -245,6 +245,8 @@ Canvas root는 항상 ContainerBlock이다. Container는 중첩 가능하고 lay
 UiPatternBlock은 public/approved asset reference와 variant values를 가지며 정의된 child slot만 children을 허용한다. ContentBlock은 문구·heading·paragraph·image 등 실제 표현 검증에 필요한 콘텐츠다. Root Container 삭제는 금지한다. Pattern slot은 asset이 정의한 허용 관계를 지키고, 이동 시 자신을 descendant 안으로 넣거나 허용되지 않은 slot으로 넣을 수 없다.
 
 ### 8.2 Selection, actions, DnD, keyboard/touch
+
+편집 명령의 후속 확정 동작은 [Product Behavior §4.1](../product/behavior.md)을 따른다.
 
 - Canvas와 Structure Tree는 동일 SelectionState를 공유한다. Click/Tree selection은 단일 선택, Shift+Click/Shift+Enter는 복수 선택이다. 빈 Canvas click은 selection을 비운다. 하나의 anchorId로 shift 범위를 계산한다.
 - Context Menu는 선택 대상과 block/slot 제약을 입력으로 받아 유효 Action만 노출한다. 기본 Action은 Add Container/UI Pattern/Content, Duplicate, Cut, Copy, Paste, Group, Ungroup, Delete, Move Before/After/Into다. 조건에 맞지 않는 action은 숨기거나 이유가 있는 disabled item으로 표시한다.
@@ -278,7 +280,7 @@ Edit에는 Canvas 선택 outline, insertion affordance, Explorer Tree와 Control
 
 - Editor draft는 현재 Theme 문서의 편집 상태다. Preview Apply는 선택한 Scope(현재 preview / A 또는 B / 둘 다)에만 적용하고 Shell·Library의 다른 scope에는 전파하지 않는다.
 - 저장은 현재 Theme 문서만 쓴다. Apply는 저장과 다르고 Export는 파일 다운로드다. 각각 dirty/save status를 구분한다.
-- Reset Section은 영역을 기본 구성으로 초기화한다. Reset Theme은 전체 Theme을 기본 구성으로 초기화한다. 마지막 저장 snapshot 복구 정책은 [Product Behavior §5.1](../product/behavior.md)의 후속 합의로 대체되었다. 변경 취소 및 복원은 Undo/Redo 정책을 따른다.
+- Reset Value/Section/Theme의 범위 및 현재 Base Preset 기준은 [Product Behavior §5.1](../product/behavior.md)을 따른다. Reset Theme에만 확인 절차를 제공한다. 마지막 저장 snapshot 복구 정책은 [Product Behavior §5.1](../product/behavior.md)의 후속 합의로 대체되었다. 변경 취소 및 복원은 Undo/Redo 정책을 따른다.
 - Theme Studio Preview는 actual page-like surface를 고정 중심 영역에 보여준다. specimen cards를 기본 전체 화면으로 대신하지 않는다. Preview viewport width는 Shell과 독립으로 조절한다.
 - Theme definition은 Composition document와 별도다. Playground에서 Theme을 고를 때 ID를 참조한다. 존재하지 않는 Theme ID는 fallback theme으로 조용히 치환하지 말고 unresolved reference 상태를 보여준다.
 

@@ -16,6 +16,13 @@
 
 세부 근거: [Token Inventory & Foundation Taxonomy](../plans/2026-11-30-token-inventory-design.md), [Shared Language](../plans/2026-11-29-shared-language-design.md).
 
+### 1.1. Library → Workbench (합의, 2026-12-03)
+
+- 탐색 자산 및 설정의 전달은 사용자의 명시적 행동으로 수행한다.
+- Foundation/Theme/Style Preset은 Theme Studio, UI Pattern/Composition은 Playground로 연결한다.
+- 새 문서 생성 또는 기존 문서 반영을 명시적으로 선택하게 한다. 기존 문서와 Library 원본을 암묵적으로 덮어쓰지 않는다.
+- 기존 문서 반영은 Authoring의 검증 및 History 계약을 따른다.
+
 ## 2. Theme — Preset 적용 (합의, 2026-12-02)
 
 - Theme Preset 적용은 전체 Theme 구성을 교체한다. 명시적 Override는 전체 교체 대상에서 제외한다.
@@ -53,6 +60,12 @@
 - Mode의 구체적 표현 값 및 지원 범위는 선제 확정하지 않는다.
 - Shell의 고정 Light 정책과 Preview Scope의 독립성을 유지한다.
 
+### 2.4. Preset 적용 단위 (합의, 2026-12-03)
+
+- Palette, Typography, Density는 해당 구성, Style은 명시된 표현 영역, Theme은 전체 구성을 교체한다.
+- 대상 범위와 부수 권장 설정을 구분하고 기존 Override를 보존한다.
+- 적용 범위를 표시하며 매번 확인 모달을 강제하지 않는다.
+
 ## 3. Pattern — Variant (합의, 2026-12-02)
 
 - 모든 Recipe에 동일한 Variant Axis 및 값을 강제하지 않는다.
@@ -83,6 +96,14 @@
 - 비권장 배치, 간격 또는 미적 불균형만을 이유로 편집을 차단하지 않는다.
 - 표현상의 불완전성은 구조적 무결성과 구분한다. Evaluation의 기술적 및 접근성 검증을 유지한다.
 
+### 4.1. Block 편집 명령 (합의, 2026-12-03)
+
+- 명령별 동작은 Product Behavior §4.1을 따른다.
+- Copy/Paste 및 Duplicate는 복제이며 Cut/Paste는 성공한 붙여넣기 시 원본 이동을 확정한다.
+- Group은 동일 부모의 연속된 Block을 대상으로 한다.
+- 복수 Block 변경은 원자적이며 구조적 무결성을 준수한다.
+- 일반 삭제는 Undo를 지원하며 텍스트 입력 중 Block 삭제 단축키를 실행하지 않는다.
+
 ## 5. Authoring — 문서 및 산출물 유효성 (합의, 2026-12-02)
 
 - 작업 문서의 구조적 유효성과 표현 해석의 유효성을 구분한다.
@@ -99,7 +120,7 @@
 - 로컬 저장 실패를 정상 저장으로 표시하거나 작업 변경을 조용히 폐기하지 않는다.
 - Reset Section 및 Reset Theme은 지정 범위의 기본 구성 초기화이며 마지막 저장 snapshot 복구가 아니다.
 - Reset은 문서 변경으로 처리한다. 취소 및 복원은 Undo/Redo 정책을 따른다.
-- Preset 적용에 따른 Override 보존 정책은 유지한다. Reset별 구체적인 Override 초기화 범위는 별도 확정한다.
+- Preset 적용에 따른 Override 보존 정책은 유지한다. Reset Value는 해당 명시적 변경을 제거하며 Reset Section/Theme은 현재 Base Preset 기준으로 해당 범위를 초기화하고 범위 내 Override를 제거한다. 문서 ID 및 이름은 유지한다. Reset Theme에만 확인 절차를 제공한다.
 - 저장, Preview Apply, Document Export 및 Design Export의 실행 의미를 결합하지 않는다. Export를 위해 로컬 저장을 강제하지 않는다.
 
 ### 5.2. History (합의, 2026-12-03)
@@ -158,7 +179,8 @@
 - 한쪽의 표현 조건, Scope 및 해석 오류가 다른 쪽에 암묵적으로 전파되어서는 안 된다.
 - Split/Switch 및 표시 영역의 변화로 Composition이나 비교 조건을 변경하지 않는다. 표시 크기와 logical viewport를 구분한다.
 - 실제 검사값 및 이전 유효 Preview를 해당 비교 측에 귀속한다.
-- 비교 조건 저장 가능성은 유지하며 세부 영속화 범위 및 복원 계약은 후속 설계에서 결정한다.
+- A/B의 Theme, Mode, Density, Logical Viewport 및 Local Override를 Composition에 귀속되는 평가 설정으로 저장하고 다시 열 때 복원한다. 편집 History에서는 제외한다.
+- Split/Switch는 UI Preference로 관리한다. 선택 Block, 실제 UI Interaction State 및 검사 결과는 저장하지 않는다. 물리 저장 및 파일 교환 계약은 후속 설계 대상이다.
 
 ### 6.3. 진단과 필수 검증 (합의, 2026-12-03)
 
@@ -186,4 +208,4 @@
 
 ## 8. 후속 분석
 
-상위 Behavior 및 Constraints 이관을 완료했다. 남은 세부 계약 및 Use Case Inventory 설계 대상을 정리한다. 기존 승인 제약은 별도 변경 합의 전까지 유효하다.
+상위 Behavior 및 Constraints 이관을 완료했다. 다섯 잔여 UX 계약을 확정했으며 Use Case Inventory 설계로 진행한다. 기존 승인 제약은 별도 변경 합의 전까지 유효하다.

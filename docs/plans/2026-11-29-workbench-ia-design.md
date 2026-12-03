@@ -112,7 +112,7 @@ Articles와 Usage & Integration은 독립 Lv1 영역으로 두지 않는다. Art
 
 ### 4.7. Library 상세 영역 분리 및 공통 UI 문법 (합의, 2026-11-30)
 
-UI Patterns뿐 아니라 Design Foundations와 Themes & Presets의 자산 상세 페이지에도 조작 영역(Interactive Area)과 설명·학습 영역(Description Area)을 명확히 분리하는 원칙을 적용한다. Interactive Area는 Preview, Controls, Inspector 및 접힌 Usage를 필요한 범위에서 제공한다. Description Area는 목적, 구성, 설계 근거 및 관련 콘텐츠를 시각자료 중심으로 설명한다. 공통 UI 문법을 유지하되 Preview의 표현 방식 및 Controls는 자산의 특성에 맞게 구성하며 모든 자산에 동일한 Layout이나 항목을 강제하지 않는다. Foundation은 개별 표현 자원과 시각화, Themes & Presets는 구성 자원 및 조합의 전체 UI 인상, UI Patterns는 개별 UI 표현을 중심으로 검토한다. 세부 Controls의 허용 범위, 저장/Export 정책 및 Workbench로의 설정 전달 계약은 미확정이다.
+UI Patterns뿐 아니라 Design Foundations와 Themes & Presets의 자산 상세 페이지에도 조작 영역(Interactive Area)과 설명·학습 영역(Description Area)을 명확히 분리하는 원칙을 적용한다. Interactive Area는 Preview, Controls, Inspector 및 접힌 Usage를 필요한 범위에서 제공한다. Description Area는 목적, 구성, 설계 근거 및 관련 콘텐츠를 시각자료 중심으로 설명한다. 공통 UI 문법을 유지하되 Preview의 표현 방식 및 Controls는 자산의 특성에 맞게 구성하며 모든 자산에 동일한 Layout이나 항목을 강제하지 않는다. Foundation은 개별 표현 자원과 시각화, Themes & Presets는 구성 자원 및 조합의 전체 UI 인상, UI Patterns는 개별 UI 표현을 중심으로 검토한다. 세부 Controls의 허용 범위 및 저장/Export 정책은 후속 설계 대상이다. Workbench로의 설정 전달은 [Product Behavior §1.1](../product/behavior.md)의 후속 합의를 따른다.
 
 ### 4.8. Workbench Lv1 및 Playground 구성 원칙 (합의, 2026-11-30)
 
@@ -153,7 +153,7 @@ Home은 YamangDesign의 정체성을 간결하게 소개하고 Library, Workbenc
 
 Home에서 각 영역의 주요 콘텐츠로 직접 진입한다. Library의 Root Page는 UI Patterns Catalog, Workbench의 Root Page는 Theme Studio, Research의 Root Page는 Craft 및 Art 통합 Gallery로 구성한다. 별도의 영역 소개 Landing Page를 중복 생성하지 않는다.
 
-Global Navigation과 별개로 맥락 기반 진입점을 제공한다. Library에서 탐색 중인 자산 및 디자인 설정을 활용하여 Workbench의 실험으로 연결하고, Workbench에서 사용 중인 자산의 명세 및 설계 원리를 Library에서 확인할 수 있도록 연결한다. Contexts와 Research에서도 관련 Library 자원으로 연결한다. 구체적인 설정 전달, 복귀 상태, URL 및 Navigation의 물리적 배치는 후속 Flow/Surface 설계에서 결정한다.
+Global Navigation과 별개로 맥락 기반 진입점을 제공한다. Library에서 탐색 중인 자산 및 디자인 설정을 활용하여 Workbench의 실험으로 연결하고, Workbench에서 사용 중인 자산의 명세 및 설계 원리를 Library에서 확인할 수 있도록 연결한다. Contexts와 Research에서도 관련 Library 자원으로 연결한다. 설정 전달의 제품 정책은 [Product Behavior §1.1](../product/behavior.md)을 따른다. 구체적 Payload, 복귀 상태, URL 및 Navigation의 물리적 배치는 후속 Flow/Surface 설계에서 결정한다.
 
 ### 4.14. Application Shell 및 콘텐츠 Theme Scope (합의, 2026-11-30)
 
@@ -205,7 +205,7 @@ Playground는 Edit Mode와 Preview Mode를 명시적으로 구분한다. Edit Mo
 
 ### 4.24. Playground Comparison 표시 방식 (합의, 2026-11-30)
 
-Comparison은 동일한 Composition을 공유하고 Theme, Mode, Density, Viewport 등 비교 조건을 각 비교 대상별로 독립 관리한다. Split View는 비교 대상을 동시에 표시하고 Switch View는 전체 가용 표시 너비에서 선택한 비교 대상을 교대로 표시한다. 표시 방식 전환 시 비교 조건 및 Composition을 유지한다. Split View의 물리적인 영역 분할로 인해 설정한 논리적 Preview viewport가 의도치 않게 변경되지 않아야 한다. 좁은 화면에서는 Switch View를 기본으로 제공한다. 초기 비교는 A/B를 기본으로 하며 비교 대상의 최대 개수, 논리적 viewport를 표시하는 구체적인 방식, 비교 상태의 저장 및 실제 UI Interaction State 동기화 정책은 후속 설계에서 결정한다.
+Comparison은 동일한 Composition을 공유하고 Theme, Mode, Density, Viewport 등 비교 조건을 각 비교 대상별로 독립 관리한다. Split View는 비교 대상을 동시에 표시하고 Switch View는 전체 가용 표시 너비에서 선택한 비교 대상을 교대로 표시한다. 표시 방식 전환 시 비교 조건 및 Composition을 유지한다. Split View의 물리적인 영역 분할로 인해 설정한 논리적 Preview viewport가 의도치 않게 변경되지 않아야 한다. 좁은 화면에서는 Switch View를 기본으로 제공한다. 초기 비교는 A/B를 기본으로 하며 비교 대상의 최대 개수, 논리적 viewport를 표시하는 구체적인 방식, 비교 상태의 저장은 [Product Behavior §6.2](../product/behavior.md)의 후속 합의를 따르며 실제 UI Interaction State 동기화 정책은 후속 설계에서 결정한다.
 
 ### 4.25. Workbench 작업 이력 (합의, 2026-11-30)
 
