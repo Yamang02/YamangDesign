@@ -47,6 +47,56 @@ Autosave는 기존 Product Behavior §5.1의 500ms debounce 정책을 유지한�
 
 개별 Mutation의 상세 변경 및 실패 처리, Identity, 참조, History, 저장 실행 계약은 후속 합의 대상으로 유지한다.
 
+### 2.2. CreateDocument (합의, 2026-12-03)
+
+| 항목 | 계약 |
+| --- | --- |
+| Read Set | 문서 종류, 초기 구성, 필요한 참조 자산 및 기존 문서 Identity |
+| Decision Set | 문서 종류별 초기 구성과 구조적 유효성 검증, 신규 Document ID 부여 |
+| Write Set | 신규 Document |
+| Atomicity | 완전한 초기 구조를 가진 문서 하나의 생성 |
+| Execution & Follow-up | Debounce 없이 즉시 영속 저장; 성공 후 생성 완료 |
+| Failure Handling | 저장 실패 시 생성 성공으로 처리하지 않으며 기존 문서를 보존 |
+
+Theme은 초기 Theme 구성, Composition은 Root Container를 포함한다. 생성 자체는 History에 기록하지 않는다. 활성화는 §2.1을 따른다. 구체적인 초기 구성 및 Library 전달의 복합 실행 계약은 후속 설계에서 결정한다.
+
+### 2.3. RenameDocument (합의, 2026-12-03)
+
+| 항목 | 계약 |
+| --- | --- |
+| Read Set | 대상 문서, 기존 이름, 요청 이름 |
+| Decision Set | 이름 유효성 및 No-op 판단; 이름 중복 허용 |
+| Write Set | 대상 문서 이름 |
+| Atomicity | 단일 문서 Metadata 변경 |
+| Execution & Follow-up | 변경 저장 |
+| Failure Handling | 유효하지 않은 이름은 거부하고 저장 실패는 명시적으로 표시 |
+
+문서 ID 및 참조 관계를 유지한다. 이름은 Identity가 아니며 유일성을 요구하지 않는다. 이름 변경은 Document Lifecycle의 Metadata 변경으로 취급하고 편집 History에 기록하지 않는다. 이름 유효성의 상세 규칙 및 저장 실행 정합성은 후속 계약에서 결정한다.
+
+### 2.4. DuplicateDocument (합의, 2026-12-03)
+
+| 항목 | 계약 |
+| --- | --- |
+| Read Set | 원본 문서의 현재 작업 내용, 내부 및 외부 참조, Composition에 귀속된 A/B 비교 조건 |
+| Decision Set | 원본의 구조적 유효성 검증 및 신규 Identity 부여 |
+| Write Set | 독립적인 신규 Document 및 해당 Composition의 평가 설정 |
+| Atomicity | 복제본 전체의 논리적 생성; 내부 참조 정합성 유지 |
+| Execution & Follow-up | Debounce 없이 즉시 영속 저장; 성공 후 복제 완료 |
+| Failure Handling | 원본 보존; 불완전한 복제본을 성공으로 처리하지 않음 |
+
+| 복제 대상 | 처리 |
+| --- | --- |
+| Document ID | 신규 부여 |
+| 이름 | 원본 이름 (복사본)을 기본 이름으로 제공; 중복 허용 |
+| Theme 구성 / Composition 구조 | 현재 작업 상태 복제 |
+| Block ID | 신규 부여 |
+| 문서 내부 Block 참조 | 신규 ID 기준으로 갱신 |
+| 외부 Theme Document 및 Library Asset 참조 | 유지 |
+| A/B 비교 조건 | 복제 |
+| History / Selection / 일시적 UI 상태 | 복제하지 않음 |
+
+활성 문서의 복제 원본은 마지막 영속 저장본이 아닌 현재 작업 상태다. 복제 자체는 History에 기록하지 않는다. 활성화는 §2.1을 따른다. 평가 설정의 물리 저장 범위, 저장 원자성의 구현 및 ID 생성 방식은 후속 설계에서 결정한다.
+
 ## 3. 후속 검토 순서
 
 Use Case Inventory의 25개 Mutation을 Document Lifecycle, Theme Authoring, Composition Authoring, Evaluation, History 및 Portability 순으로 분석한다. 개별 계약 및 미확정 제품 정책은 사용자와 합의 후 반영한다. State Ownership, Application Public API 및 Runtime의 상세 계약은 후속 정본에서 결정한다.
