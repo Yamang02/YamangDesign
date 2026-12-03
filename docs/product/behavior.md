@@ -219,6 +219,24 @@ Design Export는 현재 Export 대상 문서 및 해석 조건의 기술적 유�
 
 별도의 영속 Snapshot, 평가 이력 또는 문서 저장 모델을 도입하지 않는다. 이전 유효 결과의 정확한 보존 단위, 평가 맥락 전환 시 초기화 조건, Inspector 표시 및 비동기 결과 정합성은 후속 설계에서 결정한다.
 
+### 6.1. Inspector — 표현 정보와 검증 (합의, 2026-12-03)
+
+Inspector는 지정된 Specimen 또는 Block과 해당 Preview Scope의 표현 계약 및 실제 적용 결과를 읽기 전용으로 검사한다.
+
+| 정보 | 의미 |
+| --- | --- |
+| Definition | 현재 구성에서 선택한 값 또는 참조 |
+| Resolved Value | 해당 조건에서 Resolver가 해석한 기대값 |
+| Computed Value | 검사 대상 요소에 브라우저가 실제 적용한 값 |
+
+정상적인 단위 및 표기 변환과 표현 계약에서 의도한 Cascade, 국소 Override, Visual State의 차이는 오류로 취급하지 않는다. 비교 가능한 동일 조건 및 표현 계약을 기준으로 실제 불일치를 진단한다. 값 확인 실패나 비교 불가능 상태를 불일치 또는 검증 성공으로 단정하지 않는다.
+
+Resolution 실패 시 현재 Definition 및 오류와 이전 유효 Preview에서 검사한 값을 구분한다. 이전 Resolved Value 및 Computed Value를 현재 해석값으로 표시하지 않는다.
+
+Inspector의 정보는 검사 목적에 따라 구분하며 정보량이 많을 경우 Subtab 구조로 필요한 정보에 집중할 수 있게 한다. 모든 정보를 한 화면에 동시에 표시하거나 모든 Surface에 동일한 Subtab을 강제하지 않는다. 탭 전환과 검사 대상 변경은 문서 변경이 아니다. 구체적인 Subtab 구성 및 기본 선택은 후속 Surface 설계에서 결정한다.
+
+기존 [Workbench IA](../plans/2026-11-29-workbench-ia-design.md) 및 [Workbench Surface Contract](../plans/2026-12-02-workbench-surface-contract-design.md) §6의 Scope 검사, nearest declaration 및 읽기 전용 정책을 계승한다. 범용 DOM Inspector 및 CSS 편집 기능은 도입하지 않는다.
+
 ## 7. 후속 분석
 
 Authoring의 남은 세부 계약 및 Evaluation의 나머지 동작 → Governance. 기존 승인된 동작을 유지하며 미확정 사항과 충돌을 구분하여 정본으로 이관한다. 현재 문서의 미수록 항목을 기능 제거로 해석하지 않는다.

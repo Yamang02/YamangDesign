@@ -155,3 +155,9 @@ Preset 선택과 직접 조합을 위한 별도 등록 절차, 모든 조합의 
 [Product Behavior](../product/behavior.md) §6 및 [Product Constraints](../product/constraints.md) §6을 따른다. Theme Resolver의 현재 실패 Result와 Evaluation이 일시적으로 보유하는 마지막 유효 결과를 구분한다. Evaluation은 해당 평가 맥락의 마지막 유효 표현을 유지할 수 있으며 현재 결과의 무효성과 이전 결과 표시 여부를 Presentation에 전달한다. 이전 결과가 없으면 오류 화면을 표시한다. 현재 해석 성공 시 Preview를 갱신한다.
 
 이전 유효 결과는 Authoring의 편집 정본 또는 Persistence의 저장 대상이 아니다. Design Export는 현재 대상과 조건의 유효한 해석 결과를 요구하며 이전 Preview를 성공 결과로 대체하지 않는다. 별도의 영속 Snapshot이나 평가 이력은 도입하지 않는다. 독립 Scope 격리, 이전 결과 보존 범위, 평가 맥락 전환, Inspector 표시 및 비동기 결과 식별의 상세 계약은 후속 설계에서 결정한다.
+
+## 23. Inspector의 해석값 및 실제 적용값 검증 경계 (합의, 2026-12-03)
+
+[Product Behavior](../product/behavior.md) §6.1 및 [Product Constraints](../product/constraints.md) §6.1을 따른다. Evaluation은 각 Domain의 정의와 해석 결과를 참조하고 지정된 요소 및 Scope의 실제 적용값을 브라우저 실행 경계에서 조회한다. Definition, Resolved Value, Computed Value 및 진단의 출처와 평가 조건을 구분하며 문서 정본을 중복 소유하지 않는다. 의도된 CSS Cascade, 표현 조건 및 정상적인 값 표기 차이를 고려하여 비교 가능한 계약을 검증한다. 검사 실패와 실제 불일치를 구분한다.
+
+Inspector의 Subtab 및 정보 표시 상태는 Presentation의 책임이며 문서 Mutation 또는 History를 생성하지 않는다. 구체적인 조회 계약, 값 정규화와 비교 규칙, 이전 유효 결과 식별, 정보 그룹 및 Subtab 구성은 후속 기술/Surface 설계에서 결정한다. 범용 DOM 검사 및 CSS 편집 엔진을 도입하지 않는다.
