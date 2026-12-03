@@ -1,6 +1,6 @@
 # Use Case Inventory
 
-- 상태: 분류 및 기록 기준 합의 (2026-12-03); 개별 작업 목록은 순차 설계 대상. 구현 승인 아님.
+- 상태: 분류 및 기록 기준 합의 (2026-12-03); 8개 책임 영역의 작업 목록 합의 완료; 누락·중복 검토 대상. 구현 승인 아님.
 - 근거: [Development Architecture](architecture.md) §§1–3, [Product Domain](../product/domain.md), [Product Behavior](../product/behavior.md), [Product Constraints](../product/constraints.md).
 
 ## 1. 분류 및 수록 기준 (합의)
@@ -109,6 +109,33 @@ GetEvaluationResult는 현재 Resolution의 성공/실패 및 진단을 조회�
 
 Split/Switch, Inspector Subtab 및 Edit/Preview 전환은 Presentation Action으로 관리하며 기존 선택 복원 및 실제 UI interaction 정책을 유지한다. Theme Resolution은 순수 함수로 제공한다. 별도의 Comparison 관리 시스템이나 범용 검사 엔진을 도입하지 않는다. Scope 식별, 검사 실행 시점, 결과 갱신 및 비동기 정합성은 후속 기술 설계에서 결정한다.
 
-## 8. 후속 설계
+## 8. History (합의, 2026-12-03)
 
-Product 계약에 기반하여 개별 작업 목록과 책임을 검토한다. 작업의 변경 범위, 상태 소유권 및 실제 공개 API는 후속 Mutation Shapes / State Ownership / Application Public API 설계에서 구체화한다.
+| 작업 | 분류 | 책임 |
+| --- | --- | --- |
+| UndoEdit | Mutation | 현재 열린 문서의 편집 변경 취소 |
+| RedoEdit | Mutation | 현재 열린 문서의 취소된 편집 변경 복원 |
+
+Product Behavior §5.2 및 대응 Constraints를 따른다. History 기록, 병합 및 초기화는 내부 실행 책임이며 별도의 공개 Use Case로 정의하지 않는다. Undo/Redo로 반영된 변경도 구조적 무결성 및 Autosave 정책을 준수한다.
+
+## 9. Persistence (합의, 2026-12-03)
+
+| 작업 | 분류 | 책임 |
+| --- | --- | --- |
+| SaveDocument | Runtime Operation | 현재 작업 문서의 로컬 저장 |
+
+Autosave와 명시적 Save는 동일한 저장 실행 계약을 사용한다. 명시적 Save는 500ms debounce 대기 없이 실행을 요청한다. 별도 Autosave Use Case를 두지 않는다. 문서 복원은 OpenDocument의 책임에 포함하며 별도의 RestoreDocument를 정의하지 않는다. 저장 대기, 실패, 전환 및 복구 정책은 Product Behavior §§5.1, 5.4와 대응 Constraints를 따른다.
+
+## 10. Portability (합의, 2026-12-03)
+
+| 작업 | 분류 | 책임 |
+| --- | --- | --- |
+| ImportDocument | Mutation | 외부 작업 문서 검증 및 명시적 생성 또는 교체 |
+| ExportDocument | Runtime Operation | 현재 작업 문서의 파일 산출 |
+| ExportDesign | Runtime Operation | 유효하게 해석된 디자인 산출물의 Export |
+
+Import의 파싱, Schema Version 검사, Migration, 구조 및 표현 참조 검증, ID 충돌 검사는 내부 실행 단계로 처리한다. 기존 문서 교체 및 신규 ID 부여는 사용자의 명시적 선택에 따른다. Document Export와 Design Export는 서로 및 로컬 저장과 독립적인 실행 계약으로 유지한다. 각 작업은 Product Behavior §§5–5.4, 6 및 대응 Constraints의 유효성 정책을 따른다. Design Export의 구체적인 지원 형식 및 Composition 외부 산출물 제공 범위는 별도 설계 대상이다.
+
+## 11. 후속 설계
+
+현재 합의된 작업은 34개(Mutation 25개, Query 5개, Runtime Operation 4개)이다. Product 계약에 기반하여 누락 및 중복 여부를 검토한다. 작업의 변경 범위, 상태 소유권 및 실제 공개 API는 후속 Mutation Shapes / State Ownership / Application Public API 설계에서 구체화한다.
