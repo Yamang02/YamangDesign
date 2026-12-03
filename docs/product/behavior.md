@@ -233,9 +233,27 @@ Inspector는 지정된 Specimen 또는 Block과 해당 Preview Scope의 표현 �
 
 Resolution 실패 시 현재 Definition 및 오류와 이전 유효 Preview에서 검사한 값을 구분한다. 이전 Resolved Value 및 Computed Value를 현재 해석값으로 표시하지 않는다.
 
-Inspector의 정보는 검사 목적에 따라 구분하며 정보량이 많을 경우 Subtab 구조로 필요한 정보에 집중할 수 있게 한다. 모든 정보를 한 화면에 동시에 표시하거나 모든 Surface에 동일한 Subtab을 강제하지 않는다. 탭 전환과 검사 대상 변경은 문서 변경이 아니다. 구체적인 Subtab 구성 및 기본 선택은 후속 Surface 설계에서 결정한다.
+Inspector의 정보는 사용자가 확인하려는 대상과 질문을 기준으로 구분하며 함께 확인할 필요가 있는 정보를 동일한 맥락에 배치한다. 기술적 데이터 유형, Domain 또는 Layer 구분을 그대로 정보 구조로 사용하지 않는다. 정보량이 많을 경우 Subtab 구조로 필요한 정보에 집중할 수 있게 한다. 예를 들어 색상을 검사하는 맥락에서는 Palette, Mapping, 해석값, 실제 적용색 및 대비를 필요한 범위에서 함께 확인한다. 이 예시는 고정 Subtab 목록을 의미하지 않는다. 모든 정보를 한 화면에 동시에 표시하거나 모든 Surface에 동일한 Subtab을 강제하지 않는다. 탭 전환과 검사 대상 변경은 문서 변경이 아니다. 구체적인 Subtab 구성 및 기본 선택은 후속 Surface 설계에서 결정한다.
 
 기존 [Workbench IA](../plans/2026-11-29-workbench-ia-design.md) 및 [Workbench Surface Contract](../plans/2026-12-02-workbench-surface-contract-design.md) §6의 Scope 검사, nearest declaration 및 읽기 전용 정책을 계승한다. 범용 DOM Inspector 및 CSS 편집 기능은 도입하지 않는다.
+
+### 6.2. A/B Comparison (합의, 2026-12-03)
+
+A/B Comparison은 동일한 Composition을 독립적인 표현 조건에서 확인하고 검증하는 기능이다.
+
+| 항목 | 관리 범위 |
+| --- | --- |
+| Composition 구조 및 콘텐츠 | A/B 공유 |
+| Theme 선택 | A/B 독립 |
+| Mode | A/B 독립 |
+| Density | A/B 독립 |
+| Logical Viewport | A/B 독립 |
+| Local Override | A/B 독립 |
+| Split / Switch | 표시 방식만 변경 |
+
+한쪽 표현 조건의 변경을 다른 쪽에 암묵적으로 전파하지 않는다. Split/Switch 전환 및 화면 크기에 따른 표시 영역 변화로 각 비교 조건 또는 logical viewport를 변경하지 않는다. Inspector는 지정한 비교 측과 대상의 실제 Scope를 검사한다. Resolution 실패 및 이전 유효 결과 표시도 비교 측별로 구분한다.
+
+두 개의 Composition을 독립 편집하는 기능은 초기 범위에 포함하지 않는다. 기존 [Workbench Surface Contract](../plans/2026-12-02-workbench-surface-contract-design.md) §§6.2, 8.3의 비교 및 Edit/Preview 계약을 계승한다. 비교 조건의 저장 가능성은 기존 Domain 계약대로 유지하며 구체적인 저장 범위, 복원, 선택 및 상태 소유권의 상세 계약은 후속 설계에서 결정한다.
 
 ## 7. 후속 분석
 

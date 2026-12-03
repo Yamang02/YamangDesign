@@ -147,9 +147,18 @@
 - 실제 검사 대상의 Scope, Cascade 및 표현 조건을 고려한다.
 - 검사 실패 및 비교 불가 상태를 정상 검증 결과로 표시하지 않는다.
 - 이전 유효 Preview의 검사값을 현재 해석값으로 표시하지 않는다.
-- 필요한 경우 검사 목적별 Subtab으로 정보를 분리한다. 특정 탭 목록 및 전체 Surface의 동일 UI를 강제하지 않는다.
+- 필요한 경우 사용자의 검사 목적과 함께 확인할 정보의 관계를 기준으로 Subtab을 구성한다. 기술적 분류나 내부 Domain/Layer 경계를 UI 정보 구조로 강제하지 않는다. 특정 탭 목록 및 전체 Surface의 동일 UI를 강제하지 않는다.
 - Inspector는 읽기 전용이며 검사 및 탭 전환이 문서 및 History를 변경하지 않는다.
 - 범용 DOM Inspector 또는 CSS 편집 기능을 도입하지 않는다.
+
+### 6.2. A/B Comparison (합의, 2026-12-03)
+
+- A/B는 동일한 Composition 구조 및 콘텐츠를 참조한다. 비교 측별 독립 Composition 편집은 초기 범위에서 제외한다.
+- 각 비교 측의 Theme, Mode, Density, Logical Viewport 및 Local Override 조건을 독립적으로 유지한다.
+- 한쪽의 표현 조건, Scope 및 해석 오류가 다른 쪽에 암묵적으로 전파되어서는 안 된다.
+- Split/Switch 및 표시 영역의 변화로 Composition이나 비교 조건을 변경하지 않는다. 표시 크기와 logical viewport를 구분한다.
+- 실제 검사값 및 이전 유효 Preview를 해당 비교 측에 귀속한다.
+- 비교 조건 저장 가능성은 유지하며 세부 영속화 범위 및 복원 계약은 후속 설계에서 결정한다.
 
 ## 7. 후속 분석
 

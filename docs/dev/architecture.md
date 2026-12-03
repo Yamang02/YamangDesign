@@ -160,4 +160,10 @@ Preset 선택과 직접 조합을 위한 별도 등록 절차, 모든 조합의 
 
 [Product Behavior](../product/behavior.md) §6.1 및 [Product Constraints](../product/constraints.md) §6.1을 따른다. Evaluation은 각 Domain의 정의와 해석 결과를 참조하고 지정된 요소 및 Scope의 실제 적용값을 브라우저 실행 경계에서 조회한다. Definition, Resolved Value, Computed Value 및 진단의 출처와 평가 조건을 구분하며 문서 정본을 중복 소유하지 않는다. 의도된 CSS Cascade, 표현 조건 및 정상적인 값 표기 차이를 고려하여 비교 가능한 계약을 검증한다. 검사 실패와 실제 불일치를 구분한다.
 
-Inspector의 Subtab 및 정보 표시 상태는 Presentation의 책임이며 문서 Mutation 또는 History를 생성하지 않는다. 구체적인 조회 계약, 값 정규화와 비교 규칙, 이전 유효 결과 식별, 정보 그룹 및 Subtab 구성은 후속 기술/Surface 설계에서 결정한다. 범용 DOM 검사 및 CSS 편집 엔진을 도입하지 않는다.
+Inspector의 Subtab 및 정보 표시 상태는 Presentation의 책임이며 문서 Mutation 또는 History를 생성하지 않는다. 정보 그룹은 사용자의 검사 목적과 정보 간 관계를 기준으로 구성하며 내부 데이터 타입, Domain, Layer 구조와 일대일 대응을 강제하지 않는다. 구체적인 조회 계약, 값 정규화와 비교 규칙, 이전 유효 결과 식별, 정보 그룹 및 Subtab 구성은 후속 기술/Surface 설계에서 결정한다. 범용 DOM 검사 및 CSS 편집 엔진을 도입하지 않는다.
+
+## 24. A/B Comparison의 공유 문서와 독립 표현 조건 (합의, 2026-12-03)
+
+[Product Behavior](../product/behavior.md) §6.2 및 [Product Constraints](../product/constraints.md) §6.2를 따른다. Authoring의 동일 Composition을 A/B가 참조하며 Evaluation은 각 비교 측의 Theme, Mode, Density, Logical Viewport 및 Local Override 조건을 독립적으로 관리한다. 별도의 Composition 복제 및 동기화 모델을 도입하지 않는다. 각 측의 해석 결과, Scope, 진단 및 Inspector 조회는 해당 비교 맥락을 식별할 수 있어야 한다.
+
+Split/Switch는 표시 방식이며 논리적 Viewport 및 해석 조건을 변경하지 않는다. 기존 브라우저 독립 viewport 및 Scope 검증 계약을 유지한다. 비교 조건의 구체적인 상태 소유권, 저장 및 복원 범위, 적용 명령, 실행 격리와 렌더링 계약은 후속 기술 설계에서 결정한다.
