@@ -142,6 +142,48 @@ OpenDocument와 CloseDocument는 Product Behavior §5.4 및 Architecture §21의
 
 전환 및 종료가 진행되는 동안 추가 편집과 중복 전환 요청의 실행을 제한한다. 별도 전환 Queue 및 복잡한 문서 Session 관리 체계를 선제 도입하지 않는다. 저장 실행 식별, Discard의 지연 저장 무효화 및 구체적 동시성 제어는 Runtime 설계에서 결정한다.
 
-## 3. 후속 검토 순서
+## 3. Theme Authoring (2026-12-03; 위임된 세부 설계)
+
+Product Behavior §§2, 5, 6 및 Architecture §§9–13, 18–19, 22를 정본으로 한다. 기존 정책의 세부 실행 경계는 책임 영역 단위로 구체화한다. 제품 동작, 핵심 Domain 의미, Architecture 원칙 또는 기능 범위에 실질적 영향을 주는 신규 결정은 별도 사용자 합의 대상으로 유지한다.
+
+### 3.1. 공통 변경 계약
+
+각 작업은 대상 Theme Document와 필요한 Library 정의를 읽고 해당 Domain의 순수 규칙을 활용하여 변경 후보를 판단한다. 구조적으로 유효한 변경만 Authoring 정본에 반영한다. 표현 참조 오류는 편집 자체의 거부 조건이 아니며 Resolution 및 Evaluation에서 기존 정책에 따라 진단한다. Library 원본, 다른 사용자 문서 및 Preview 조건은 직접 변경하지 않는다.
+
+의미 있는 확정 편집은 문서 변경과 해당 History 기록이 논리적으로 일치해야 한다. 연속 입력의 기록 경계는 Product Behavior §5.2를 따른다. Autosave를 요청하며 Resolution은 변경된 문서 및 평가 조건을 입력으로 사용하는 순수 계산으로 유지한다. Preview는 선언적으로 결과를 소비한다. 저장 실패는 정상적인 편집을 되돌리지 않고 저장 실패 상태를 제공한다. 거부된 변경과 No-op은 §1.2를 따른다. 공통 실행 Framework를 요구하지 않는다.
+
+### 3.2. 개별 Mutation Shapes
+
+아래 표의 각 작업은 §3.1의 공통 Read/Decision/Write 및 실패 계약을 함께 적용한다. History 변경은 의미 있는 확정 편집에 한정하여 공통 Write Set에 포함한다.
+
+| Mutation | Read Set | Decision Set | Write Set | Atomicity |
+| --- | --- | --- | --- | --- |
+| ApplyThemePreset | 현재 구성, 대상 Preset 정의 및 적용 범위, 명시적 설정과 Override | 전체/부분 교체, 권장 설정 충돌 및 명시적 선택 우선 정책 | 대상 Preset 구성 및 필요한 참조, 해당 범위의 기존 구성 | 전체 적용 결과 하나; 기존 Override 보존 |
+| ChangeThemeConfiguration | 현재 Foundation 구성, 요청 설정, 관련 Foundation 정의 및 권장 구성 | 대상 축의 선택/직접 구성 유효성, 권장 설정 우선순위 | 지정된 Foundation 구성 및 그 변경에 필요한 권장 구성 입력 | 명시적 변경과 그에 수반되는 권장 구성 변경 전체 |
+| ChangeSemanticMapping | 현재 Mapping, Semantic Token 정의 및 참조 대상 | Mapping 대상 및 구조 검증, 표현 참조 진단 구분 | 지정 Semantic Mapping | 요청된 Mapping 변경 전체 |
+| ChangeModeConfiguration | 대상 Mode 정의, 현재 Mode별 구성 및 관련 디자인 정의 | 지원 Mode 및 해당 구성의 유효성 | 지정 Mode의 변경 구성 | 해당 Mode의 요청 변경 전체 |
+| SetThemeOverride | 현재 Override, 대상 Token/설정 정의 및 요청 값 | 허용된 Override 대상과 값 구조 검증 | 지정 명시적 Override | 요청된 Override 변경 전체 |
+| ResetThemeConfiguration | 현재 구성, Reset 범위, 현재 Base Preset 및 관련 기본 정의 | Value/Section/Theme 또는 대상 Mode 설정의 기존 Reset 정책, 전체 Theme 확인 | 지정 범위의 구성 및 제거 대상 Override | 지정 범위 초기화 전체 |
+
+| Mutation | Execution & Follow-up | Failure Handling |
+| --- | --- | --- |
+| ApplyThemePreset | 공통 실행; 전체 또는 부분 적용 한 번을 History 1 Transaction으로 기록 | 구조 위반 거부; 적용 후 발생한 표현 참조 오류는 보존 및 진단 |
+| ChangeThemeConfiguration | 공통 실행; 연속 입력은 기존 History 병합 정책 적용 | 구조 위반 거부; 기존 Mapping 및 Override를 임의 제거하거나 치환하지 않음 |
+| ChangeSemanticMapping | 공통 실행 | 구조 위반 거부; 표현 참조 오류는 보존 및 진단 |
+| ChangeModeConfiguration | 공통 실행; 해당 Mode 정의의 변경만 반영 | 구조 위반 거부; 다른 Mode 및 Preview 선택 조건 유지 |
+| SetThemeOverride | 공통 실행 | 구조 위반 거부; 표현 참조 오류는 보존 및 진단 |
+| ResetThemeConfiguration | 공통 실행; Reset 1회는 History 1 Transaction | 취소 또는 구조 위반 시 기존 구성 유지; 필요한 Base Preset을 확인할 수 없는 Reset은 임의 기본값 치환 없이 실패 사유 제공 |
+
+### 3.3. 구성 및 적용의 세부 원칙
+
+Preset의 직접 교체 범위와 부수적인 권장 구성 범위를 구분한다. 명시적 선택과 권장 구성을 해석 시 구분할 수 있어야 한다. 동일 수준 권장 구성의 마지막 적용 우선 규칙은 결정적인 해석 입력으로 표현한다. 범용 deep merge 및 적용 이력 엔진은 도입하지 않는다. 실제 자료구조는 후속 설계 대상이다.
+
+Mode 정의 변경은 현재 Preview의 Mode 선택을 변경하지 않는다. Override는 명시적 변경으로 유지하고 제거는 Reset 계약을 사용한다. Reset Value는 해당 명시적 변경을 제거한다. Reset Section/Theme은 현재 Base Preset 기준으로 지정 범위를 초기화하고 범위 내 Override를 제거한다. 범위 밖 설정, Document ID 및 이름을 보존한다. Mode 설정 초기화는 해당 Mode의 변경 설정에 한정한다. Mode별 Override의 상세 표현 및 지원 범위는 기존 Mode 정책의 후속 설계 대상으로 유지한다.
+
+### 3.4. 별도 합의 대상
+
+Base Preset의 Reference/Snapshot 선택은 Library 정의 변경 시 기존 사용자 문서 표현의 변화 여부에 영향을 준다. 해당 정책은 사용자 합의 전까지 확정하지 않는다. 전체/부분 Preset의 Base Preset 참조 갱신 및 Reset의 구체적인 참조 방식은 해당 결정에 맞추어 확정한다. 물리 Schema, API 및 상태 관리 구현은 확정하지 않는다.
+
+## 4. 후속 검토 순서
 
 Use Case Inventory의 25개 Mutation을 Document Lifecycle, Theme Authoring, Composition Authoring, Evaluation, History 및 Portability 순으로 분석한다. 개별 계약 및 미확정 제품 정책은 사용자와 합의 후 반영한다. State Ownership, Application Public API 및 Runtime의 상세 계약은 후속 정본에서 결정한다.
