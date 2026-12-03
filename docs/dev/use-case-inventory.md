@@ -60,6 +60,21 @@ ThemeDocument와 CompositionDocument의 공통 생명주기 작업을 통합하�
 
 DeleteDocument의 참조 관계 처리, 활성 문서 삭제, CloseDocument 시 저장 정합성 및 복제 세부 계약은 후속 설계 대상이다. 목록 합의는 삭제에 따른 Cascade, 자동 참조 교체 또는 별도의 복구 기능을 승인하지 않는다.
 
-## 5. 후속 설계
+## 5. Theme Authoring (합의, 2026-12-03)
+
+| 작업 | 분류 | 책임 |
+| --- | --- | --- |
+| ApplyThemePreset | Mutation | 전체 및 부분 Preset 적용 |
+| ChangeThemeConfiguration | Mutation | Foundation 선택 및 직접 구성 변경 |
+| ChangeSemanticMapping | Mutation | Semantic Token 참조 변경 |
+| ChangeModeConfiguration | Mutation | Mode별 표현 구성 변경 |
+| SetThemeOverride | Mutation | 명시적 Override 설정 |
+| ResetThemeConfiguration | Mutation | Value / Section / Theme 범위 초기화 |
+
+Palette, Typography, Density 등 설정 유형별로 동일 목적의 변경 작업을 중복 정의하지 않는다. 전체 및 부분 Preset 적용을 ApplyThemePreset으로 통합한다. Reset은 대상 범위로 구분한다. ChangeThemeConfiguration은 허용된 설정 변경을 명시적으로 표현하며 범용 Document Patch API를 제공하지 않는다. Semantic Mapping, Mode 및 Override 변경은 각 작업의 의미와 검증 경계를 유지한다.
+
+Product Behavior §§2–2.4, 5.1–5.2 및 대응 Constraints의 Preset 적용 범위, 권장 설정 우선순위, Override 보존, 불완전 Draft 허용, Reset 및 History/Autosave 정책을 따른다. Foundation 생성 및 Theme Resolution은 순수 함수로 유지한다. Preview의 Mode 선택 및 Theme 적용은 Evaluation의 책임으로 구분한다. 구체적인 입력 형태, 적용 범위 표현 및 변경 실행 계약은 후속 설계에서 결정한다.
+
+## 6. 후속 설계
 
 Product 계약에 기반하여 개별 작업 목록과 책임을 검토한다. 작업의 변경 범위, 상태 소유권 및 실제 공개 API는 후속 Mutation Shapes / State Ownership / Application Public API 설계에서 구체화한다.
