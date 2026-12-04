@@ -1,6 +1,6 @@
 # Mutation Shapes
 
-- 상태: 분석 기준, Document Lifecycle 및 Theme Authoring의 12개 Mutation 계약 확정 (2026-12-03); 나머지 Mutation 계약은 순차 검토 대상. 구현 승인 아님.
+- 상태: 분석 기준, Document Lifecycle, Theme Authoring 및 Composition Authoring의 20개 Mutation 계약 확정 (2026-12-04); 나머지 Mutation 계약은 순차 검토 대상. 구현 승인 아님.
 - 근거: [Development Architecture](architecture.md) §§3, 12, 18–22, [Use Case Inventory](use-case-inventory.md), [Product Behavior](../product/behavior.md), [Product Constraints](../product/constraints.md).
 
 ## 1. 분석 기준
@@ -188,6 +188,68 @@ Base Preset은 Library의 Theme Preset Identity를 참조한다. 적용 당시 P
 
 Preset 버전별 Snapshot, 독립 Preset 버전 관리 시스템 및 복구 시스템은 도입하지 않는다. 참조의 물리 표현, API 및 상태 관리 구현은 후속 설계 대상으로 유지한다.
 
-## 4. 후속 검토 순서
+## 4. Composition Authoring (확정, 2026-12-04; 위임된 세부 설계)
+
+Product Behavior §§3–5, Product Constraints §§3–5, Architecture §§12, 16, 18–19, Use Case Inventory §6 및 Workbench Surface Contract §§5, 8을 근거로 한다. 초기 Playground의 디자인 자산 조합 및 검증 목적을 유지한다.
+
+### 4.1. 공통 변경 계약
+
+대상 Composition Document의 현재 Block 구조와 요청 대상을 기준으로 변경 후보를 계산한다. Composition의 구조 규칙과 Pattern의 공개 Slot/Variant 계약을 재사용한다. 대상 존재, Identity 유일성, 단일 Root Container, 부모/자식 관계, 순환 방지 및 Slot 허용 관계를 검증한다. Presentation의 Action 활성화 및 DnD 사전 검사만으로 변경 검증을 대체하지 않는다.
+
+복수 Block에 대한 요청은 전체 변경 후보를 검증하고 모두 반영하거나 모두 거부한다. 유효한 일부 대상만 조용히 반영하지 않는다. 구조적 무결성 위반과 표현 참조 오류를 구분한다. 구조적으로 유효한 기존 표현 참조 오류는 보존한다. 변경에 필요한 Slot 등 구조 규칙을 확인할 수 없다면 해당 구조 변경은 거부한다. 미적 권장 조합을 강제하지 않으며 기술적 무효성과 필수 접근성 검증 실패는 정상적인 표현 결과로 판정하지 않는다.
+
+의미 있는 확정 편집은 문서 변경과 History 기록이 논리적으로 일치하도록 반영한다. 단일 구조 편집 및 복수 Block 편집은 각각 1 Transaction으로 기록한다. 연속 속성 입력은 기존 History 병합 정책을 따른다. Autosave는 500ms debounce를 적용한다. 저장 실패 시 편집 및 History를 유지하고 실패 상태를 제공한다. 거부 및 No-op은 §1.2를 따른다.
+
+Theme Document, Library 원본, A/B 비교 조건을 직접 변경하지 않는다. 양쪽 Preview는 동일한 변경 결과를 독립 평가 조건에서 소비한다. Selection은 문서 정본 및 History와 분리하여 §4.4의 정합성 정책을 따른다.
+
+### 4.2. 개별 Mutation Shapes
+
+아래 작업에는 §4.1의 공통 계약을 적용한다. History 변경은 의미 있는 확정 편집의 공통 Write Set에 포함한다.
+
+| Mutation | Read Set | Decision Set | Write Set | Atomicity |
+| --- | --- | --- | --- | --- |
+| AddBlocks | 대상 부모/Slot/삽입 위치, 추가할 Block 정의 및 하위 구조 | 신규 Identity, 삽입 위치 및 구조/Slot 유효성 | 신규 Block 및 하위 구조, 대상 자식 순서 | 요청된 전체 Block 삽입 |
+| ChangeBlockConfiguration | 대상 Block, 현재 속성 및 Layout, 관련 정의 | 대상별 변경 가능 속성 및 구조 유효성 | 지정 Block 속성 및 Layout 구성 | 전체 요청 속성 변경; 기존 Identity와 하위 구조 유지 |
+| ChangeBlockVariant | 대상 UiPatternBlock, Recipe 및 Variant Axis/Preset 정의 | 해당 Recipe의 축/값 및 조합 규칙, 구조 제약과 표현 진단 구분 | 지정 Block의 Variant 구성 | 전체 Variant 변경; 기존 Identity와 하위 구조 유지 |
+| MoveBlocks | 대상 Block, 원본 부모/Slot/순서, 목적 위치 | Root 및 순환 방지, 대상 정규화, 목적 Slot 및 최종 구조 검증 | 원본 및 목적 부모의 자식 관계와 순서 | 전체 이동; 모든 기존 Block Identity 유지 |
+| DuplicateBlocks | 대상 Block 및 하위 구조, 내부/외부 참조, 원본 위치 | 복제 대상 정규화, 신규 Identity, 참조 갱신 및 삽입 유효성 | 신규 하위 구조 및 해당 부모/Slot의 자식 순서 | 전체 복제 및 참조 갱신 |
+| DeleteBlocks | 대상 Block 및 하위 구조, 부모 관계 및 관련 참조 | Root 보호, 대상 정규화, 삭제 후 구조 검증 | 대상 및 하위 구조 제거, 부모 자식 관계 정리 | 전체 삭제 |
+| WrapBlocks | 동일 부모/Slot의 대상 Block 및 순서, 신규 Container 구성 | 연속된 형제 범위, 신규 Container/Slot 허용 및 최종 구조 검증 | 신규 Container, 기존 부모 자식 순서, 대상 Block의 부모 관계 | Container 생성 및 전체 재배치 |
+| UnwrapBlocks | 대상 Container, 부모/Slot, 자식 순서 | Root 보호, Container 유형, 대상 간 중첩 여부, 상위 Slot 허용 및 최종 구조 검증 | 대상 Container 제거, 자식의 상위 부모 관계와 순서 | 전체 Container 해제 및 자식 재배치 |
+
+| Mutation | Execution & Follow-up | Failure Handling |
+| --- | --- | --- |
+| AddBlocks | 공통 실행; 추가된 최상위 Block 선택 | 위치/Slot 또는 구조 위반 시 추가 전체 거부 |
+| ChangeBlockConfiguration | 공통 실행; 기존 선택 유지 | 허용되지 않는 속성/구조 변경 거부; 하위 Block 임의 제거 금지 |
+| ChangeBlockVariant | 공통 실행; 기존 선택 유지 및 표현 재평가 | 정의되지 않은 축/값 등 구조 위반 거부; 표현상 무효성은 기존 진단 계약 적용; Slot 위반을 자식 삭제로 해결하지 않음 |
+| MoveBlocks | 공통 실행; 이동 대상 선택 유지 | 유효하지 않은 목적지 및 순환 발생 시 전체 거부; 동일 위치/순서 No-op |
+| DuplicateBlocks | 공통 실행; 신규 복제 Block 선택 | 복제 또는 참조 갱신 실패 시 원본 보존 및 전체 거부 |
+| DeleteBlocks | 공통 실행; 삭제된 선택 및 검사 대상 정리 | Root 또는 결과 구조 위반 시 전체 거부 |
+| WrapBlocks | 공통 실행; 신규 Container 선택 | 비연속/상이한 부모 또는 Slot 위반 시 전체 거부 |
+| UnwrapBlocks | 공통 실행; 상위로 이동한 자식 선택 | Root/중첩 대상/Slot 위반 시 전체 거부; 자식 임의 삭제 금지 |
+
+### 4.3. Identity, 대상 정규화 및 구조 변경
+
+- Add/Duplicate는 새로 생성되는 모든 Block에 신규 Identity를 부여한다. 복제하는 전체 대상 집합의 기존 ID와 신규 ID의 대응을 기준으로 복제 집합 내부 참조를 갱신한다. 복제 범위 밖의 유효한 기존 Block 참조 및 Library/Theme 참조는 유지한다. 문서 간 복사는 도입하지 않는다.
+- Move, Duplicate, Delete는 중복 대상 ID를 제거하고 선택 대상에 조상이 포함되면 그 하위 선택을 별도 작업 대상으로 중복 처리하지 않는다. 존재하지 않는 요청 대상은 조용히 제외하지 않는다. 복수 이동은 원본 문서의 구조적 순서를 유지하며 목적 위치는 원본 제거 이후의 최종 구조를 기준으로 일관되게 판단한다.
+- Duplicate는 각 최상위 원본 바로 뒤에 해당 복제본을 삽입한다. 복제 순서는 원본 문서 순서를 기준으로 결정한다.
+- Root는 삭제, 이동, 복제, Wrap 및 Unwrap의 대상이 될 수 없다. Root의 허용된 Layout/구성 변경 및 자식 추가는 가능하다.
+- Wrap은 동일 부모의 동일 Slot 또는 자식 목록에서 연속된 형제 Block만 대상으로 한다. 신규 Container는 선택 범위의 기존 위치를 차지하며 자식 순서와 Identity를 보존한다.
+- Unwrap은 Root가 아닌 Container를 대상으로 한다. 서로 조상/하위 관계인 Container의 동시 Unwrap은 초기 범위에서 거부한다. 각 Container의 기존 위치에 자식을 순서대로 배치하며 자식 Identity를 보존한다. 빈 Container의 Unwrap은 해당 Container 제거로 처리한다.
+- 구조적으로 필요한 참조의 무결성을 해치는 삭제/해제/이동은 거부한다. 표현 참조 오류는 기존 정책에 따라 보존 및 진단한다. 실제 참조 유형별 세부 검증은 Domain 모델의 공개 계약에서 정의하며 범용 참조 그래프 엔진을 선제 도입하지 않는다.
+
+### 4.4. Selection 및 일시적 상태 정합성
+
+Canvas와 Structure Tree는 하나의 Selection을 공유한다. Mutation 성공 이후 Add/Duplicate는 신규 최상위 Block, Wrap은 신규 Container, Unwrap은 상위로 이동한 자식을 선택하는 기본 UX를 적용한다. Move 및 속성/Variant 변경은 유효한 기존 선택을 유지한다. Delete는 제거된 Block 및 하위 Block을 Selection에서 제외하며 남은 선택이 없으면 선택을 해제한다. Selection anchor와 검사 대상이 더 이상 유효하지 않으면 정리한다.
+
+Selection 갱신은 성공한 변경 결과에 대한 명시적 Presentation 상태 조정이며 문서 정본 또는 History 기록에 포함하지 않는다. 실패 및 No-op에서는 기존 Selection을 유지한다. Undo/Redo 이후에도 존재하는 선택만 유지하며 삭제되거나 복원된 Block의 과거 선택 이력을 별도로 복원하지 않는다. Edit/Preview 전환 시 유효한 Edit Selection 복원이라는 기존 Surface 계약을 유지한다.
+
+### 4.5. 검증 및 후속 경계
+
+구조적 검증의 필수 사례는 Root 보호, 순환 이동, Slot 불허, 복수 변경 중 일부 실패, 복제 ID 충돌 및 내부 참조 갱신, Wrap/Unwrap 순서 보존, No-op, History 단위 및 Selection 정합성이다. 저장 실패는 편집 실패와 구분한다.
+
+자율 결정한 세부 정책은 대상 정규화, 결정적 순서, Root 구조 변경 보호, 신규 Identity, 중첩 Unwrap 제한 및 변경 후 Selection 기본 동작이다. 기존 기능 범위를 확대하지 않는다. 구체적 Block Schema, ID 생성 방식, 참조 유형, 명령 입력 형식, 상태 소유 위치 및 UI Focus 처리는 후속 설계 대상으로 유지한다.
+
+## 5. 후속 검토 순서
 
 Use Case Inventory의 25개 Mutation을 Document Lifecycle, Theme Authoring, Composition Authoring, Evaluation, History 및 Portability 순으로 분석한다. 개별 계약 및 미확정 제품 정책은 사용자와 합의 후 반영한다. State Ownership, Application Public API 및 Runtime의 상세 계약은 후속 정본에서 결정한다.
