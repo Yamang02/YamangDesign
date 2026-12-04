@@ -1,6 +1,6 @@
 # Mutation Shapes
 
-- 상태: 분석 기준, Document Lifecycle, Theme Authoring 및 Composition Authoring의 20개 Mutation 계약 확정 (2026-12-04); 나머지 Mutation 계약은 순차 검토 대상. 구현 승인 아님.
+- 상태: 분석 기준 및 Use Case Inventory의 25개 Mutation 논리 계약 확정 (2026-12-04; 위임된 세부 설계 포함); State Ownership / Application Public API / Runtime의 후속 상세 설계 대상 유지. 구현 승인 아님.
 - 근거: [Development Architecture](architecture.md) §§3, 12, 18–22, [Use Case Inventory](use-case-inventory.md), [Product Behavior](../product/behavior.md), [Product Constraints](../product/constraints.md).
 
 ## 1. 분석 기준
@@ -250,6 +250,101 @@ Selection 갱신은 성공한 변경 결과에 대한 명시적 Presentation 상
 
 자율 결정한 세부 정책은 대상 정규화, 결정적 순서, Root 구조 변경 보호, 신규 Identity, 중첩 Unwrap 제한 및 변경 후 Selection 기본 동작이다. 기존 기능 범위를 확대하지 않는다. 구체적 Block Schema, ID 생성 방식, 참조 유형, 명령 입력 형식, 상태 소유 위치 및 UI Focus 처리는 후속 설계 대상으로 유지한다.
 
-## 5. 후속 검토 순서
+## 5. Evaluation (확정, 2026-12-04; 위임된 세부 설계)
 
-Use Case Inventory의 25개 Mutation을 Document Lifecycle, Theme Authoring, Composition Authoring, Evaluation, History 및 Portability 순으로 분석한다. 개별 계약 및 미확정 제품 정책은 사용자와 합의 후 반영한다. State Ownership, Application Public API 및 Runtime의 상세 계약은 후속 정본에서 결정한다.
+Product Behavior/Constraints §6, Architecture §§22–25, Use Case Inventory §7 및 Workbench Surface Contract §6을 따른다.
+
+| Mutation | Read Set | Decision Set | Write Set | Atomicity |
+| --- | --- | --- | --- | --- |
+| ApplyPreviewTheme | 대상 Scope와 평가 맥락, 현재 Theme 선택, 요청 Theme 정의/참조 | 대상 Scope 및 선택 계약 검증; No-op 판단; 구조적으로 유효한 표현 참조 오류와 변경 거부 조건 구분 | 지정 Scope의 Theme 선택 조건 | 명시적으로 요청한 대상 Scope 전체의 선택 변경 |
+| ChangePreviewCondition | 대상 Scope의 현재 조건, 요청 조건, 관련 표현 계약 | Mode/Density/Logical Viewport/Local Override의 대상별 허용 조건 및 No-op 판단 | 지정 Scope의 요청 표현 조건 | 명시적으로 요청한 조건 변경 전체 |
+
+| Mutation | Execution & Follow-up | Failure Handling |
+| --- | --- | --- |
+| ApplyPreviewTheme | 변경된 조건으로 Resolution 및 선언적 렌더링; Composition에 귀속된 비교 설정이면 저장 요청 | 허용되지 않는 대상/구조 변경은 전체 거부; 유효한 조건 변경 후 Resolution 실패는 조건을 보존하고 진단 및 이전 유효 Preview 정책 적용 |
+| ChangePreviewCondition | 변경된 조건을 소비하는 해석/렌더링/검사 계약 갱신; Composition에 귀속된 비교 설정이면 저장 요청 | 허용되지 않는 조건 변경은 전체 거부; Resolution 실패 및 실제 검사 실패를 구분하고 현재 조건과 이전 결과를 혼동하지 않음 |
+
+### 5.1. Scope 및 평가 결과 정합성
+
+Scope는 평가 맥락(대상 문서 또는 Library Specimen 등)과 해당 표현 Scope를 구분하는 안정적 논리 Identity를 사용한다. A/B는 동일 Composition을 참조하며 조건과 결과를 독립 관리한다. A/B 동시 적용을 명시적으로 요청한 경우 전체 조건 변경을 원자적으로 반영한다. Shell이나 다른 Scope로 암묵적으로 전파하지 않는다. Split/Switch는 변경 대상이 아니다.
+
+현재 해석 결과는 문서 및 조건에서 파생되며 별도의 편집 정본이 아니다. 이전 유효 Preview는 동일 평가 맥락 및 Scope에서만 일시적으로 보존한다. 문서/Specimen 등 평가 대상의 교체 또는 Scope 종료 시 이전 결과를 재사용하지 않는다. 같은 맥락의 조건 변경은 기존 유효 결과를 실패 표시와 함께 유지할 수 있다. 이전 결과의 적용 조건 및 현재 실패 상태를 구분한다. 현재 해석이 성공하면 해당 Scope의 마지막 유효 결과를 갱신한다.
+
+검사 결과는 검사 대상, Scope, 실제 렌더링 상태 및 조건과 대응해야 한다. 문서/조건/대상 변경으로 기존 검사 결과가 현재 상태에 대응하지 않으면 무효화하거나 이전 결과로 명시한다. 비동기 실행의 늦은 결과를 현재 결과로 반영하지 않는다. 자동 재검사 시점, 실행 식별 및 캐시 구현은 Runtime에서 결정한다. GetEvaluationResult는 읽기 계약, InspectTarget은 실제 브라우저 검사 실행 계약으로 유지한다.
+
+### 5.2. 저장 및 실패 경계
+
+Composition의 A/B 비교 조건만 Composition에 귀속되는 영속 평가 설정으로 관리한다. Library 및 기타 일시적 Scope의 평가 조건을 별도 영속 문서로 만들지 않는다. 비교 설정 변경은 문서 편집 History에서 제외하며 기존 저장 요청 및 정합성 정책을 활용한다. 저장 실패 시 변경된 비교 설정을 보존하고 실패 상태를 제공한다. 물리 저장 단위와 파일 교환의 세부 계약은 State Ownership 및 Portability 상세 설계에서 결정한다. 평가 결과, 검사 결과, Selection 및 실제 UI interaction 상태는 저장하지 않는다.
+
+## 6. History (확정, 2026-12-04; 위임된 세부 설계)
+
+Product Behavior/Constraints §§5.1–5.2, Architecture §§18–19, Use Case Inventory §8 및 Workbench Surface Contract §7.2를 따른다.
+
+| Mutation | Read Set | Decision Set | Write Set | Atomicity |
+| --- | --- | --- | --- | --- |
+| UndoEdit | 현재 활성 문서, 현재 편집 상태, Undo 가능한 Transaction 및 History 위치 | 현재 문서의 이력인지 확인; 해당 변경의 역적용 및 결과 구조 검증 | 해당 문서의 편집 내용과 History 위치 | 하나의 Transaction 전체 취소 및 History 이동 |
+| RedoEdit | 현재 활성 문서, 현재 편집 상태, Redo 가능한 Transaction 및 History 위치 | 현재 문서의 이력인지 확인; 해당 변경의 재적용 및 결과 구조 검증 | 해당 문서의 편집 내용과 History 위치 | 하나의 Transaction 전체 복원 및 History 이동 |
+
+| Mutation | Execution & Follow-up | Failure Handling |
+| --- | --- | --- |
+| UndoEdit | Autosave 요청, 파생 결과 갱신 및 유효한 Selection 정리; 별도 History 항목 생성 금지 | 적용 불가 또는 구조 위반 시 문서와 History 유지; 저장 실패는 편집 취소 실패와 구분 |
+| RedoEdit | Autosave 요청, 파생 결과 갱신 및 유효한 Selection 정리; 별도 History 항목 생성 금지 | 적용 불가 또는 구조 위반 시 문서와 History 유지; 저장 실패는 편집 복원 실패와 구분 |
+
+### 6.1. 기록과 병합 경계
+
+현재 열린 문서의 in-memory History만 유지하며 최대 100 Transaction으로 제한한다. 한도를 넘으면 가장 오래된 이력을 제거한다. Undo 후 의미 있는 신규 확정 편집이 발생하면 해당 Redo 분기를 제거한다. 실패, No-op, 이름 변경, 평가 조건 변경, 저장 및 UI 조작은 Redo 분기를 제거하지 않는다.
+
+Slider/Color의 연속 조작은 조작 완료 시 하나의 Transaction으로 기록한다. 텍스트 등 연속 입력 병합은 동일 문서, 동일 필드 및 동일 편집 맥락의 연속된 변경에 한정한다. 다른 편집 행동, Undo/Redo, 작업 문서 전환 또는 명시적 편집 종료로 병합 경계를 끊는다. 구체적 시간 기준과 미확정 Control 입력의 Commit/Cancel 정합성은 후속 State Ownership/Runtime에서 결정한다. History 병합 시간과 Autosave debounce를 동일한 실행 경계로 간주하지 않는다.
+
+Undo/Redo는 편집 대상 값 및 구조만 취소/복원한다. Document Identity, 이름, A/B 평가 조건, 저장 상태 및 UI Selection을 이전 편집 시점의 값으로 덮어쓰지 않는다. 복원되는 Block의 Identity는 해당 편집 변경의 취소/복원 의미에 따라 보존한다. 구조적 검증 및 표현 참조 오류 허용 정책은 동일하게 적용한다. 전환/종료/새로고침/활성 문서 Import 교체 완료 시 History를 초기화한다. 물리 자료구조와 구체적인 변경 전후 표현은 후속 설계 대상이다.
+
+## 7. Portability (확정, 2026-12-04; 위임된 세부 설계)
+
+Product Behavior/Constraints §§5–5.4, Architecture §§17, 20–21 및 Use Case Inventory §10을 따른다.
+
+### 7.1. ImportDocument
+
+| 항목 | 계약 |
+| --- | --- |
+| Read Set | 외부 작업 파일, 지원 Schema/Migration 계약, 관련 디자인 정의, 기존 문서 Identity 및 충돌 대상의 현재 작업/저장 상태 |
+| Decision Set | 파싱, Version 검사, 승인된 Migration, 구조 검증 및 표현 참조 진단; ID 충돌 시 명시적 신규 생성/교체 선택; 교체 대상의 문서 종류 및 저장 정합성 확인 |
+| Write Set | 신규 또는 명시적 교체 대상 Document 및 해당 문서에 귀속되는 영속 평가 설정; 활성 대상 교체 성공 시 현재 작업 상태 교체 및 History 초기화 |
+| Atomicity | 검증된 문서의 완전한 신규 생성 또는 교체; 영속 실행 성공 후 일관된 작업 상태 반영 |
+| Execution & Follow-up | Debounce 없이 즉시 저장; 교체 대상의 대기/진행 저장을 조정하여 이전 상태가 다시 저장되지 않게 함; 활성 교체 성공 시 관련 평가/Selection 정합성 갱신 |
+| Failure Handling | 파싱/Version/구조 오류, 취소 및 저장 실패 시 기존 문서와 History 및 원본 파일 보존; 표현 참조 오류는 허용 및 진단 |
+
+신규 생성은 CreateDocument의 저장 및 활성화 분리 정책을 재사용한다. 충돌하지 않는 Import 문서의 Identity는 보존한다. 신규 ID를 선택한 경우 새 Document Identity를 부여하고 변경된 Identity에 대한 내부 참조만 필요한 범위에서 갱신한다. 외부 Theme/Library 참조를 임의 수정하지 않는다. 기존 문서 교체는 같은 문서 종류의 명시적 대상에 한정한다. 다른 종류의 Identity 충돌은 신규 생성으로 해소할 수 있으며 암묵적으로 종류를 교체하지 않는다.
+
+활성 문서 교체는 기존 작업 내용을 덮어쓰는 행동임을 명시적으로 확인한다. 저장되지 않은 변경의 폐기는 별도 명시적 동의 없이 수행하지 않는다. 대상의 추가 편집과 중복 교체 요청을 실행 중 제한한다. 교체 실패/취소 시 기존 문서 및 History를 유지하고 필요한 저장 작업을 다시 조정한다. 이전 비동기 저장이 교체 완료 문서를 덮어쓰지 않게 한다. 구체적 저장 취소 및 직렬화 방식은 Runtime에서 결정한다.
+
+활성 문서 교체는 기존 활성 Identity의 작업 원본을 교체하는 것이며 새 Preview Theme 적용을 의미하지 않는다. 해당 문서를 소비하는 Scope는 기존 명시적 선택 조건을 유지하고 새로운 문서 내용을 해석한다. Composition에 귀속된 평가 설정의 복원 및 파일 교환 범위는 후속 State Ownership/Portability 계약에서 결정한다. 비활성 문서의 Import는 기존 활성 문서 및 History를 변경하지 않는다.
+
+ExportDocument와 ExportDesign은 Runtime Operation으로 유지한다. 현재 작업 원본의 파일 산출과 현재 유효한 디자인 해석 결과의 산출을 구분한다. 저장 성공을 Export의 전제 조건으로 추가하지 않는다. 지원 Design Export 형식 및 Composition 외부 산출물의 제공 범위는 별도 설계 대상으로 유지한다.
+
+## 8. 변경 및 실행 경계 검토 (2026-12-04)
+
+| 책임 영역 | Mutation 수 | 정본 |
+| --- | ---: | --- |
+| Document Lifecycle | 6 | §2 |
+| Theme Authoring | 6 | §3 |
+| Composition Authoring | 8 | §4 |
+| Evaluation | 2 | §5 |
+| History | 2 | §6 |
+| Portability | 1 | §7 |
+| 합계 | 25 | |
+
+의미 있는 작업에 대한 Use Case Inventory의 25개 Mutation을 모두 대응시킨다. 추가 Mutation 또는 중복 제거가 필요한 책임은 확인되지 않았다. SaveDocument, ExportDocument, ExportDesign, InspectTarget은 Runtime Operation으로 유지하며 5개 Query 및 기존 읽기 계약을 유지한다. Foundation 생성/Resolution/구조 검증은 Domain 순수 규칙을 재사용한다. Selection, Split/Switch 등 Presentation Action은 독립 Mutation ID를 추가하지 않는다.
+
+### 8.1. Library 전달 및 실행 조합
+
+Library → Workbench의 신규 문서 전달은 필요한 초기 구성을 하나의 유효한 신규 문서로 구성하여 CreateDocument의 생성 원자성을 재사용한다. 기존 문서 전달은 해당 Authoring 변경 계약을 사용한다. 하나의 전달 행동에서 복수 설정/Block 변경이 필요할 경우 각 변경 규칙을 적용한 전체 후보를 검증하고 하나의 의미 있는 편집 및 History 경계로 반영한다. 부분 적용을 성공으로 처리하지 않는다. 전달 대상 및 덮어쓰기 범위는 명시적 선택을 따른다. 범용 조합 실행 Framework 및 신규 Transfer Use Case는 도입하지 않는다. 구체적인 Payload와 복합 호출 계약은 Application Public API에서 결정한다.
+
+### 8.2. 후속 설계 경계 및 검증 기준
+
+- State Ownership: 문서 편집 정본, 미확정 Control 입력, 활성 작업 맥락, History, 저장 상태, 평가 조건/결과, Selection 및 Presentation 상태의 단일 소유권과 읽기/쓰기 권한. 비교 설정의 논리적 귀속 및 저장/파일 교환 경계.
+- Application Public API: 입력 및 결과 계약, 대상 식별, 공통 읽기 상태, Library 전달 조합 및 실패 전달.
+- Runtime: 저장 식별 및 최신 상태 정합성, 전환/종료/삭제/Import 교체 실행 순서, 실패 복구, 연속 입력 Commit/Cancel 및 History 병합, 검사 결과 식별 및 갱신.
+- 후속 Domain/Physical Architecture: 구체적인 Block/Theme Schema, 참조 종류, 지원 Migration 및 저장 구현.
+- 별도 제품 범위 결정: Design Export 지원 형식 및 Composition 외부 산출물 범위.
+
+이번 설계는 논리적 변경 계약의 대응 검토이며 실제 Runtime 구현이나 테스트 통과를 의미하지 않는다. 기존 정책과 모순되지 않는 세부 실행 규칙은 위임된 설계 권한에 따라 결정했다. 새로운 기능 범위 및 Architecture 원칙 변경은 승인하지 않는다.
