@@ -27,9 +27,9 @@
 - Explicit Mutation: 의미 있는 사용자 행동은 공개 Application Use Case를 통해 처리한다. 순수 파생 계산 및 단순 UI 상태를 무조건 Use Case로 만들지 않는다.
 - Single Ownership: 상태 정본과 변경 권한을 명시한다.
 - Declarative Rendering: 렌더링 생명주기에 저장, History, 검증 및 파생 갱신의 실행 의미를 결합하지 않는다.
-- Effect Default Deny: 일반 Page/Feature/Component/Hook 및 Library의 useEffect, useLayoutEffect, useInsertionEffect 사용과 우회를 금지한다. 승인된 최소 Runtime 내부 예외만 허용한다.
+- Effect Prohibited (2026-12-04): Research Lab의 승인된 면제 경계 밖에서는 React의 useEffect, useLayoutEffect, useInsertionEffect 사용 및 우회를 금지한다. 일반 Page/Feature/Component/Hook, Library 및 Runtime 내부에 예외를 부여하지 않는다. 불가피한 사례가 실제로 확인된 경우에만 별도 Architecture 변경 합의를 요구한다. React Effect 금지는 명시적인 Application/Runtime의 외부 실행(Side Effect) 금지를 의미하지 않는다.
 - Public API First: 일반 Agent는 승인된 공개 계약을 소비한다. 내부 변경 및 공통 계약 변경은 별도 승인 대상이다.
-- Enforcement: 정적 검사와 CI로 위 정책을 강제한다. 구체적인 검사 구현은 후속 설계에서 결정한다.
+- Enforcement: 정적 검사와 CI로 위 정책을 강제한다. React Effect 금지는 ESLint error 및 필요한 추가 정적 검사로 차단한다. 직접 import/call, alias, namespace/default import를 통한 접근, re-export, Custom Hook/wrapper 및 lint disable 등 우회 경로도 검증한다. CI는 위반 시 실패해야 한다. Runtime 예외 allowlist를 선제 도입하지 않으며 Research Lab 전용 경계만 기존 면제 정책을 따른다. 구체적 검사 구현과 검증 fixture는 후속 Architecture Enforcement에서 결정한다.
 
 ## 4. Research Lab (합의)
 

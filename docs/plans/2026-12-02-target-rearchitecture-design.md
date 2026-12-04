@@ -34,9 +34,9 @@ E33의 이전 Phase 계획으로 추가 구현을 진행하지 않는다. 기존
 - Explicit Mutation: 의미 있는 사용자 행동은 소유 Domain의 공개 Application Use Case로 실행한다. 파생 계산 및 단순 UI 상태를 불필요하게 Use Case로 승격하지 않는다.
 - Single Ownership: authoritative state와 변경 권한의 소유자를 정의한다. React state/ref의 중복 정본, 임의 persistence write를 허용하지 않는다.
 - Declarative Rendering: 화면은 상태를 읽고 사용자 의도를 전달한다. 저장·History·검증·파생 갱신의 실행 의미를 React lifecycle에 종속시키지 않는다.
-- Effect Default Deny: Library와 일반 Page/Feature/Component/Custom Hook에서 useEffect, useLayoutEffect, useInsertionEffect 직접 사용 및 우회를 금지한다. 불가피한 최소 Runtime 내부 경계만 명시 승인된 allowlist로 허용한다. 범용 Effect wrapper를 공개하지 않는다.
+- Effect Prohibited (2026-12-04 후속 합의): Research Lab 면제 경계 밖의 Library, 일반 제품 코드 및 Runtime 내부에서 React의 useEffect, useLayoutEffect, useInsertionEffect 사용 및 우회를 금지한다. Runtime 예외 allowlist를 선제 도입하지 않는다. 불가피한 사례가 실제 확인될 때만 별도 Architecture 변경 합의를 요구한다. 명시적 Application/Runtime 외부 실행은 허용한다. 정본은 [Development Architecture §3](../dev/architecture.md)을 따른다.
 - Public API First: 일반 구현 Agent는 승인된 공개 API를 소비한다. 소유 모듈 내부 변경, 예외 등록, 공통 계약 변경은 별도 권한과 승인을 요구한다.
-- Enforcement: 문서/Skill뿐 아니라 정적 검사와 CI에서 의존 경계 및 Effect 금지를 강제한다. alias, namespace, re-export, lint disable 우회 방지와 실제 검사 방식을 후속 설계한다.
+- Enforcement: 문서/Skill뿐 아니라 정적 검사와 CI에서 의존 경계 및 Effect 금지를 강제한다. ESLint error와 필요한 추가 정적 검사로 alias, namespace/default import, re-export, wrapper, lint disable 등 우회를 차단하며 위반 시 CI가 실패하도록 한다. 실제 검사 구현은 후속 Architecture Enforcement에서 결정한다.
 
 ## 3.1. Research / Lab 독립 경계 (합의, 2026-12-02)
 
