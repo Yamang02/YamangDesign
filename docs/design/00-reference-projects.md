@@ -16,7 +16,7 @@ YamangDesign는 **디자인 시스템 POC의 소스 오브 트루스**이고, �
 | 주제 | YamangDesign | vibe_boilerplate |
 |------|----------------|------------------|
 | `--ds-*` / `--ui-*` 토큰, 팔레트·테마 파이프라인 | **정의·검증의 기준** | 앱은 필요 시 동일 변수명으로 주입·소비 |
-| 컴포넌트 폴더 패턴 (`*.module.css`, types 분리) | [ARCHITECTURE.md](./ARCHITECTURE.md), [yamang-design-stack](../../.cursor/skills/yamang-design-stack/SKILL.md) | `apps/frontend` 등은 **역할별 `src/`** (예: `routes/`, `pages/`, `components/`) — 구조는 다를 수 있음 |
+| 컴포넌트 폴더 패턴 (`*.module.css`, types 분리) | [ARCHITECTURE.md](./ARCHITECTURE.md), [yamang-design-stack](../../.agents/skills/yamang-design-stack/SKILL.md) | `apps/frontend` 등은 **역할별 `src/`** (예: `routes/`, `pages/`, `components/`) — 구조는 다를 수 있음 |
 | 에이전트 스킬·`AGENTS.md`·에픽 생명주기 | 일부 스킬이 vibe_boilerplate **E26 등에서 포팅**됨 ([AGENTS.md](../../AGENTS.md)) | 스킬·워크플로 **원천 저장소**로 삼을 수 있음 |
 | 백엔드·DB·배포 | 없음 | `apps/backend`, `docs/epic/` 등 |
 

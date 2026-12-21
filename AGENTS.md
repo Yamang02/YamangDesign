@@ -1,28 +1,22 @@
 # Agent Instructions
 
-## Skills
+## Agent skills
 
-- **Source of truth:** `.cursor/skills/<name>/SKILL.md` in this repo.
-- **Common skills:** Ported from `vibe_boilerplate@E26`. Each file has `source:` metadata for traceability.
-- **Project-specific skills:** `yamang-design-stack`, `yamang-art-page-workflow`.
+- 공통 스킬은 YamangAgentSkill에서 설치해 커밋한 사본이다. 출처와 목록은 `.agents/skills/`와 `.claude/skills/`의 `yamang-agent-skill.json`에 있다.
+- 설치된 사본과 `agent-workflow/`는 직접 고치지 않는다. 원본을 고친 뒤 다시 설치한다. `node agent-workflow/scripts/install-skills.mjs --check`가 임의 수정을 검사한다.
+- 목록에 없는 프로젝트 전용 스킬(`yamang-design-stack`, `yamang-craft`, `yamang-art-page-workflow`, `local-sonarqube-agent-workflow`)은 이 저장소에서 고친다. `.agents/skills/`와 `.claude/skills/`의 내용을 같게 유지한다.
+- 스킬은 `description`이 현재 작업과 직접 맞을 때만 읽는다. 전체를 미리 읽지 않는다.
+- `ep`·`br`·`rv`·`imp`·`pm`·`co`는 사용자가 명시적으로 호출할 때만 쓴다. 이 저장소의 경로·검증 명령·정책은 `agent-workflow.config.json`이 소유한다.
+- `/imp` 요청에는 검증된 변경의 커밋이 포함된다. Push·병합·브랜치 생성은 별도 승인이 필요하다.
+- 경로·명령·코딩 규칙은 이 문서와 아래 문서가 스킬보다 우선한다. 작업 절차가 충돌하면 임의로 고르지 않고 사용자에게 알린다.
 
-## Exclusivity
+## 문서
 
-- Prefer **only** this tree's skills for the workspace. If you also attach other global or per-project skill folders, overlapping `description` triggers can fire twice — disable duplicates in your editor settings.
-
-## Suggested Routing
-
-1. Start turns with **`basis-skill-gate`** (invoke or follow its rules).
-2. Epic / Phase / archive docs → **`epic-lifecycle`**.
-3. **Project conventions** (styling, tokens, components, path aliases) → **`yamang-design-stack`**.
-4. Code by stack → `typescript-stack`, `react-stack` as applicable.
-5. Behavior-preserving refactor → `refactoring-workflow`.
-6. Local SonarQube analysis, triage, re-analysis → `local-sonarqube-agent-workflow`; pair with `evidence-before-completion` and `request-code-review` as needed.
-7. Security by development stage:
-   - Implementation → `secure-coding-checklist`
-   - Review / pre-merge → `security-review` (pair with `request-code-review`)
-8. Art gallery pages → `yamang-art-page-workflow`.
-9. See **`epic-lifecycle`** optional routing table for the rest of the workflow skills.
+- 제품 의미와 행동: `docs/product/`
+- 기술 구조와 규칙: [docs/dev/architecture.md](docs/dev/architecture.md)와 `docs/dev/`
+- 디자인 시스템: `docs/design/`
+- 코딩 규칙: [docs/process/CODING_CONVENTIONS.md](docs/process/CODING_CONVENTIONS.md)
+- 진행 중인 작업: `docs/epic/`, 보류한 문제: [docs/backlog.md](docs/backlog.md)
 
 ## 프로젝트 규모
 

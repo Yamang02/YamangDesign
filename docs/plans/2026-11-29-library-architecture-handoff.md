@@ -141,7 +141,7 @@ Governance 상위 정책 합의를 완료했다.
 
 ## 5. 협업 규칙
 
-- 새 세션에서 먼저 `.cursor/skills/basis-skill-gate/SKILL.md`, `.cursor/skills/creative-design-brainstorm/SKILL.md`를 확인하고 브랜치 HEAD 및 위 문서를 읽는다.
+- 새 세션에서 먼저 `AGENTS.md`, `.agents/skills/creative-design-brainstorm/SKILL.md`를 확인하고 브랜치 HEAD 및 위 문서를 읽는다.
 - 합의된 정책은 다시 승인받지 않는다. 실제 근거로 충돌 또는 문제가 발견되면 해당 안건만 재논의한다.
 - 의미 있는 설계 안건을 묶어서 대안과 추천을 간결하게 제시하고 사용자와 논의한다. 검토안과 합의를 분리한다.
 - 과도한 분류, 중복 Alias, 미적 제약, 전수 조합 구현을 피한다. 생성 가능성과 소비자 선택의 자유를 보존한다.

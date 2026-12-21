@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-workflow/report.v1.json",
+  "title": "agent-workflow report v1",
+  "description": "What a worker did for one plan unit. Observed facts only; unobserved values are null.",
+  "type": "object",
+  "required": ["schema", "unit", "state", "rev", "accept", "files", "checks"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "agent-workflow.report/v1" },
+    "unit": { "$ref": "#/$defs/unit" },
+    "state": { "enum": ["done", "partial", "blocked", "contract_change"] },
+    "rev": {
+      "type": "object",
+      "required": ["base", "result"],
+      "additionalProperties": false,
+      "properties": {
+        "base": { "type": ["string", "null"], "maxLength": 80 },
+        "result": { "type": ["string", "null"], "maxLength": 80 },
+        "workspace": { "type": ["string", "null"], "maxLength": 120 }
+      }
+    },
+    "accept": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "state"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "state": { "enum": ["met", "unmet", "unverified", "blocked"] },
+          "evidence": { "type": "array", "items": { "$ref": "#/$defs/ref" } },
+          "note": { "type": ["string", "null"], "maxLength": 200 }
+        }
+      }
+    },
+    "files": {
+      "type": "object",
+      "required": ["changed", "added", "removed"],
+      "additionalProperties": false,
+      "properties": {
+        "changed": { "type": "array", "items": { "$ref": "#/$defs/path" } },
+        "added": { "type": "array", "items": { "$ref": "#/$defs/path" } },
+        "removed": { "type": "array", "items": { "$ref": "#/$defs/path" } },
+        "outside_reservation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "why"],
+            "additionalProperties": false,
+            "properties": {
+              "path": { "$ref": "#/$defs/path" },
+              "why": { "$ref": "#/$defs/text" }
+            }
+          }
+        }
+      }
+    },
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["symbol", "change"],
+        "additionalProperties": false,
+        "properties": {
+          "symbol": { "$ref": "#/$defs/ref" },
+          "change": { "enum": ["added", "changed", "removed"] },
+          "before": { "type": ["string", "null"], "maxLength": 200 },
+          "after": { "type": ["string", "null"], "maxLength": 200 },
+          "callers_migrated": { "type": ["boolean", "null"] }
+        }
+      }
+    },
+    "ssot": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["doc", "delta"],
+        "additionalProperties": false,
+        "properties": {
+          "doc": { "$ref": "#/$defs/ref" },
+          "delta": { "enum": ["updated", "none", "needed"] },
+          "why": { "type": ["string", "null"], "maxLength": 200 }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["cmd", "exit"],
+        "additionalProperties": false,
+        "properties": {
+          "cmd": { "$ref": "#/$defs/text" },
+          "exit": { "type": ["integer", "null"] },
+          "rev": { "type": ["string", "null"], "maxLength": 80 },
+          "warn": { "type": ["string", "null"], "maxLength": 200 }
+        }
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "ask"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": ["decision", "premise", "dependency", "environment", "authority"] },
+          "ask": { "$ref": "#/$defs/text" },
+          "owner": { "type": ["string", "null"], "maxLength": 80 }
+        }
+      }
+    },
+    "deviations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ref", "actual"],
+        "additionalProperties": false,
+        "properties": {
+          "ref": { "$ref": "#/$defs/ref" },
+          "actual": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "successor": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["to", "fact"],
+        "additionalProperties": false,
+        "properties": {
+          "to": { "type": "string", "pattern": "^P[0-9]{2,}$" },
+          "fact": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "backlog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item"],
+        "additionalProperties": false,
+        "properties": {
+          "item": { "$ref": "#/$defs/text" },
+          "at": { "type": "array", "items": { "$ref": "#/$defs/ref" } }
+        }
+      }
+    },
+    "review": {
+      "type": ["object", "null"],
+      "required": ["verdict", "by", "rev"],
+      "additionalProperties": false,
+      "properties": {
+        "verdict": { "enum": ["ACCEPT", "REVISE", "HOLD", "RELEASE"] },
+        "by": { "type": "string", "maxLength": 80 },
+        "rev": { "type": ["string", "null"], "maxLength": 80 },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/text" } }
+      }
+    }
+  },
+  "$defs": {
+    "unit": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(/P[0-9]{2,})?$", "maxLength": 120 },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$", "maxLength": 40 },
+    "text": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "ref": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "path": { "type": "string", "minLength": 1, "maxLength": 300 }
+  }
+}

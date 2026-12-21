@@ -289,7 +289,7 @@ const styles = {
 
 ## Art Reference Gallery
 
-`src/app/pages/art/**` 는 명화·스타일 재현용 **실험 구역**이다. 전역 Header/Footer는 DS·테마를 따르고, 페이지 내부는 그리드·간격·타이포는 토큰, **표면 색은 DS semantic 전면 적용 대상이 아니다**. 상세·리터럴 검사 예외는 [.cursor/skills/yamang-design-stack/SKILL.md](../../.cursor/skills/yamang-design-stack/SKILL.md) 를 본다.
+`src/app/pages/art/**` 는 명화·스타일 재현용 **실험 구역**이다. 전역 Header/Footer는 DS·테마를 따르고, 페이지 내부는 그리드·간격·타이포는 토큰, **표면 색은 DS semantic 전면 적용 대상이 아니다**. 상세·리터럴 검사 예외는 [.agents/skills/yamang-design-stack/SKILL.md](../../.agents/skills/yamang-design-stack/SKILL.md) 를 본다.
 
 ---
 

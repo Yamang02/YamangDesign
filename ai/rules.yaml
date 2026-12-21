@@ -1,6 +1,6 @@
 # AI Agent Policy - Single Source of Truth
 # 이 파일에서 .claudeignore, .cursorignore 등이 생성됨
-# 코딩 규칙은 .cursor/skills/yamang-design-stack/SKILL.md로 이관됨
+# 코딩 규칙은 .agents/skills/yamang-design-stack/SKILL.md로 이관됨
 
 ignore:
   # Build outputs
