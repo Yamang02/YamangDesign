@@ -140,10 +140,10 @@ app/ → shared/
 
 ## Reference
 
-- [docs/design/ARCHITECTURE.md](docs/design/ARCHITECTURE.md) — Art Reference Gallery 한 줄 요약 포함
-- [docs/design/18-token-naming-reference.md](docs/design/18-token-naming-reference.md)
-- [docs/design/17-token-3tier-reference.md](docs/design/17-token-3tier-reference.md)
-- [docs/design/19-new-token-checklist.md](docs/design/19-new-token-checklist.md)
+- [docs/design/ARCHITECTURE.md](../../../docs/design/ARCHITECTURE.md) — Art Reference Gallery 한 줄 요약 포함
+- [docs/design/18-token-naming-reference.md](../../../docs/design/18-token-naming-reference.md)
+- [docs/design/17-token-3tier-reference.md](../../../docs/design/17-token-3tier-reference.md)
+- [docs/design/19-new-token-checklist.md](../../../docs/design/19-new-token-checklist.md)
 
 ---
 

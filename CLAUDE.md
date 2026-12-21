@@ -1,5 +1,7 @@
 # YamangDesign — Claude Code
 
+작업 전에 [AGENTS.md](AGENTS.md)를 먼저 읽는다.
+
 ## Coding conventions
 
 Follow **[docs/process/CODING_CONVENTIONS.md](docs/process/CODING_CONVENTIONS.md)** before editing any source file.

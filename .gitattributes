@@ -1,0 +1,9 @@
+# YamangAgentSkill에서 설치한 파일은 GitHub diff에서 접는다.
+.agents/skills/** linguist-generated=true
+.claude/skills/** linguist-generated=true
+agent-workflow/** linguist-generated=true
+# 이 저장소가 소유하는 스킬은 접지 않는다.
+.agents/skills/yamang-*/** -linguist-generated
+.agents/skills/local-sonarqube-agent-workflow/** -linguist-generated
+.claude/skills/yamang-*/** -linguist-generated
+.claude/skills/local-sonarqube-agent-workflow/** -linguist-generated

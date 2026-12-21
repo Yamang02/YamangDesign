@@ -1,6 +1,6 @@
 # 신규 디자인 토큰 추가 체크리스트
 
-DS에 **새 CSS 변수** 또는 **팔레트/프리셋 값**을 넣을 때 한 번에 훑는 목록이다. 상세 규칙은 [yamang-design-stack](../../.cursor/skills/yamang-design-stack/SKILL.md), 네이밍은 [18-token-naming-reference](./18-token-naming-reference.md), 계층은 [03-token-architecture](./03-token-architecture.md)를 본다.
+DS에 **새 CSS 변수** 또는 **팔레트/프리셋 값**을 넣을 때 한 번에 훑는 목록이다. 상세 규칙은 [yamang-design-stack](../../.agents/skills/yamang-design-stack/SKILL.md), 네이밍은 [18-token-naming-reference](./18-token-naming-reference.md), 계층은 [03-token-architecture](./03-token-architecture.md)를 본다.
 
 ## 이름·계층
 
