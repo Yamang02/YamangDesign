@@ -1,0 +1,37 @@
+{
+  "schema": "agent-workflow.plan/v1",
+  "unit": "E000/P01",
+  "title": "Short title",
+  "goal": "One sentence outcome a reviewer can check.",
+  "after": [],
+  "gates": [],
+  "read": ["docs/path/to/ssot.md#section-anchor", "src/path/to/module.ts#ExportedSymbol"],
+  "owners": [
+    {
+      "responsibility": "What behavior or rule this unit creates, moves, or consumes",
+      "owner": "src/path/to/owner.ts#OwnerSymbol",
+      "ssot": "docs/path/to/ssot.md#section-anchor",
+      "consumers": [],
+      "gap": null
+    }
+  ],
+  "files": {
+    "edit": ["src/path/to/module.ts"],
+    "create": ["src/path/to/new/**"],
+    "exclusive": [],
+    "forbid_extra": false
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "after": [],
+      "outcome": "What exists when this task is done",
+      "accept": [
+        { "id": "T1.a", "text": "Checkable fact, e.g. symbol X is exported from Y" }
+      ]
+    }
+  ],
+  "checks": ["<exact command from config.checks>"],
+  "forbid": [],
+  "successor_expects": []
+}

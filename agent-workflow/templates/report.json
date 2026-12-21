@@ -1,0 +1,22 @@
+{
+  "schema": "agent-workflow.report/v1",
+  "unit": "E000/P01",
+  "state": "done",
+  "rev": { "base": "<rev>", "result": "<rev>", "workspace": null },
+  "accept": [
+    { "id": "T1.a", "state": "met", "evidence": ["src/path/to/module.ts#ExportedSymbol"], "note": null }
+  ],
+  "files": {
+    "changed": ["src/path/to/module.ts"],
+    "added": [],
+    "removed": [],
+    "outside_reservation": []
+  },
+  "contracts": [],
+  "ssot": [{ "doc": "docs/path/to/ssot.md#section-anchor", "delta": "none", "why": null }],
+  "checks": [{ "cmd": "<exact command from config.checks>", "exit": 0, "rev": "<rev>", "warn": null }],
+  "blockers": [],
+  "deviations": [],
+  "successor": [],
+  "backlog": []
+}

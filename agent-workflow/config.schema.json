@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-workflow/config.schema.json",
+  "title": "agent-workflow project config",
+  "description": "Everything project-specific. Skills and scripts read this file; they never hard-code project paths or rules.",
+  "type": "object",
+  "required": ["schema", "project", "paths", "checks"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema": { "const": "agent-workflow.config/v1" },
+    "project": { "type": "string", "minLength": 1 },
+    "language": { "type": "string", "description": "Language for human-facing text (Readme, chat summaries). JSON stays terse English or the project's language." },
+    "paths": {
+      "type": "object",
+      "required": ["epics", "briefs", "archive", "backlog"],
+      "additionalProperties": false,
+      "properties": {
+        "epics": { "type": "string" },
+        "briefs": { "type": "string" },
+        "epicIndex": { "type": ["string", "null"] },
+        "briefIndex": { "type": ["string", "null"] },
+        "archive": {
+          "type": "object",
+          "required": ["epic", "brief"],
+          "additionalProperties": false,
+          "properties": { "epic": { "type": "string" }, "brief": { "type": "string" } }
+        },
+        "backlog": { "type": "string" },
+        "decisions": { "type": ["string", "null"] },
+        "projectRules": { "type": "array", "items": { "type": "string" } },
+        "workerContract": { "type": "string" }
+      }
+    },
+    "naming": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "epicPrefix": { "type": "string" },
+        "epicDir": { "type": "string", "description": "Pattern with {id} {date} {slug}." },
+        "briefDir": { "type": "string", "description": "Pattern with {date} {slug}." }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "roots": { "type": "array", "items": { "type": "string" } },
+        "routing": { "type": "array", "items": { "type": "string" }, "description": "Anchors that say which SSOT owns which subject." }
+      }
+    },
+    "vcs": {
+      "type": "object",
+      "required": ["tool"],
+      "additionalProperties": false,
+      "properties": {
+        "tool": { "enum": ["git", "jj"] },
+        "changedFiles": { "type": "string", "description": "Command template with {base} and {result}; prints one path per line." }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "paths", "commands"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "paths": { "type": "array", "items": { "type": "string" } },
+          "commands": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scripts": { "type": "array", "items": { "type": "string" } },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "how"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": { "enum": ["domain", "screen"] },
+              "how": { "type": "string" },
+              "source": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "humanLanes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "userVerificationHeading": { "type": "string" },
+        "progressMarker": { "type": "string" }
+      }
+    },
+    "policies": { "type": "array", "items": { "type": "string" } },
+    "skills": {
+      "type": "object",
+      "description": "Role name to project skill name. A missing role means the step is skipped.",
+      "additionalProperties": { "type": "string" }
+    },
+    "install": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "targets": { "type": "array", "items": { "type": "string" } },
+        "retire": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

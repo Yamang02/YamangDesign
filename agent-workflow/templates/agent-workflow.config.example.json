@@ -1,0 +1,57 @@
+{
+  "$schema": "./agent-workflow/config.schema.json",
+  "schema": "agent-workflow.config/v1",
+  "project": "my-app",
+  "language": "en",
+  "paths": {
+    "epics": "docs/epics",
+    "briefs": "docs/briefs",
+    "archive": {
+      "epic": "docs/archive",
+      "brief": "docs/archive/briefs"
+    },
+    "backlog": "docs/backlog.md",
+    "projectRules": [
+      "AGENTS.md"
+    ],
+    "workerContract": "agent-workflow/worker-contract.md"
+  },
+  "naming": {
+    "epicPrefix": "E"
+  },
+  "authority": {
+    "roots": [
+      "docs/architecture"
+    ]
+  },
+  "vcs": {
+    "tool": "git",
+    "changedFiles": "git diff --name-only {base} {result}"
+  },
+  "checks": [
+    {
+      "id": "web",
+      "paths": [
+        "src/**"
+      ],
+      "commands": [
+        "npm run check",
+        "npm run build"
+      ]
+    }
+  ],
+  "humanLanes": {
+    "userVerificationHeading": "## User verification"
+  },
+  "policies": [
+    "Agents do not launch the app; running-app checks go to the user verification lane."
+  ],
+  "skills": {
+    "commit": "commit"
+  },
+  "install": {
+    "targets": [
+      ".claude/skills"
+    ]
+  }
+}

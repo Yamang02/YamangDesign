@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test Selection and Verification"
+  short_description: "Choose and run checks and test suites under project verification policy"
+  default_prompt: "Use $test-selection-and-verification to choose and report the correct checks or test suites for this change."

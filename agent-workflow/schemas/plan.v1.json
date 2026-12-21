@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-workflow/plan.v1.json",
+  "title": "agent-workflow plan v1",
+  "description": "One executable unit (Epic Phase or Brief). The worker's only instruction besides the worker contract.",
+  "type": "object",
+  "required": ["schema", "unit", "goal", "files", "tasks", "checks"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "agent-workflow.plan/v1" },
+    "unit": { "$ref": "#/$defs/unit" },
+    "title": { "$ref": "#/$defs/text" },
+    "goal": { "$ref": "#/$defs/text" },
+    "after": { "type": "array", "items": { "$ref": "#/$defs/phase" } },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "ref", "state"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "ref": { "$ref": "#/$defs/ref" },
+          "state": { "enum": ["open", "met", "waived"] }
+        }
+      }
+    },
+    "read": { "type": "array", "items": { "$ref": "#/$defs/ref" } },
+    "owners": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["responsibility", "owner", "ssot"],
+        "additionalProperties": false,
+        "properties": {
+          "responsibility": { "$ref": "#/$defs/text" },
+          "owner": { "$ref": "#/$defs/ref" },
+          "ssot": { "type": ["string", "null"], "maxLength": 300 },
+          "consumers": { "type": "array", "items": { "$ref": "#/$defs/ref" } },
+          "gap": { "type": ["string", "null"], "maxLength": 200 }
+        }
+      }
+    },
+    "files": {
+      "type": "object",
+      "required": ["edit"],
+      "additionalProperties": false,
+      "properties": {
+        "edit": { "type": "array", "items": { "$ref": "#/$defs/glob" } },
+        "create": { "type": "array", "items": { "$ref": "#/$defs/glob" } },
+        "exclusive": { "type": "array", "items": { "$ref": "#/$defs/glob" } },
+        "forbid_extra": { "type": "boolean" }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "outcome", "accept"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "after": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+          "outcome": { "$ref": "#/$defs/text" },
+          "accept": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "text"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "$ref": "#/$defs/id" },
+                "text": { "$ref": "#/$defs/text" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "checks": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "forbid": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "successor_expects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["to", "what"],
+        "additionalProperties": false,
+        "properties": {
+          "to": { "$ref": "#/$defs/phase" },
+          "what": { "$ref": "#/$defs/text" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "unit": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(/P[0-9]{2,})?$", "maxLength": 120 },
+    "phase": { "type": "string", "pattern": "^P[0-9]{2,}$" },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$", "maxLength": 40 },
+    "text": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "ref": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "glob": { "type": "string", "minLength": 1, "maxLength": 300 }
+  }
+}
